@@ -113,6 +113,8 @@
     max-height: 560px;
     aspect-ratio: 16 / 9;
     background: #02070d;
+    border: none;
+    border-radius: 0;
     object-fit: contain;
 }
 .video-caption {
