@@ -1,0 +1,70 @@
+/* V7.3.26 — grouped Simulation navigation */
+.simulation-subnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 7px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 88%, var(--bg));
+  box-shadow: 0 5px 16px rgba(30, 64, 120, .06);
+}
+.simulation-subnav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.simulation-subnav a svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  flex: 0 0 auto;
+}
+.simulation-subnav a:hover {
+  color: var(--ink);
+  background: var(--card-2);
+}
+.simulation-subnav a[aria-current="page"] {
+  color: #fff;
+  background: linear-gradient(135deg, #0891b2, #2563eb);
+  border-color: rgba(8, 145, 178, .25);
+  box-shadow: 0 5px 13px rgba(8, 145, 178, .2);
+}
+#view-simulation .simulation-subnav { margin-top: 2px; }
+@media (max-width: 620px) {
+  .simulation-subnav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 5px;
+  }
+  .simulation-subnav a {
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: .7rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .simulation-subnav a svg { width: 17px; height: 17px; }
+}

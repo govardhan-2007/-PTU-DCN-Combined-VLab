@@ -1,0 +1,120 @@
+/* Institutional identity banner — aligned to the DCN V-Lab navy/cyan theme. */
+.university-masthead {
+  width: 100%;
+  color: #f8fbff;
+  background:
+    radial-gradient(ellipse at 50% -80%, rgba(34, 211, 238, .13), transparent 58%),
+    linear-gradient(180deg, #101b3d 0%, #0b1533 100%);
+  border-bottom: 1px solid rgba(45, 212, 240, .28);
+  box-shadow: 0 3px 14px rgba(5, 10, 30, .2);
+}
+.university-masthead-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1680px;
+  min-height: 132px;
+  margin: 0 auto;
+  padding: 13px clamp(20px, 4.5vw, 76px);
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 132px;
+  align-items: center;
+  column-gap: 22px;
+}
+.university-emblem {
+  box-sizing: border-box;
+  grid-column: 1;
+  justify-self: start;
+  width: 112px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 10px;
+  background: #fff;
+  padding: 5px;
+  box-shadow: 0 5px 16px rgba(0,0,0,.18);
+}
+.university-emblem img {
+  display: block;
+  flex: 0 1 auto;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain;
+  object-position: center;
+}
+.university-identity {
+  grid-column: 2;
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+  line-height: 1.2;
+}
+.university-name {
+  color: #f8fbff;
+  font-size: clamp(1.35rem, 2.55vw, 2.35rem);
+  font-weight: 850;
+  letter-spacing: .012em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.university-department {
+  margin-top: 9px;
+  color: #67e8f9;
+  font-size: clamp(.98rem, 1.65vw, 1.48rem);
+  font-weight: 750;
+  text-wrap: balance;
+}
+.university-lab-name {
+  margin-top: 8px;
+  color: #b8c9ee;
+  font-size: clamp(.86rem, 1.25vw, 1.08rem);
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .university-masthead-inner {
+    min-height: 102px;
+    padding: 10px 14px;
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .university-emblem {
+    width: 68px;
+    height: 78px;
+    border-radius: 8px;
+    padding: 4px;
+  }
+  .university-identity {
+    grid-column: 2;
+    text-align: center;
+  }
+  .university-name {
+    font-size: clamp(.9rem, 3.15vw, 1.35rem);
+    line-height: 1.16;
+  }
+  .university-department {
+    margin-top: 6px;
+    font-size: clamp(.7rem, 2.35vw, .98rem);
+    line-height: 1.2;
+  }
+  .university-lab-name {
+    margin-top: 5px;
+    font-size: clamp(.64rem, 2vw, .82rem);
+    line-height: 1.2;
+  }
+}
+@media (max-width: 420px) {
+  .university-masthead-inner {
+    min-height: 92px;
+    grid-template-columns: 58px minmax(0, 1fr);
+    column-gap: 9px;
+    padding-inline: 9px;
+  }
+  .university-emblem { width: 56px; height: 66px; padding: 3px; }
+  .university-name { font-size: .88rem; }
+  .university-department { font-size: .68rem; }
+  .university-lab-name { font-size: .62rem; }
+}

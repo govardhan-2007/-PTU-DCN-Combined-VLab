@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DCN Virtual Lab - IPv4 and IPv6 Fragmentation and Reassembly</title>
+<meta name="description" content="Interactive networking laboratory: multi-router topology, routing algorithms, IPv4 and IPv6 fragmentation and reassembly.">
+<script>
+  /* Apply saved appearance before first paint (no theme flash). */
+  (function () { try { var s = JSON.parse(localStorage.getItem('dcn-vlab-v6-ui') || '{}'), d = document.documentElement;
+    d.setAttribute('data-theme', s.theme === 'dark' ? 'dark' : 'light'); d.setAttribute('data-text', s.text || 'medium');
+    var rm = s.motion === 'on' || (s.motion !== 'off' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); document.addEventListener('DOMContentLoaded', function () { document.body.setAttribute('data-motion', rm ? 'reduce' : 'full'); });
+  } catch (e) {} }());
+</script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/university-masthead.css">
+<link rel="stylesheet" href="css/simulation-subnav.css">
+<link rel="stylesheet" href="css/sim.css">
+<link rel="stylesheet" href="css/hdr.css">
+<link rel="stylesheet" href="css/resources.css">
+<link rel="stylesheet" href="css/bgfx.css">
+<link rel="stylesheet" href="css/procedure-refresh.css">
+<link rel="stylesheet" href="css/results-refresh.css">
+<link rel="stylesheet" href="css/simulation-refresh.css">
+<link rel="stylesheet" href="css/page-header-alignment.css">
+<link rel="stylesheet" href="css/setup-cleanup.css">
+<style>
+  .portal-back-link{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:5px 11px;
+    border:1px solid #a7c9e9;border-radius:999px;background:rgba(224,242,254,.88);
+    color:#09558c;font:600 .79rem system-ui,Arial,sans-serif;text-decoration:none}
+  .portal-back-link:hover,.portal-back-link:focus-visible{background:#c8ebff;color:#063a64;text-decoration:underline}
+  [data-theme="dark"] .portal-back-link{background:#16364d;color:#d4f1ff;border-color:#4a7189}
+</style>
+</head>
+<body data-protocol="ipv4" data-motion="full">
+<header class="university-masthead" aria-label="Puducherry Technological University">
+  <div class="university-masthead-inner">
+    <a class="university-emblem" href="#aim" aria-label="Puducherry Technological University home">
+      <img src="assets/images/ptu-logo.webp" alt="Puducherry Technological University emblem">
+    </a>
+    <div class="university-identity">
+      <div class="university-name">Puducherry Technological University</div>
+      <div class="university-department">Department of Electronics and Communication Engineering</div>
+      <div class="university-lab-name">DCN Virtual Lab · IPv4/IPv6 Fragmentation and Reassembly</div>
+      <a href="../../index.html" class="portal-back-link" title="Return to the DCN Virtual Lab website">← Back to DCN Virtual Lab Home</a>
+    </div>
+  </div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><path d="M4 6h5l5 6h6M4 18h5l5-6"/><path d="M17 9l3 3-3 3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11l9.4-5M7.3 13l9.4 5"/></symbol>
+</defs></svg>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#aim" aria-label="DCN V-Lab home"><span class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg></span><span><b>DCN V-LAB</b><small>Fragmentation Lab</small></span></a>
+    <nav class="nav" id="topnav" aria-label="Experiment sections">
+        <a class="tab" href="#aim" data-tab="aim"><span class="n">01</span><svg aria-hidden="true"><use href="#i-target"/></svg><span>Aim</span></a>
+        <a class="tab" href="#theory" data-tab="theory"><span class="n">02</span><svg aria-hidden="true"><use href="#i-book"/></svg><span>Theory</span></a>
+        <a class="tab" href="#procedure" data-tab="procedure"><span class="n">03</span><svg aria-hidden="true"><use href="#i-list"/></svg><span>Procedure</span></a>
+        <a class="tab" href="#setup" data-tab="setup"><span class="n">04</span><svg aria-hidden="true"><use href="#i-sliders"/></svg><span>Experiment Setup</span></a>
+        <a class="tab" href="#simulation" data-tab="simulation"><span class="n">05</span><svg aria-hidden="true"><use href="#i-play"/></svg><span>Simulation</span></a>
+        <a class="tab" href="#results" data-tab="results"><span class="n">06</span><svg aria-hidden="true"><use href="#i-chart"/></svg><span>Results</span></a>
+        <a class="tab" href="#quiz" data-tab="quiz"><span class="n">07</span><svg aria-hidden="true"><use href="#i-help"/></svg><span>Quiz</span></a>
+        <a class="tab" href="#resources" data-tab="resources"><span class="n">08</span><svg aria-hidden="true"><use href="#i-video"/></svg><span>Video &amp; Refs</span></a>
+    </nav>
+    <div class="top-actions">
+      <a class="proto-chip" id="protocol-chip" href="#setup" title="Selected protocol (change in Experiment Setup)"><i></i><span>Protocol</span> <b id="protocol-chip-val">IPv4</b></a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Light / dark"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn va-fab" id="va-fab" type="button" aria-label="Voice assistant" aria-expanded="false" aria-controls="va-panel" title="Voice assistant (V)"><span aria-hidden="true">🎙</span></button><button class="icon-btn" id="settings-open" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings-drawer" title="Settings"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══ 02 EXPERIMENT SETUP ═══ -->
+<section class="view" id="view-setup" data-view="setup" aria-labelledby="h-setup"><div class="page wide">
+  <div class="page-head compact"><div class="eyebrow">Step 1</div><h1 id="h-setup">Experiment Setup</h1><p>Choose the protocol, generate a network, pick a routing algorithm and set the packet. The network shown here is the same one used in Live Simulation.</p></div>
+  <div class="workspace">
+    <aside class="ws-config" aria-label="Experiment configuration">
+      <details class="cfg" open><summary><span class="stepno">1</span><span class="cfg-title">Protocol</span><span class="cfg-sum" id="sum-proto"></span></summary><div class="cfg-body"><div class="seg" id="protocol-seg" role="radiogroup" aria-label="Protocol"><button type="button" role="radio" aria-checked="false" data-v="ipv4">IPv4</button><button type="button" role="radio" aria-checked="false" data-v="ipv6">IPv6</button></div>
+        <p class="muted" id="protocol-note" style="margin:10px 0 0"></p></div></details>
+      <details class="cfg"><summary><span class="stepno">2</span><span class="cfg-title">Network</span><span class="cfg-sum" id="sum-net"></span></summary><div class="cfg-body"><div class="row"><div class="field"><label for="net-routers">Routers (1 - 8)</label><input type="number" id="net-routers" min="1" max="8" step="1"><div class="err" id="err-net-routers"></div></div></div>
+        <div class="row setup-mtu-slider-row"><div class="field setup-slider-field setup-mtu-slider-field"><label for="net-mtu">Set all link MTUs</label><div class="setup-slider-value"><output id="net-mtu-value" for="net-mtu">1500</output><span>bytes</span></div><input type="range" id="net-mtu" min="576" max="9000" step="1" value="1500" aria-describedby="net-mtu-hint"><div class="hint" id="net-mtu-hint">Move the slider to update every link immediately. IPv6 enforces a minimum MTU of 1280 bytes.</div><div class="err" id="err-net-mtu"></div></div></div>
+        <div class="row"><div class="field"><label for="net-bandwidth">Bandwidth (Mbps)</label><input type="number" id="net-bandwidth" min="1" max="10000" step="1"><div class="err" id="err-net-bandwidth"></div></div>
+          <div class="field"><label for="net-latency">Latency (ms)</label><input type="number" id="net-latency" min="0.1" max="1000" step="0.1"><div class="err" id="err-net-latency"></div></div></div>
+        <div class="row"><div class="field"><label for="net-loss">Max packet loss per link (%)</label><input type="number" id="net-loss" min="0" max="99" step="0.1"><div class="err" id="err-net-loss"></div></div>
+          <div class="field"><label for="net-congestion">Max congestion per link (%)</label><input type="number" id="net-congestion" min="0" max="95" step="1"><div class="err" id="err-net-congestion"></div></div></div>
+        <div class="row"><div class="field"><label for="net-src-label">Source name</label><input type="text" id="net-src-label" maxlength="18"></div><div class="field"><label for="net-dst-label">Destination name</label><input type="text" id="net-dst-label" maxlength="18"></div></div>
+        <p class="hint muted" style="font-size:.78rem">Each link gets its own values around these settings (bandwidth ±25 %, latency ±35 %, loss and congestion from 0 up to the maximum). You can edit single links in the table below. Router cards keep the same positions for a given router count; Generate Network changes the links and their properties, not the layout.</p></div></details>
+      <details class="cfg"><summary><span class="stepno">3</span><span class="cfg-title">Packet</span><span class="cfg-sum" id="sum-pkt"></span></summary><div class="cfg-body"><div class="row"><div class="field setup-slider-field"><label for="cfg-size">Original datagram size</label><div class="setup-slider-value"><output id="cfg-size-value" for="cfg-size">4000</output><span>bytes</span></div><input type="range" id="cfg-size" min="100" max="9000" step="1" value="4000"><div class="err" id="err-cfg-size"></div><div class="hint" data-only="ipv4">Total length including the IPv4 header.</div><div class="hint" data-only="ipv6">Total length including the IPv6 base header.</div></div>
+          <div class="field"><label for="cfg-ttl"><span data-only="ipv4">Initial TTL</span><span data-only="ipv6">Initial Hop Limit</span> (1 - 255)</label><input type="number" id="cfg-ttl" min="1" max="255" step="1"><div class="err" id="err-cfg-ttl"></div></div></div>
+        <div class="row"><div class="field"><label for="cfg-src">Source address</label><input type="text" id="cfg-src" spellcheck="false"><div class="err" id="err-cfg-src"></div></div><div class="field"><label for="cfg-dst">Destination address</label><input type="text" id="cfg-dst" spellcheck="false"><div class="err" id="err-cfg-dst"></div></div></div>
+        <div class="row"><div class="field"><label for="cfg-arrival">Fragment arrival order at destination</label><select id="cfg-arrival"><option value="natural">Natural (as simulated)</option><option value="shuffled">Shuffled (simulated re-ordering)</option><option value="reversed">Reversed (simulated re-ordering)</option></select></div>
+          <div class="field"><label for="cfg-timeout">Reassembly timeout (s)</label><input type="number" id="cfg-timeout" min="5" max="120" step="1"><div class="err" id="err-cfg-timeout"></div></div></div>
+        <div class="row scenario-row"><div class="field scenario-field"><label for="cfg-scenario">Delivery scenario</label><select id="cfg-scenario"><option value="single">Single route (standard)</option><option value="random-multi-route">Multiple datagrams · one route per datagram</option><option value="fragment-multipath">Different route for each fragment (same datagram)</option></select><div class="hint scenario-hint" id="cfg-scenario-hint">The complete datagram follows the selected best route.</div></div></div>
+        <div class="row scenario-datagrams-row" id="cfg-datagrams-row" hidden><div class="field" id="cfg-datagrams-wrap"><label for="cfg-datagrams">Number of original datagrams (1–10)</label><input type="number" id="cfg-datagrams" min="1" max="10" step="1"><div class="err" id="err-cfg-datagrams"></div></div></div>
+        <label class="check" data-only="ipv4"><input type="checkbox" id="cfg-df"> Set the Don't Fragment (DF) flag</label>
+        <label class="check" data-only="ipv6"><input type="checkbox" id="cfg-pmtud"> Simulate Path MTU Discovery (ICMPv6 Packet Too Big)</label></div></details>
+      <details class="cfg"><summary><span class="stepno">4</span><span class="cfg-title">Routing algorithm</span><span class="cfg-sum" id="sum-algo"></span></summary><div class="cfg-body"><div class="field"><label for="cfg-algorithm">Algorithm</label><select id="cfg-algorithm"><option value="dijkstra">Dijkstra</option><option value="bellman-ford">Bellman-Ford</option><option value="a-star">A*</option><option value="floyd-warshall">Floyd-Warshall</option></select></div>
+        <div class="note" id="algo-explain"></div>
+        <p class="simnote">Cost model (milliseconds, simulated): link cost = latency + transmission (bytes x 8 / bandwidth) + queueing, where queueing = 3 x latency x (congestion %)². All four algorithms use these same costs, so they always find the same optimal cost. Fewer hops does not always mean lower cost.</p></div></details>
+    </aside>
+    <div class="ws-main">
+      <article class="card bleed"><h2>Generated network <span class="simnote" style="font-weight:400">· the same network is shown in Live Simulation</span></h2><div class="canvas"><div class="canvas-chips" id="setup-chips"></div><div id="setup-graph"></div>
+        <div class="legend"><span><i class="r"></i>active route</span><span><i class="a"></i>other assigned routes / alternatives</span><span><i class="n"></i>other link</span><span><i class="d"></i>link down</span><span><b class="s"></b>source</span><span><b class="rt"></b>router</span><span><b class="ds"></b>destination</span></div></div>
+        <p class="simnote" style="margin:6px 0 0">Numbers on links are the MTU in bytes (an asterisk means raised to the IPv6 minimum of 1280). Click a link to inspect it.</p>
+        <div id="setup-errors"></div></article>
+      <div class="controls" id="setup-actions" role="group" aria-label="Network and experiment actions">
+    <button class="btn" id="btn-generate" type="button">⟳ Generate Network</button>
+    <input type="number" id="net-seed" min="1" aria-label="Network seed" style="width:130px" title="Seed of the current network"><button class="btn sm" id="btn-seed" type="button" title="Regenerate exactly the network for this seed">Load seed</button>
+    <span class="spacer"></span>
+    <button class="btn" id="btn-reset-config" type="button">Reset Configuration</button><button class="btn primary" id="btn-start" type="button">▶ Start Experiment</button></div>
+  <div class="note warn" id="setup-pending" hidden>Network settings changed. Press <b>Generate Network</b> (or <b>Start Experiment</b>) to apply them.</div>
+      <details class="setup-accordion setup-preview-accordion">
+        <summary><span class="setup-accordion-title">Fragmentation preview &amp; quick scenarios</span><span class="setup-accordion-hint">Preview packet splitting or load a preset</span><span class="badge" id="setup-preview-status">Calculating…</span></summary>
+      <section class="setup-preview-grid" aria-label="Live experiment preview">
+        <article class="card setup-preview-card">
+          <div class="setup-card-heading"><h2>Live fragmentation preview</h2></div>
+          <div class="setup-fragment-visual" id="setup-fragment-visual" aria-live="polite"></div>
+          <div class="setup-preview-stats" id="setup-preview-stats"></div>
+          <p class="simnote setup-preview-note" id="setup-preview-note">Preview updates from your selected protocol, packet size and generated route.</p>
+        </article>
+        <article class="card setup-scenarios-card">
+          <div class="setup-card-heading"><h2>Quick scenarios</h2><span class="simnote">Load a starting configuration</span></div>
+          <div class="setup-scenario-grid">
+            <button type="button" class="setup-scenario" data-setup-preset="normal"><b>1. Normal fragmentation</b><span>Large packet with fragmentation allowed</span></button>
+            <button type="button" class="setup-scenario" data-setup-preset="fit"><b>2. No fragmentation needed</b><span>Packet fits the current path MTU</span></button>
+            <button type="button" class="setup-scenario" data-setup-preset="small"><b>3. Small MTU</b><span>Generate a network with a smaller MTU</span></button>
+          </div>
+        </article>
+      </section>
+      </details>
+      <details class="setup-accordion setup-route-accordion">
+        <summary><span class="setup-accordion-title">Selected route &amp; route analysis</span><span class="setup-accordion-hint">Path, cost and alternatives</span></summary>
+        <article class="card setup-route-card"><h2 id="route-title">Selected route</h2><div id="route-summary"></div></article>
+      </details>
+      <details class="setup-accordion setup-links-accordion">
+        <summary><span class="setup-accordion-title">Network links</span><span class="setup-accordion-hint">Edit link settings</span><span class="badge" id="links-count"></span></summary>
+      <article class="card setup-links-card"><div class="setup-links-heading"><h2>Link settings</h2><p class="simnote">Select a link in the network graph or expand a link below to edit its settings.</p></div>
+    <div class="row" style="margin-bottom:10px;align-items:center"><label class="lbl" for="in-setall-mtu" style="flex:0 0 auto">Set MTU of all links</label><input type="number" id="in-setall-mtu" style="max-width:110px" min="68" max="65535" placeholder="e.g. 1000"><button class="btn sm" id="btn-setall-mtu" type="button" style="flex:0 0 auto">Apply</button><span class="muted" style="font-size:.78rem;flex:1 1 220px">Apply a common MTU to every link. Individual link settings remain available below.</span></div>
+    <div id="link-table"></div></article>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═══ 03 AIM ═══ -->
+<section class="view" id="view-aim" data-view="aim" aria-labelledby="h-aim"><div class="page">
+  <div class="page-head"><div class="eyebrow">Experiment 04 / 05 · Unified</div><h1 id="h-aim">Aim</h1></div>
+  <article class="card"><h2>Objective</h2>
+    <p data-only="ipv4"><b>To simulate IPv4 fragmentation and reassembly across a multi-router network.</b> A datagram larger than a link MTU is fragmented at the source or at a router (when DF = 0), the fragments are forwarded over the route chosen by a routing algorithm, and the original datagram is reassembled at the destination.</p>
+    <p data-only="ipv6"><b>To simulate IPv6 source-only fragmentation and reassembly across a multi-router network.</b> The source fragments a packet that exceeds the Path MTU using the Fragment extension header, routers only forward the fragments, and the destination reassembles the original packet.</p>
+    <h3>Learning outcomes</h3>
+    <ul><li>Build and read a multi-router network and explain the principles of Distance Vector Routing, Link State Routing and Path Vector Routing.</li>
+      <li>Calculate fragment payload size, number of fragments and fragment offsets from the MTU and packet size.</li>
+      <li data-only="ipv4">Explain why IPv4 routers may fragment, what DF = 1 does, and how ICMP Fragmentation Needed (Type 3, Code 4) is used.</li>
+      <li data-only="ipv6">Explain why IPv6 routers never fragment, what the Fragment extension header contains, and how ICMPv6 Packet Too Big supports Path MTU Discovery.</li>
+      <li>Read the header fields of every fragment and see which ones change at each hop.</li>
+      <li>Reassemble fragments that arrive out of order, and explain what happens when a fragment is missing.</li>
+      <li>Compare IPv4 and IPv6 under the same network conditions.</li></ul>
+</article>
+  <div class="pager"><a class="btn" href="#setup">← Experiment Setup</a><a class="btn primary" href="#theory">Theory →</a></div>
+</div></section>
+
+<!-- ═══ 04 THEORY ═══ -->
+<section class="view" id="view-theory" data-view="theory" aria-labelledby="h-theory"><div class="page wide">
+  <div class="page-head"><div class="eyebrow">Background</div><h1 id="h-theory">Theory</h1><p>Written for undergraduate engineering students. Sections for the protocol you did not select stay available.</p></div>
+  <div class="theory-layout"><nav class="toc" aria-label="Theory topics"><div class="lbl">On this page</div><a href="#explorer" data-th="explorer">Fragmentation explorer</a><a href="#th-1" data-th="th-1">1 · Networking basics</a><a href="#th-2" data-th="th-2">2 · MTU and why fragmentation exists</a><a href="#th-3" data-th="th-3">3 · IPv4 and its fragmentation</a><a href="#th-4" data-th="th-4">4 · IPv6 and its fragmentation</a><a href="#th-5" data-th="th-5">5 · Reassembly</a><a href="#th-6" data-th="th-6">6 · Routing</a><a href="#th-7" data-th="th-7">7 · Routing algorithms used in this lab</a><a href="#th-8" data-th="th-8">8 · Header fields</a></nav><div class="theory-body"><article class="card" id="explorer"><h2>Try it: fragmentation explorer <span class="badge sel" id="ex-proto"></span></h2>
+  <p class="muted" style="margin-top:-4px">Drag the sliders and watch one packet being split. The numbers come from the same functions the simulator uses.</p>
+  <div class="row"><div class="field"><label for="ex-size">Packet size: <b id="ex-size-out"></b> B</label><input type="range" id="ex-size" min="200" max="9000" step="50" value="4000"></div>
+    <div class="field"><label for="ex-mtu">Link MTU: <b id="ex-mtu-out"></b> B</label><input type="range" id="ex-mtu" min="128" max="9000" step="4" value="1500"></div></div>
+  <div id="ex-view"></div></article><details class="topic" id="th-1" open><summary>1 · Networking basics</summary><div class="body"><p>A network moves data in <b>packets</b>. Hosts (source and destination) are joined by <b>routers</b>; each router looks at the destination address in the IP header and forwards the packet to the next hop. Links differ in <b>bandwidth</b> (bits per second), <b>latency</b> (propagation time), <b>loss</b> (packets that never arrive) and <b>MTU</b> (largest packet the link can carry).</p>
+    <div class="formula">transmission delay = packet bits / bandwidth<br>propagation delay  = link latency<br>queueing delay     = time waiting behind other traffic</div></div></details>
+  <details class="topic" id="th-2"><summary>2 · MTU and why fragmentation exists</summary><div class="body"><p>The <b>Maximum Transmission Unit</b> is the largest IP packet (header included) a link can carry. Ethernet is 1500 bytes; other links are smaller. When a packet is bigger than the next link's MTU it must be split into smaller <b>fragments</b>, or dropped.</p>
+    <p>Every fragment is a complete IP packet with its own header, so fragmentation adds header overhead, and the loss of any one fragment ruins the whole packet.</p></div></details>
+  <details class="topic" id="th-3"><summary>3 · IPv4 and its fragmentation</summary><div class="body"><p>IPv4 addresses are 32 bits; the header is at least 20 bytes. Three fields control fragmentation: <b>Identification</b> (16 bits, same for all fragments), <b>flags</b> (DF = don't fragment, MF = more fragments) and <b>Fragment Offset</b> (13 bits, in 8-byte units).</p>
+    <div class="formula">max payload per fragment = floor((MTU - 20) / 8) x 8      offset(k) = bytes before fragment k / 8</div>
+    <ul><li>The <b>source or any router</b> may fragment when DF = 0. A fragment can be fragmented again; offsets always stay relative to the <em>original</em> payload, and MF stays 1 on every piece except the true last one.</li>
+      <li>If DF = 1 and the packet is too big, the router drops it and returns <b>ICMP Type 3, Code 4</b> (Fragmentation Needed) with the next-hop MTU.</li>
+      <li>Each router subtracts 1 from the <b>TTL</b> and recomputes the <b>header checksum</b>.</li></ul></div></details>
+  <details class="topic" id="th-4"><summary>4 · IPv6 and its fragmentation</summary><div class="body"><p>IPv6 addresses are 128 bits; the base header is a fixed 40 bytes with no checksum and no DF bit. Every IPv6 link must support an MTU of at least <b>1280 bytes</b>.</p>
+    <div class="formula">max data per fragment = floor((MTU - 40 - 8) / 8) x 8      fragment total length = 40 + 8 + data</div>
+    <ul><li><b>Only the source fragments.</b> It inserts a <b>Fragment extension header</b> (Next Header = 44 in the base header) holding Next Header, Fragment Offset, the M flag and a 32-bit Identification.</li>
+      <li><b>Routers never fragment.</b> If a packet is too big they drop it and send <b>ICMPv6 Packet Too Big (Type 2)</b>; the source learns the <b>Path MTU</b> from this (Path MTU Discovery, RFC 8201).</li>
+      <li>The router subtracts 1 from the <b>Hop Limit</b>; there is no header checksum to recompute.</li></ul></div></details>
+  <details class="topic" id="th-5"><summary>5 · Reassembly</summary><div class="body"><p>Only the <b>destination</b> reassembles. It groups fragments by (source, destination, protocol, Identification), places each payload at <em>offset x 8</em>, and knows the total length once it has seen the fragment with MF/M = 0. The packet is complete only when the received byte ranges cover the whole length with no gap.</p>
+    <p>Fragments can arrive in any order. A <b>reassembly timer</b> (15 s in this lab for IPv4, 60 s for IPv6 per RFC 8200) starts with the first fragment; if it expires, all fragments are discarded and, if the first fragment had arrived, ICMP Time Exceeded (code 1) is sent. IP does not retransmit: TCP or the application must resend.</p></div></details>
+  <details class="topic" id="th-6"><summary>6 · Routing</summary><div class="body"><p>A routing algorithm chooses the path packets take. Here the network is a graph: routers are nodes, links are edges, and each link has a <b>cost</b> (the simulated delay of that link). The best route is the one with the lowest total cost, which is not always the one with the fewest hops. Other loop-free paths are the <b>alternative routes</b> used if a link fails.</p></div></details>
+  <details class="topic" id="th-7"><summary>7 · Routing algorithms used in this lab</summary><div class="body"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Algorithm</th><th>Idea</th><th>Needs</th><th>Result</th></tr></thead><tbody>
+    <tr><td><b>Dijkstra</b></td><td>Repeatedly settle the cheapest unsettled node and relax its links.</td><td>Non-negative costs</td><td>Exact shortest path from the source</td></tr>
+    <tr><td><b>Bellman-Ford</b></td><td>Relax every link up to (nodes - 1) times. A further improvement means a negative cycle.</td><td>Any costs; detects negative cycles</td><td>Exact; slower than Dijkstra</td></tr>
+    <tr><td><b>A*</b></td><td>Dijkstra guided by a heuristic estimate of the remaining cost.</td><td>Heuristic must never over-estimate (admissible) and be consistent</td><td>Exact here, usually exploring fewer nodes. Without a valid heuristic it would only be a heuristic search.</td></tr>
+    <tr><td><b>Floyd-Warshall</b></td><td>Try every node as an intermediate hop for every pair.</td><td>No negative cycles</td><td>Exact shortest paths between all pairs</td></tr></tbody></table></div>
+    <p style="margin-top:10px">In this lab the A* heuristic is the straight-line distance in the diagram multiplied by the smallest cost-per-unit-length of any link. It never over-estimates, so A* returns the same cost as Dijkstra. Link delays are never negative, so Bellman-Ford finds no negative cycle (the test suite checks detection on a graph that has one).</p></div></details>
+  <details class="topic" id="th-8"><summary>8 · Header fields</summary><div class="body">
+    <p data-only="ipv4"><b>IPv4 header:</b> Version, IHL, DSCP/ECN, Total Length, Identification, Reserved, DF, MF, Fragment Offset, TTL, Protocol, Header Checksum, Source and Destination Address. The Header Inspector explains each one.</p>
+    <p data-only="ipv6"><b>IPv6 base header:</b> Version, Traffic Class, Flow Label, Payload Length, Next Header, Hop Limit, Source and Destination Address. <b>Fragment extension header:</b> Next Header, Reserved, Fragment Offset, Res, M flag, Identification.</p>
+    <p class="muted">Switch protocol in Experiment Setup to see the other header; the Header Inspector shows the real fields of the packets in your run.</p></div></details>
+  </div></div><div class="pager"><a class="btn" href="#aim">← Aim</a><a class="btn primary" href="#procedure">Procedure →</a></div>
+</div></section>
+
+<!-- ═══ 05 PROCEDURE ═══ -->
+<section class="view" id="view-procedure" data-view="procedure" aria-labelledby="h-proc"><div class="page">
+  <div class="page-head"><div class="eyebrow">How to perform the experiment</div><h1 id="h-proc">Procedure</h1></div>
+  <ol class="steps procedure-grid procedure-seven">
+    <li><h3>Select the protocol</h3><p>Open <a href="#setup">Experiment Setup</a> and choose <b>IPv4</b> or <b>IPv6</b>. The selected protocol determines how fragmentation, packet headers and reassembly are handled throughout the experiment.</p></li>
+    <li><h3>Build the network</h3><p>Choose 2–8 routers and set the link options, then select <b>Generate Network</b>. Check the topology, the highlighted route and each link's MTU. Change a link MTU if you want to create a bottleneck.</p></li>
+    <li><h3>Configure the packet and route</h3><p>Set the datagram size and TTL / Hop Limit. For IPv4, test both <b>DF = 0</b> and <b>DF = 1</b>. For IPv6, remember that routers do not fragment packets; use Path MTU Discovery and respect the 1280-byte minimum link MTU. Compare Dijkstra, Bellman-Ford, A* and Floyd-Warshall.</p></li>
+    <li><h3>Start the simulation</h3><p>Open <a href="#simulation">Live Simulation</a> and press <b>Start Experiment</b>. Use <b>Pause</b>, <b>Resume</b>, <b>Next Hop</b> and <b>Reset</b> to control the run and inspect each stage of packet forwarding.</p></li>
+    <li><h3>Observe forwarding and fragmentation</h3><p>Follow the packet from the source through each router to the destination. Notice where a packet is fragmented, how fragments travel, and how TTL / Hop Limit changes at each hop. Watch for packet loss, drops and ICMP messages when the path MTU is too small.</p></li>
+    <li><h3>Inspect headers and reassemble</h3><p>In the <a href="#inspector">Header Inspector</a>, compare the original packet with its fragments and identify fields that change. Then use <a href="#reassembly">Reassembly</a> to test out-of-order and duplicate arrivals, missing fragments, and timeout behaviour.</p></li>
+    <li><h3>Compare results and evaluate</h3><p><span data-only="ipv4">Repeat with DF = 1, a smaller link MTU and packet loss.</span><span data-only="ipv6">Repeat with Path MTU Discovery, a smaller path MTU and packet loss.</span> Take a link down to test an alternate route, review <a href="#results">Results</a>, compare IPv4 with IPv6, and finish with the <a href="#quiz">Quiz</a>.</p></li>
+  </ol>
+  <div class="pager"><a class="btn" href="#theory">← Theory</a><a class="btn primary" href="#simulation">Live Simulation →</a></div>
+</div></section>
+
+<!-- ═══ 06 LIVE SIMULATION ═══ -->
+<section class="view" id="view-simulation" data-view="simulation" aria-labelledby="h-sim"><div class="page wide">
+  <div id="sim-empty" class="note bad" hidden></div>
+  <div class="cockpit">
+    <div class="cockpit-main">
+      <div class="sim-top"><div><div class="eyebrow">Step 2</div><h1 id="h-sim">Live Simulation</h1></div><p class="simnote" id="sim-intro-note">The packet follows the route chosen by the routing engine over the network from Experiment Setup. All times are simulated.</p></div>
+      <nav class="simulation-subnav" aria-label="Simulation sections">
+  <a href="#simulation" data-sim-section="simulation"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Live Simulation</span></a>
+  <a href="#inspector" data-sim-section="inspector"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Header Inspector</span></a>
+  <a href="#reassembly" data-sim-section="reassembly"><svg aria-hidden="true"><use href="#i-merge"/></svg><span>Reassembly</span></a>
+</nav>
+      <div class="controls" role="group" aria-label="Simulation controls">
+    <button class="btn primary" id="sim-start" type="button">▶ Start</button><button class="btn" id="sim-pause" type="button">❚❚ Pause</button><button class="btn" id="sim-resume" type="button">▶ Resume</button>
+    <button class="btn" id="sim-back" type="button" title="Go back one stage (←)">⏮ Back</button><button class="btn" id="sim-next" type="button" title="Play one stage (→)">⏭ Next Hop</button><button class="btn" id="sim-reset" type="button">↺ Reset</button><button class="btn" id="sim-restart" type="button">⟲ Restart</button><button class="btn sim-story-launch" id="sim-story-open" type="button" hidden>🎬 Watch all fragments</button>
+    <span class="spacer"></span><div class="speed"><label for="sim-speed" class="lbl">Speed</label><input type="range" id="sim-speed" min="0.25" max="3" step="0.25" value="1"><b id="sim-speed-out" class="mono">1×</b></div>
+  </div>
+      <div class="statusbar" aria-live="polite"><span class="kind" id="sim-kind" data-kind="idle">Ready</span><div class="title" id="sim-status">Ready</div>
+    <span class="kv">Current hop <b id="sim-hop">0</b> / <b id="sim-hops">0</b></span><span class="kv">Simulated time <b id="sim-clock">0 ms</b></span><span class="kv">Status <b id="sim-state">idle</b></span></div>
+      <div class="sim-learning-guides" aria-label="Simulation learning guides">
+        
+        <details class="card sim-learning-panel">
+          <summary><span class="sim-learning-summary-copy"><strong>How to use the simulation</strong><span>A quick guide to the playback controls.</span></span><span class="sim-learning-chevron" aria-hidden="true"></span></summary>
+          <div class="sim-learning-body">
+            <div class="sim-control-guide">
+              <div><b>Start</b><span>Play the packet journey automatically from the source.</span></div>
+              <div><b>Pause / Resume</b><span>Stop playback temporarily or continue from the current stage.</span></div>
+              <div><b>Next Hop</b><span>Advance one simulation stage at a time to inspect each event.</span></div>
+              <div><b>Back</b><span>Return to the previous stage and review what happened.</span></div>
+              <div><b>Reset</b><span>Return the current run to its ready state.</span></div>
+              <div><b>Restart</b><span>Replay the run from the beginning.</span></div>
+              <div><b>Speed</b><span>Adjust how quickly the animation plays; simulated times remain part of the run data.</span></div>
+            </div>
+            <p class="sim-learning-tip">Tip: Use <b>Next Hop</b> for a classroom demonstration. Expand <b>Node Activity</b> below the graph to read the explanation and event log for each stage.</p>
+          </div>
+        </details>
+        <details class="card sim-learning-panel">
+          <summary><span class="sim-learning-summary-copy"><strong>What happens during packet forwarding?</strong><span>Follow the packet from the source, through routers, to the destination.</span></span><span class="sim-learning-chevron" aria-hidden="true"></span></summary>
+          <div class="sim-learning-body">
+            <ol class="sim-hop-explainer">
+              <li><b>Source prepares the datagram.</b><span>The source creates the IP packet and checks whether its size fits the route's Path MTU.</span></li>
+              <li><b>Fragmentation may occur.</b><span>For IPv4, the source or a router may fragment a packet when DF = 0 and the outgoing link MTU is smaller. For IPv6, fragmentation is performed by the source; routers do not fragment packets.</span></li>
+              <li><b>Routers forward packets.</b><span>Each router selects the next hop. IPv4 TTL or IPv6 Hop Limit is reduced as the packet is forwarded. If forwarding is not possible, the packet may be dropped and an ICMP message may be generated.</span></li>
+              <li><b>Destination processes the arrivals.</b><span>The destination checks the received packet or fragments. It can reassemble a fragmented datagram only when all required fragments arrive.</span></li>
+            </ol>
+          </div>
+        </details>
+      </div>
+      <section class="sim-story-board" id="sim-story" hidden aria-label="Animated fragment multipath walkthrough">
+        <header class="story-head">
+          <div><span class="story-kicker">VISUAL WALKTHROUGH · FRAGMENT-LEVEL MULTIPATH</span><h2>Fragments take different routes. Datagrams reassemble at the destination.</h2><p>Watch all fragments travel along their own router paths at the same time, then see each completed datagram reassemble at the destination.</p></div>
+          <button class="btn story-close" id="sim-story-close" type="button">✕ Back to detailed view</button>
+        </header>
+        <div class="story-stats" id="sim-story-stats" aria-live="off"></div>
+        <div class="story-view-tabs" role="tablist" aria-label="Simulation views">
+          <button class="story-view-tab is-active" id="sim-story-tab-journey" type="button" role="tab" aria-selected="true" aria-controls="sim-story-scene">Network Journey</button>
+          <button class="story-view-tab" id="sim-story-tab-routes" type="button" role="tab" aria-selected="false" aria-controls="sim-story-scene">Fragment Routes <span id="sim-story-tab-route-count">0</span></button>
+        </div>
+        <div class="story-scene" id="sim-story-scene" data-story-view="journey">
+          <div class="story-network-wrap"><div class="story-network-label"><b id="sim-story-network-label">NETWORK JOURNEY</b><span id="sim-story-network-state">Ready to play</span></div><div class="story-network" id="sim-story-graph"></div><div class="story-network-foot"><span><i class="story-dot source"></i> Source splits the datagram</span><span><i class="story-dot moving"></i> Fragments move in parallel</span><span><i class="story-dot dest"></i> Destination reassembles</span></div></div>
+          <aside class="story-route-panel"><div class="story-route-head"><div><b>Each fragment has its own route</b><span id="sim-story-route-count">0 paths</span></div></div><div class="story-route-list" id="sim-story-route-list"></div></aside>
+        </div>
+        <div class="story-narration" aria-live="polite"><div class="story-step" id="sim-story-step">01 / 03</div><div class="story-narration-copy"><b id="sim-story-caption-title">At the source</b><p id="sim-story-caption">The source prepares the original datagram.</p></div></div>
+        <div class="story-player">
+          <div class="story-player-buttons"><button class="btn primary" id="sim-story-play" type="button">▶ Play animation</button><button class="btn" id="sim-story-pause" type="button" disabled>Ⅱ Pause</button><button class="btn" id="sim-story-replay" type="button">↻ Replay</button><label class="story-speed" for="sim-story-speed">Speed <input id="sim-story-speed" type="range" min="0.5" max="2" step="0.25" value="1"><output id="sim-story-speed-out">1×</output></label></div>
+          <div class="story-progress-wrap"><input type="range" id="sim-story-progress" min="0" max="1000" step="1" value="0" aria-label="Animation progress"><div class="story-progress-label"><span id="sim-story-time">0:00</span><span id="sim-story-state">Ready</span><span id="sim-story-duration">0:12</span></div></div>
+        </div>
+      </section>
+      <details class="sim-tweaks" id="sim-tweaks"><summary><b>What-if controls</b> <span>change the packet size, DF or arrival order and re-run instantly · pause automatically at events</span></summary><div class="tw-body">
+      <div class="tw"><label for="tw-size">Packet size <output id="tw-size-o">4000 B</output></label><input type="range" id="tw-size" min="100" max="9000" step="20" value="4000"></div>
+      <label class="check tw-df"><input type="checkbox" id="tw-df"><span id="tw-df-l">Don't Fragment (DF = 1)</span></label>
+      <div class="tw"><label for="tw-arr">Arrival order</label><select id="tw-arr"><option value="natural">In order</option><option value="reversed">Reversed</option><option value="shuffled">Shuffled</option></select></div>
+      <div class="tw bp" role="group" aria-label="Pause automatically when"><span class="lbl">Pause when</span><label class="chk"><input type="checkbox" id="bp-frag"> fragmentation</label><label class="chk"><input type="checkbox" id="bp-drop"> a drop or loss</label><label class="chk"><input type="checkbox" id="bp-icmp"> ICMP returns</label><label class="chk"><input type="checkbox" id="bp-deliver"> delivery</label></div>
+    </div></details>
+      <div class="sim-section-heading sim-network-heading" id="sim-network-heading">
+        <div><span class="sim-kicker">01 · NETWORK JOURNEY</span><h2>Follow the packet across the network</h2><p>The cyan route is active. Watch fragmentation at each hop and the destination receive the fragments.</p></div>
+        <span class="sim-heading-tip">Zoom with + / − · Drag to pan</span>
+      </div>
+    <div class="canvas sim-canvas"><div class="canvas-chips" id="sim-chips"></div><div class="paymap" id="sim-paymap" aria-label="Payload map"></div><div id="sim-graph"></div><div class="dock idle" id="sim-dock" aria-live="polite"></div>
+    <div class="legend"><span><i class="r"></i>active route</span><span><i class="a"></i>other assigned routes / alternatives</span><span><i class="d"></i>link down</span><span><b class="pk"></b>packet / fragment</span><span><b class="ic"></b>ICMP message</span><span><b class="tt"></b>link MTU smaller than the packet</span><span><span style="color:#f87171">✕</span> lost or dropped</span><span style="color:#fbbf24">■ current node</span></div></div>
+      <ol class="stepper" id="sim-stepper" aria-label="Route progress"></ol>
+    </div>
+    <details class="card sim-activity-details" id="sim-activity-details">
+      <summary class="sim-activity-summary">
+        <span class="sim-activity-summary-copy"><span class="sim-kicker">02 · LIVE OBSERVATIONS</span><strong>Node Activity</strong><span class="muted">Expand to see node actions, packets at the current node and the event log.</span></span>
+        <span class="sim-activity-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <section class="sim-activity-section" aria-labelledby="sim-observations-title">
+        <div class="sim-section-heading">
+          <div><span class="sim-kicker">LIVE DETAILS</span><h2 id="sim-observations-title">What is happening at each hop?</h2><p>Explanation, packets and the event history update together as the simulation runs.</p></div>
+        </div>
+        <div class="cockpit-side" aria-label="Explanation of the current step">
+          <article class="card sim-detail-card"><h3>What is happening</h3><ul class="evlist" id="sim-events"><li>Press Start to send the packet.</li></ul></article>
+          <article class="card sim-detail-card"><h3>Packets at the current node</h3><div class="tray" id="sim-tray"></div></article>
+          <article class="card sim-detail-card"><h3>Event log</h3><div class="log" id="sim-log" role="log"></div></article>
+        </div>
+      </section>
+    </details>
+  </div>
+  <div class="sim-section-heading sim-inspect-heading">
+    <div><span class="sim-kicker">03 · PACKET INSPECTION</span><h2>Inspect the current packet</h2><p>Select a fragment in the network or packet tray to inspect its header fields.</p></div>
+  </div>
+  <div class="sim-lower">
+    <article class="card" id="sim-hdr-card"><div class="card-head"><h2>Packet header now</h2><span class="muted" id="sim-hdr-sub">Click a packet to inspect it</span></div>
+      <div class="hdr-card compact" id="sim-hdr"></div><p class="hdr-note" id="sim-hdr-note"></p><div class="rawbox compact" id="sim-hdr-raw"></div>
+      <div class="row-end"><a class="btn small" id="sim-hdr-open" href="#inspector">Open in Header Inspector →</a></div></article>
+  </div>
+  <details class="card sim-timing-details" id="sim-timing-details">
+    <summary class="sim-timing-summary">
+      <span class="sim-timing-summary-copy"><span class="sim-kicker">OPTIONAL · ADVANCED VIEW</span><strong>View packet timing diagram</strong><span class="muted">Expand to inspect transmission, router processing and arrival times.</span></span>
+      <span class="sim-timing-summary-right"><span class="hud" id="sim-hud" aria-live="off"></span><span class="sim-timing-chevron" aria-hidden="true">⌄</span></span>
+    </summary>
+    <div class="sim-timing-content">
+      <div class="lad-wrap"><div id="sim-lad-head" class="lad-head"></div><div id="sim-lad-body" class="lad-body"></div></div>
+      <p class="muted small-note">Time runs downwards. Each line is one packet crossing one link; lines appear as the simulation reaches them. Pink blocks are router processing, ✂ marks fragmentation, dashed amber is ICMP. Click a line to inspect that packet.</p>
+    </div>
+  </details>
+  <details class="card sim-learning-panel sim-glossary-panel">
+    <summary><span class="sim-learning-summary-copy"><strong>Networking terms &amp; abbreviations</strong><span>Quick reference for the fields and concepts used in this experiment.</span></span><span class="sim-learning-chevron" aria-hidden="true"></span></summary>
+    <div class="sim-learning-body">
+      <dl class="sim-glossary">
+        <div><dt>MTU — Maximum Transmission Unit</dt><dd>The largest IP packet that a link can carry without needing fragmentation at that link.</dd></div>
+        <div><dt>Path MTU</dt><dd>The smallest MTU among the links along the selected route.</dd></div>
+        <div><dt>TTL — Time To Live</dt><dd>An IPv4 field reduced by each router to prevent packets circulating indefinitely.</dd></div>
+        <div><dt>Hop Limit</dt><dd>The IPv6 equivalent of TTL; reduced by each forwarding router.</dd></div>
+        <div><dt>DF — Don't Fragment</dt><dd>An IPv4 flag that tells routers not to fragment the packet. If it cannot be forwarded, an ICMP error may be returned.</dd></div>
+        <div><dt>MF — More Fragments</dt><dd>An IPv4 flag indicating that more fragments follow. It is cleared on the final fragment.</dd></div>
+        <div><dt>Fragment Offset</dt><dd>Indicates where a fragment's payload belongs in the original datagram, measured in 8-byte units.</dd></div>
+        <div><dt>ICMP</dt><dd>Internet Control Message Protocol, used for network error reports and diagnostic messages, including Fragmentation Needed.</dd></div>
+      </dl>
+      <p class="sim-learning-tip">IPv4 and IPv6 handle fragmentation differently. In IPv6, routers never fragment packets; the source uses the Fragment extension header when fragmentation is required.</p>
+    </div>
+  </details>
+  <div class="pager"><a class="btn" href="#procedure">← Procedure</a><a class="btn primary" href="#inspector">Header Inspector →</a></div>
+</div></section>
+
+<!-- ═══ 07 HEADER INSPECTOR ═══ -->
+<section class="view" id="view-inspector" data-view="inspector" aria-labelledby="h-insp"><div class="page">
+  <div class="page-head"><div class="eyebrow">Step 3</div><h1 id="h-insp">Packet Header Inspector</h1><p>Select a packet to explore its header visually. Fragmentation-related fields are highlighted, and you can compare fragments with their original datagram. Advanced packet-analysis views are available when you need them.</p></div>
+  <nav class="simulation-subnav" aria-label="Simulation sections">
+  <a href="#simulation" data-sim-section="simulation"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Live Simulation</span></a>
+  <a href="#inspector" data-sim-section="inspector"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Header Inspector</span></a>
+  <a href="#reassembly" data-sim-section="reassembly"><svg aria-hidden="true"><use href="#i-merge"/></svg><span>Reassembly</span></a>
+</nav>
+  <div id="insp-empty" class="note bad" hidden></div>
+
+  <!-- Header Inspector View Switcher -->
+  <div class="insp-view-switch" role="tablist" aria-label="Header Inspector layout mode" style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="btn sm insp-mode-btn active" id="btn-insp-rfc" data-mode="rfc">▦ Header Visualizer</button>
+    <button type="button" class="btn sm insp-mode-btn" id="btn-insp-wireshark" data-mode="wireshark">⌕ Advanced Packet Analysis</button>
+    <button type="button" class="btn sm insp-mode-btn" id="btn-insp-table" data-mode="table">☷ Field Table</button>
+  </div>
+
+  <!-- Wireshark 3-Pane Workbench (Default & Primary View) -->
+  <div id="ws-workbench" class="ws-workbench">
+    <div class="ws-toolbar">
+      <div class="ws-info-strip"><span class="badge ok">Live Capture</span> <span id="ws-active-packet-summary" class="mono font-bold">Select a packet from the list</span></div>
+      <div class="insp-opts">
+        <div class="field" style="margin-bottom:0;flex-direction:row;align-items:center;gap:8px">
+          <label for="ws-pane-compare" style="white-space:nowrap">Compare with</label>
+          <select id="ws-pane-compare" style="min-height:32px;padding:4px 8px;font-size:.82rem"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pane 1: Packet Stream List Table -->
+    <div class="ws-pane-list" id="ws-pane-list-container" aria-label="Packet capture list">
+      <table class="ws-packet-table" id="ws-packet-table">
+        <thead>
+          <tr>
+            <th style="width:45px">No.</th>
+            <th style="width:85px">Time (ms)</th>
+            <th style="width:160px">Source</th>
+            <th style="width:160px">Destination</th>
+            <th style="width:85px">Protocol</th>
+            <th style="width:75px">Length</th>
+            <th>Info / Header Details</th>
+          </tr>
+        </thead>
+        <tbody id="ws-packet-list-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Pane 2: Decoded Protocol Field Tree -->
+    <div class="ws-pane-tree" id="ws-pane-tree-container" aria-label="Decoded protocol tree">
+      <ul class="ws-tree" id="ws-tree-decode"></ul>
+    </div>
+
+    <!-- Pane 3: Raw Hexadecimal & ASCII / Binary Dump -->
+    <div class="ws-pane-hex" id="ws-pane-hex-container" aria-label="Raw hexadecimal and ASCII byte dump">
+      <div id="ws-raw-hex-dump"></div>
+    </div>
+
+    <!-- Interactive Field Explanation Card (Linked to Pane 2 & 3 Selection) -->
+    <div class="ws-field-card" id="ws-field-card" style="margin-top:4px"></div>
+  </div>
+
+  <!-- Classic 32-Bit RFC Architecture View Container -->
+  <div id="insp-rfc-container" class="insp-rfc-container" hidden>
+    <div class="insp2">
+      <aside class="insp-side card"><h2>Packets in this run</h2><div id="insp-list" role="listbox" aria-label="Packets"></div></aside>
+      <div class="insp-main">
+        <div class="insp-toolbar"><h2 id="insp-title" class="insp-title">Header</h2>
+          <div class="insp-opts"><div class="field"><label for="insp-compare">Compare with</label><select id="insp-compare"></select></div><div class="field"><label for="insp-format">Show values as</label><select id="insp-format"><option value="all">Decimal, hex and binary</option><option value="dec">Decimal only</option></select></div></div></div>
+        <div id="insp-meta"></div>
+        <div class="hdr-card" id="insp-grid"></div>
+        <p class="hdr-legend"><span class="sw frag"></span>Purple fields are the ones fragmentation uses. <span class="sw chg"></span><span id="insp-legend-note">Amber fields changed.</span> Bits are numbered 0 to 31 across. Select a field for an explanation.</p>
+        <div class="rawbox" id="insp-bytes"></div>
+        <article class="card" style="margin-top:14px"><div id="insp-explain"></div></article>
+        <article class="card" style="margin-top:14px"><h2>Trace of this packet</h2><div id="insp-trace"></div></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabular Breakdown View Container -->
+  <div id="insp-table-container" class="insp-table-container" hidden>
+    <details class="card insp-details" style="margin-top:14px" open><summary>All fields as a table</summary><div id="insp-tables"></div></details>
+  </div>
+
+  <article class="card" style="margin-top:16px"><h2>IPv4 versus IPv6 fragmentation</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aspect</th><th>IPv4</th><th>IPv6</th></tr></thead><tbody>
+    <tr><td>Who fragments</td><td>Source and routers (DF = 0)</td><td>Source only</td></tr><tr><td>Fragment information lives in</td><td>Base header (Identification, flags, Offset)</td><td>Separate Fragment extension header (Next Header = 44)</td></tr>
+    <tr><td>Identification</td><td>16 bits</td><td>32 bits</td></tr><tr><td>Header size</td><td>20 bytes (options aside)</td><td>40 bytes + 8 bytes Fragment header</td></tr>
+    <tr><td>Header checksum</td><td>Yes, recomputed at every router</td><td>None</td></tr><tr><td>Too big and cannot fragment</td><td>ICMP Type 3 Code 4 (DF = 1)</td><td>ICMPv6 Type 2 Packet Too Big</td></tr>
+    <tr><td>Minimum link MTU</td><td>68 bytes (576 commonly assumed)</td><td>1280 bytes</td></tr><tr><td>Reassembly timeout (this lab)</td><td>15 s</td><td>60 s (RFC 8200)</td></tr></tbody></table></div></article>
+  <div class="pager"><a class="btn" href="#simulation">← Live Simulation</a><a class="btn primary" href="#reassembly">Reassembly →</a></div>
+</div></section>
+
+<!-- ═══ 08 REASSEMBLY ═══ -->
+<section class="view" id="view-reassembly" data-view="reassembly" aria-labelledby="h-re"><div class="page">
+    <nav class="simulation-subnav" aria-label="Simulation sections">
+  <a href="#simulation" data-sim-section="simulation"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Live Simulation</span></a>
+  <a href="#inspector" data-sim-section="inspector"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Header Inspector</span></a>
+  <a href="#reassembly" data-sim-section="reassembly"><svg aria-hidden="true"><use href="#i-merge"/></svg><span>Reassembly</span></a>
+</nav>
+  <div class="page-head"><div class="eyebrow">Step 4</div>
+  <article class="card" id="re-scen-card" style="margin-bottom:16px"><h2>Reassembly scenarios</h2>
+    <p class="muted" style="margin-top:-4px">Explore three essential cases: successful delivery, out-of-order delivery and a lost fragment. The lab plays each case step by step and explains the expected result.</p>
+    <div class="scen-grid" id="re-scen" role="list"></div><div id="re-scen-info" class="scen-info" aria-live="polite"></div></article>
+<h1 id="h-re">Reassembly</h1><p>The destination rebuilds the packet from the fragments of your run. First see what your simulation delivered, then take control: deliver fragments in any order, lose some, and let the timer expire.</p></div>
+
+  <div id="re-empty" class="note bad" hidden></div>
+  <article class="card" style="margin-bottom:16px"><h2>Result of your simulation</h2><div id="re-run-summary"></div><div id="re-arrivals" style="margin-top:10px"></div></article>
+  <article class="card"><h2>Interactive reassembly buffer</h2>
+    <div class="row" id="re-datagram-picker-wrap" hidden style="align-items:end;margin-bottom:10px"><div class="field" style="max-width:380px"><label for="re-datagram-picker">Practise reassembly for</label><select id="re-datagram-picker"></select><div class="hint">Each datagram has its own identification, fragment set and reassembly buffer.</div></div></div>
+    <div class="controls" style="box-shadow:none;margin-bottom:10px"><button class="btn primary" id="re-next" type="button">Deliver next</button><button class="btn" id="re-all" type="button">Deliver all</button>
+      <label class="lbl" for="re-order">Order</label><select id="re-order" style="max-width:190px"><option value="natural">In order</option><option value="reversed">Reversed</option><option value="shuffled">Shuffled</option></select>
+      <button class="btn" id="re-advance" type="button">Advance clock +5 s</button><button class="btn" id="re-timeout" type="button">Advance to timeout</button><button class="btn" id="re-reset" type="button">Reset</button></div>
+    <p class="muted" style="font-size:.84rem">Click a fragment to deliver it now. Tick <b>Lose</b> on a fragment to drop it in transit. The clock is virtual; the timer starts when the first fragment arrives.</p>
+    <div class="tray" id="re-tray"></div>
+    <div id="re-status" style="margin-top:14px"></div><div id="re-buffer"></div><div class="log" id="re-log" style="margin-top:10px"></div></article>
+  <div class="pager"><a class="btn" href="#inspector">← Header Inspector</a><a class="btn primary" href="#results">Results →</a></div>
+</div></section>
+
+<!-- ═══ 09 RESULTS ═══ -->
+<section class="view" id="view-results" data-view="results" aria-labelledby="h-res"><div class="page">
+  <div class="page-head"><div class="eyebrow">Step 5</div><h1 id="h-res">Results</h1><p>Every number below comes from the run you just watched. Delays are simulated values, not measurements of a real network.</p></div>
+  <div id="res-empty" class="note bad" hidden></div>
+  <div class="btn-row" style="margin-bottom:14px"><button class="btn primary" id="res-rerun" type="button">Run again with a new random seed</button><a class="btn" href="#simulation">Watch it again</a></div>
+  <div id="res-banner"></div>
+  <section class="results-section results-summary-section" aria-labelledby="res-summary-title">
+    <div class="results-section-heading"><div><span class="results-kicker">01 · EXPERIMENT OUTCOME</span><h2 id="res-summary-title">Simulation summary</h2><p>See the outcome first, then explore the detailed measurements below.</p></div></div>
+    <div id="res-kpis" class="results-kpi-board" aria-label="Simulation statistics"></div>
+  </section>
+  <details class="results-panel-details">
+    <summary><span>Route &amp; timing analysis</span><small>Selected path and simulated delay breakdown</small><span class="results-panel-chevron" aria-hidden="true"></span></summary>
+  <section class="results-section" aria-labelledby="res-journey-title">
+    <div class="results-section-heading"><div><span class="results-kicker">02 · HOW THE PACKET TRAVELLED</span><h2 id="res-journey-title">Route &amp; timing</h2><p>Understand the selected path and what contributed to the delay.</p></div></div>
+    <div class="results-journey-grid">
+      <article class="card results-journey-card"><h3>Delay breakdown <span class="simnote">(simulated)</span></h3><div id="res-chart-delay"></div></article>
+      <article class="card results-journey-card"><h3>Selected route</h3><div id="res-route"></div></article>
+    </div>
+  </section>
+  </details>
+  <details class="results-panel-details">
+    <summary><span>Network &amp; hop-by-hop details</span><small>Router activity, forwarding and link utilisation</small><span class="results-panel-chevron" aria-hidden="true"></span></summary>
+  <section class="results-section" aria-labelledby="res-network-title">
+    <div class="results-section-heading"><div><span class="results-kicker">03 · NETWORK DETAILS</span><h2 id="res-network-title">Hop-by-hop &amp; network analysis</h2><p>Detailed forwarding, router activity, and link utilisation in full-width tables.</p></div></div>
+    <article class="card results-data-card"><h3>Per-hop analysis</h3><div id="res-hops"></div></article>
+    <article class="card results-data-card"><h3>Router statistics</h3><div id="res-routers"></div></article>
+    <article class="card results-data-card"><h3>Link utilisation &amp; efficiency</h3><div id="res-links"></div></article>
+  </section>
+  </details>
+  <details class="results-panel-details">
+    <summary><span>IPv4 versus IPv6 comparison</span><small>Compare both protocols using the same experiment settings</small><span class="results-panel-chevron" aria-hidden="true"></span></summary>
+  <section class="results-section" aria-labelledby="res-compare-title">
+    <div class="results-section-heading"><div><span class="results-kicker">04 · LEARN THE DIFFERENCE</span><h2 id="res-compare-title">IPv4 versus IPv6</h2><p>Compare both protocols on the same network and experiment settings.</p></div></div>
+    <article class="card results-data-card"><div id="res-compare-note"></div><div id="res-compare-table"></div><div id="res-chart-compare" class="results-compare-chart"></div></article>
+  </section>
+  </details>
+  <div class="pager"><a class="btn" href="#reassembly">← Reassembly</a><a class="btn primary" href="#quiz">Quiz →</a></div>
+</div></section>
+
+<!-- ═══ 10 QUIZ ═══ -->
+<section class="view" id="view-quiz" data-view="quiz" aria-labelledby="h-quiz"><div class="page">
+  <div class="page-head"><div class="eyebrow">Check your understanding</div><h1 id="h-quiz">Quiz</h1><p id="quiz-intro">Answer 8 randomly selected questions about IPv4, IPv6, routing, fragmentation and reassembly. Questions appear automatically when you open Quiz.</p></div>
+  <div class="quiz-inline-meta" aria-label="Quiz information"><span class="quiz-inline-tag">8 random questions · IPv4 + IPv6</span><span id="quiz-best" class="quiz-inline-best" aria-live="polite"></span></div>
+  <article class="card" id="quiz-card" hidden></article><article class="card" id="quiz-summary" hidden></article>
+  <div class="pager"><a class="btn" href="#results">← Results</a><a class="btn" href="#aim">Back to Overview</a></div>
+</div></section>
+
+<!-- ═══ 11 VIDEO AND REFERENCES ═══ -->
+<section class="view" id="view-resources" data-view="resources" aria-labelledby="h-resources"><div class="page">
+  <div class="page-head"><div class="eyebrow">Understand • Explore • Review</div><h1 id="h-resources">Lab Guide &amp; References</h1><p>Follow the animated experiment walkthrough, review key concepts and prepare with formulas, viva questions and trusted references.</p></div>
+
+  <div class="res-grid resources-media-grid">
+    <article class="card wt-card resources-walkthrough">
+    <div class="resources-card-heading">
+      <div><h2>Interactive animated walkthrough</h2><p class="muted">Explore packet creation, fragmentation, forwarding and reassembly step by step.</p></div>
+      <span class="badge">Works offline</span>
+    </div>
+    <div class="wt-stage" id="wt-stage" aria-live="polite"></div>
+    <div class="wt-cap"><b id="wt-title"></b><p id="wt-text"></p></div>
+    <div class="wt-bar"><i id="wt-prog"></i></div>
+    <div class="wt-controls">
+      <div class="wt-main-controls">
+        <button class="btn" id="wt-prev" type="button">⏮ Previous</button>
+        <button class="btn primary" id="wt-play" type="button">▶ Play</button>
+        <button class="btn" id="wt-next" type="button">Next ⏭</button>
+      </div>
+      <label class="check"><input type="checkbox" id="wt-narrate"> Narrate with the voice assistant</label>
+      <span class="wt-dots" id="wt-dots" role="tablist" aria-label="Walkthrough scenes"></span>
+    </div>
+    </article>
+    <article class="card resources-video-card">
+      <div class="resources-card-heading">
+        <div><h2>Project demonstration video</h2><p class="muted">Watch the complete walkthrough of the DCN Virtual Lab, including IPv4/IPv6 fragmentation and reassembly.</p></div>
+        <span class="badge">Video guide</span>
+      </div>
+      <div class="resources-video-embed">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/NWdpwFpJoME"
+          title="DCN Virtual Lab — IPv4 and IPv6 Fragmentation and Reassembly"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <p class="muted small-note">Video hosted on YouTube. If playback is unavailable, <a href="https://youtu.be/NWdpwFpJoME" target="_blank" rel="noopener noreferrer">watch it directly on YouTube</a>.</p>
+    </article>
+  </div>
+
+  <article class="card"><h2>Experiment write-up</h2>
+    <details class="topic"><summary>Aim</summary><p>To study how IPv4 and IPv6 handle a packet that is larger than the Maximum Transmission Unit (MTU) of a link: where fragmentation happens, what changes in the headers, and how the destination reassembles the packet.</p></details>
+    <details class="topic"><summary>Apparatus and software</summary><p>This virtual laboratory (a browser, no installation): random network generator, routing (Dijkstra, Bellman-Ford, A*, Floyd-Warshall), the fragmentation engine, the Live Simulation, the Header Inspector and the Reassembly lab.</p></details>
+    <details class="topic"><summary>Procedure</summary><ol><li>In <a href="#setup">Experiment Setup</a> choose IPv4 or IPv6, the number of routers, the packet size and the link MTUs.</li><li>Run the <a href="#simulation">Live Simulation</a>. Watch the router card, the payload map and the time diagram.</li><li>Open the <a href="#inspector">Header Inspector</a>. Compare a fragment with the packet it was made from.</li><li>Use the <a href="#reassembly">Reassembly lab</a> scenarios: lost, late, duplicate and overlapping fragments.</li><li>Read the <a href="#results">Results</a>, then take the <a href="#quiz">Quiz</a>.</li></ol></details>
+    <details class="topic"><summary>Observation table (fill in from the Results page)</summary><div class="table-wrap"><table class="data"><thead><tr><th>Packet size</th><th>Smallest MTU</th><th>Protocol</th><th>Fragments created</th><th>Where fragmented</th><th>Delivered?</th><th>Total delay</th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></details>
+    <details class="topic"><summary>Conclusion points</summary><ul><li>IPv4 routers fragment (DF = 0); IPv6 routers never do, only the source does after Packet Too Big.</li><li>Fragments carry the same Identification; Fragment Offset counts 8-byte units; MF / M = 0 marks the last fragment.</li><li>Only the destination reassembles. Lost fragments are not retransmitted by IP; the timer discards the packet.</li><li>Fragmenting adds header overhead and risk, so avoiding it with Path MTU Discovery is better.</li></ul></details>
+  </article>
+
+  <div class="res-grid">
+    <article class="card"><h2>Formula cheat-sheet</h2><div class="formula-box"><b>IPv4</b><code>Pmax = floor((MTU − 20) / 8) × 8</code><code>fragments = ceil((size − 20) / Pmax)</code><code>offset = byte start ÷ 8</code><code>MF = 1 on all but the last</code><b>IPv6</b><code>Dmax = floor((MTU − 40 − 8) / 8) × 8</code><code>fragments = ceil((size − 40) / Dmax)</code><code>Payload Length = 8 + data</code><code>M = 0 on the last fragment</code><b>Both</b><code>delay = transmission (bits ÷ bandwidth) + propagation + queueing + processing</code></div></article>
+    <article class="card"><h2>Viva questions</h2><ol class="viva"><li>Why must every fragment except the last carry a multiple of 8 data bytes?</li><li>Which device fragments in IPv4 and which in IPv6, and why did IPv6 change this?</li><li>What happens when DF = 1 and the packet is too big?</li><li>Why can a router fragment a fragment, and what happens to the offsets?</li><li>Why is the Identification field needed?</li><li>What does the destination do if one fragment is lost?</li><li>When is ICMP Time Exceeded sent during reassembly, and when not?</li><li>What is Path MTU Discovery?</li><li>Why does fragmentation reduce performance?</li><li>What is the smallest MTU that IPv4 and IPv6 links must support?</li></ol></article>
+  </div>
+
+  <article class="card"><h2>Glossary</h2><div class="gloss" id="gloss"></div></article>
+  <article class="card"><h2>References</h2><ul class="refs" id="refs"></ul><p class="muted small-note">Links open the official RFC Editor pages.</p></article>
+
+  <article class="card team-card" style="margin-top:16px"><h2>Laboratory Project Team · Experiment 04</h2><p class="muted">Data Communication and Networking · 6 members</p>
+    <div class="team">
+      <div class="member"><div class="avatar">BE</div><div><b>Biswajit E</b><span>2401109063</span></div></div>
+      <div class="member"><div class="avatar">RD</div><div><b>Rithik D</b><span>2401109065</span></div></div>
+      <div class="member"><div class="avatar">GJ</div><div><b>Gopi Ganesh J</b><span>2401109071</span></div></div>
+      <div class="member"><div class="avatar">GG</div><div><b>Govardhan G</b><span>2401109072</span></div></div>
+      <div class="member"><div class="avatar">MJ</div><div><b>Matthew Jeyaraj S</b><span>2401109079</span></div></div>
+      <div class="member"><div class="avatar">NA</div><div><b>Nishanth A</b><span>2401109088</span></div></div>
+    </div>
+  </article>
+  <div class="pager"><a class="btn" href="#quiz">← Quiz</a><a class="btn primary" href="#aim">Back to Overview →</a></div>
+</div></section>
+
+
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="settings-drawer" role="dialog" aria-modal="true" aria-label="Settings" aria-hidden="true">
+  <h2>Settings <button class="icon-btn" id="settings-close" type="button" aria-label="Close settings" style="background:var(--card-2);color:var(--ink);border-color:var(--line-2)">×</button></h2>
+  <div class="field"><span class="lbl">Theme</span><div class="seg" data-set="theme" role="radiogroup" aria-label="Theme"><button type="button" role="radio" aria-checked="false" data-v="light">Light</button><button type="button" role="radio" aria-checked="false" data-v="dark">Dark</button></div></div>
+  <div class="field"><span class="lbl">Text size</span><div class="seg" data-set="text" role="radiogroup" aria-label="Text size"><button type="button" role="radio" aria-checked="false" data-v="small">Small</button><button type="button" role="radio" aria-checked="false" data-v="medium">Medium</button><button type="button" role="radio" aria-checked="false" data-v="large">Large</button></div></div>
+  <div class="field"><span class="lbl">Reduce motion</span><div class="seg" data-set="motion" role="radiogroup" aria-label="Reduce motion"><button type="button" role="radio" aria-checked="false" data-v="system">System</button><button type="button" role="radio" aria-checked="false" data-v="on">On</button><button type="button" role="radio" aria-checked="false" data-v="off">Off</button></div><span class="hint">Removes decorative animation. The packet journey still plays; use Next Hop to step.</span></div>
+  <div class="field"><span class="lbl">Live Simulation</span>
+    <label class="check"><input type="checkbox" id="set-bench"> Show the node activity panel under the network</label>
+    <label class="check"><input type="checkbox" id="set-camera"> Camera follows the packets (zooms to each hop)</label>
+    <label class="check"><input type="checkbox" id="set-trails"> Motion trails behind packets</label>
+    <label class="check"><input type="checkbox" id="set-paymap"> Show the payload map above the network</label>
+    <label class="check"><input type="checkbox" id="set-pausehidden"> Pause when this tab is hidden</label>
+    <label class="check"><input type="checkbox" id="set-shortcuts"> Keyboard shortcuts (Space, ← →, R)</label></div>
+  <label class="check"><input type="checkbox" id="set-narration"> Read simulation events aloud (speech synthesis)</label>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <div class="btn-row"><button class="btn danger" id="set-reset" type="button">Reset all saved data</button></div><p class="hint muted" style="font-size:.78rem;margin-top:8px">Clears the saved protocol, network and appearance in this browser.</p>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/core/util.js"></script><script src="js/core/topology.js"></script><script src="js/core/routing.js"></script><script src="js/core/packets.js"></script>
+<script src="js/core/fragmentation.js"></script><script src="js/core/reassembler.js"></script><script src="js/core/simulator.js"></script><script src="js/core/quiz.js"></script>
+<script src="js/ui/dom.js"></script><script src="js/ui/state.js"></script><script src="js/ui/graph.js"></script><script src="js/ui/simfx.js"></script><script src="js/ui/headerview.js"></script><script src="js/ui/ladder.js"></script><script src="js/ui/resources.js"></script><script src="js/ui/voice.js"></script>
+<script src="js/ui/setup.js"></script><script src="js/ui/simview.js"></script><script src="js/ui/inspector.js"></script><script src="js/ui/reassembly.js"></script><script src="js/ui/results.js"></script><script src="js/ui/quizview.js"></script><script src="js/ui/explorer.js"></script><script src="js/ui/app.js"></script><script src="js/ui/bgfx.js"></script>
+</body>
+</html>

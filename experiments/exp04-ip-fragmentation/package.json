@@ -1,0 +1,12 @@
+{
+  "name": "dcn-virtual-lab",
+  "version": "7.3.42",
+  "private": true,
+  "description": "DCN Virtual Lab: interactive IPv4/IPv6 networking, routing, fragmentation, packet inspection and reassembly.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:browser": "python3 tests/browser_test.py && python3 tests/browser_sim_test.py",
+    "serve": "python3 -m http.server 8000"
+  },
+  "license": "UNLICENSED"
+}

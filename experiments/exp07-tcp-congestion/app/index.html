@@ -1,0 +1,1027 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCP Congestion Control | Virtual Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="tcp-animation.css">
+  <script src="js/chart.umd.js"></script>
+</head>
+
+<body>
+<!-- UNIVERSITY HEADER -->
+  <div class="university-header">
+
+    <div class="university-logo">
+      <img src="./assets/ptu-logo.jpeg"
+           alt="Puducherry Technological University Logo">
+    </div>
+
+    <div class="university-details">
+
+      <h1>PUDUCHERRY TECHNOLOGICAL UNIVERSITY</h1>
+
+      <h2>Department of Electronics and Communication Engineering</h2>
+
+      <h3>TCP Congestion Control Virtual Lab</h3>
+
+    </div>
+
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">TCP</span>
+      <span>VIRTUAL <b>LAB</b></span>
+    </a>
+
+    <nav id="mainNav">
+      <a href="#home" class="nav-link active" data-page="home">Home</a>
+      <a href="#theory" class="nav-link" data-page="theory">Theory</a>
+      <a href="#animation" class="nav-link" data-page="animation">Animation</a>
+      <a href="#experiment" class="nav-link" data-page="experiment">Experiment</a>
+      <a href="#results" class="nav-link" data-page="results">Results</a>
+      <a href="#quiz" class="nav-link" data-page="quiz">Quiz</a>
+      
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+
+    <!-- HOME PAGE -->
+
+    <section id="home" class="page active-page">
+
+      <div class="hero">
+
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse"></span>
+            DATA COMMUNICATION NETWORKS · TRANSPORT LAYER
+          </div>
+
+          <h1>
+            Understand the flow.<br>
+            <span>Control the congestion.</span>
+          </h1>
+
+          <p class="hero-text">
+            Explore how TCP adjusts its transmission rate, responds to packet loss,
+            and keeps a network stable through an interactive virtual laboratory.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn primary" data-go="experiment">
+              Launch experiment <span>→</span>
+            </button>
+
+            <button class="btn secondary" data-go="theory">
+              Explore theory
+            </button>
+          </div>
+
+          <div class="hero-note">
+            <span class="dot-green"></span>
+            Interactive TCP Reno teaching simulation
+          </div>
+        </div>
+
+        <div class="network-card">
+
+          <div class="network-card-head">
+            <span>NETWORK TOPOLOGY</span>
+            <span class="live-tag">● LIVE MODEL</span>
+          </div>
+
+          <div class="network-flow">
+
+          
+
+            <div class="packet-track">
+              <i></i><i></i><i></i>
+              <span>PACKETS</span>
+            </div>
+
+           
+
+            <div class="packet-track reverse">
+              <i></i><i></i><i></i>
+              <span>ACKs</span>
+            </div>
+
+            <div class="network-node">
+              <div class="node-icon">▣</div>
+              <b>Receiver</b>
+              <small>TCP destination</small>
+            </div>
+
+          </div>
+
+          <div class="network-card-foot">
+            <span>Congestion window</span>
+            <strong>cwnd <em>↗</em></strong>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">LEARNING MODULES</div>
+          <h2>Explore the experiment</h2>
+        </div>
+
+        <p>Learn each TCP mechanism, then combine them in one simulation.</p>
+      </div>
+
+      <div class="module-grid">
+
+        <article class="module-card">
+          <span class="module-number">01</span>
+          <div class="module-icon">↗</div>
+          <h3>Slow Start</h3>
+          <p>Observe how the congestion window grows rapidly at the beginning.</p>
+          <a href="slow-start.html" class="text-button">
+    Open simulation →
+</a>
+        </article>
+
+        <article class="module-card">
+          <span class="module-number">02</span>
+          <div class="module-icon">⌁</div>
+          <h3>Congestion Avoidance</h3>
+          <p>See the gradual, linear increase after reaching the threshold.</p>
+<a href="congestion-avoidance.html" class="text-button">
+    Open simulation →
+</a>
+        </article>
+
+        <article class="module-card">
+          <span class="module-number">03</span>
+          <div class="module-icon">⚡</div>
+          <h3>Loss & Recovery</h3>
+          <p>Introduce packet loss and compare Reno's recovery responses.</p>
+          <a href="recovery.html" class="text-button">
+    Open simulation →
+</a>
+        </article>
+
+        <article class="module-card">
+          <span class="module-number">04</span>
+          <div class="module-icon">↻</div>
+          <h3>Fast Retransmit</h3>
+          <p>Understand how TCP detects packet loss through duplicate ACKs and retransmits lost packets.</p>
+          <a href="fast-retransmit.html" class="text-button">
+            Open simulation →
+          </a>
+        </article>
+
+      </div>
+
+      <div class="callout">
+        <div>
+          <div class="eyebrow">YOUR VIRTUAL LAB</div>
+          <h2>Experiment. Observe. Understand.</h2>
+          <p>Change parameters, trigger network events and study the congestion-window graph.</p>
+        </div>
+
+        <button class="btn primary" data-go="experiment">Start learning →</button>
+      </div>
+
+    </section>
+
+
+    <!-- THEORY PAGE -->
+
+    <section id="theory" class="page">
+
+      <div class="page-heading">
+        <div class="eyebrow">TCP FUNDAMENTALS</div>
+        <h1>Understanding TCP & Congestion Control</h1>
+        <p>
+          Explore the fundamentals of TCP, why congestion occurs,
+          and how TCP manages network traffic efficiently.
+        </p>
+      </div>
+
+      <div class="theory-grid">
+
+        <article class="info-card wide">
+          <span class="tag">01 · INTRODUCTION</span>
+          <h2>What is TCP?</h2>
+          <p>
+            Transmission Control Protocol (TCP) is a connection-oriented
+            transport layer protocol that provides reliable and ordered
+            data delivery between devices over a network.
+          </p>
+          <p>
+            It uses acknowledgements, sequence numbers and retransmissions
+            to ensure that data reaches its destination correctly.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <span class="tag">02 · BASIC CONCEPT</span>
+          <h2>What is Congestion?</h2>
+          <p>
+            Network congestion occurs when the amount of data entering
+            a network exceeds its available capacity, causing delays,
+            packet loss and increased traffic.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <span class="tag">03 · IMPORTANCE</span>
+          <h2>Why is Congestion Control Needed?</h2>
+          <p>
+            It prevents network overload, reduces packet loss,
+            controls transmission rates and improves overall
+            network performance and stability.
+          </p>
+        </article>
+
+      </div>
+
+
+      <!-- TCP TERMINOLOGY -->
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">IMPORTANT PARAMETERS</div>
+          <h2>TCP Terminology</h2>
+        </div>
+
+        <p>Click each parameter to explore its function.</p>
+      </div>
+
+      <div class="theory-grid">
+
+        <button class="info-card term-card" data-term="cwnd" type="button">
+          <span class="tag">VARIABLE 01</span>
+          <h2>CWND</h2>
+          <p>Congestion Window</p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+        <button class="info-card term-card" data-term="ssthresh" type="button">
+          <span class="tag">VARIABLE 02</span>
+          <h2>SSThresh</h2>
+          <p>Slow Start Threshold</p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+        <button class="info-card term-card" data-term="rtt" type="button">
+          <span class="tag">VARIABLE 03</span>
+          <h2>RTT</h2>
+          <p>Round Trip Time</p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+        <button class="info-card term-card" data-term="ack" type="button">
+          <span class="tag">VARIABLE 04</span>
+          <h2>ACK</h2>
+          <p>Acknowledgement</p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+      </div>
+
+
+      <!-- SHARED EXPLANATION AREA -->
+
+      <div class="info-card wide" id="termExplanation" style="margin-top:20px;">
+        <span class="tag">INTERACTIVE EXPLANATION</span>
+        <h2>Select a card to explore</h2>
+        <p>
+          Detailed explanations of TCP parameters and congestion
+          control phases will appear here.
+        </p>
+      </div>
+
+
+      <!-- TCP CONGESTION CONTROL PHASES -->
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">TCP MECHANISM</div>
+          <h2>Phases of TCP Congestion Control</h2>
+        </div>
+
+        <p>Click each phase to understand how TCP controls congestion.</p>
+      </div>
+
+      <div class="theory-grid">
+
+        <button class="info-card phase-card" data-term="slowstart" type="button">
+          <span class="tag">PHASE 01</span>
+          <h2>Slow Start</h2>
+          <p>
+            TCP begins with a small congestion window and increases
+            it rapidly, approximately doubling every RTT.
+          </p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+        <button class="info-card phase-card" data-term="congestionavoidance" type="button">
+          <span class="tag">PHASE 02</span>
+          <h2>Congestion Avoidance</h2>
+          <p>
+            After reaching the threshold, TCP increases the
+            congestion window gradually.
+          </p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+        <button class="info-card phase-card" data-term="fastretransmit" type="button">
+          <span class="tag">PHASE 03</span>
+          <h2>Fast Retransmit</h2>
+          <p>
+            Three duplicate ACKs indicate possible packet loss
+            and trigger retransmission.
+          </p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+        <button class="info-card phase-card" data-term="fastrecovery" type="button">
+          <span class="tag">PHASE 04</span>
+          <h2>Fast Recovery</h2>
+          <p>
+            TCP Reno reduces its congestion window after detecting
+            loss and returns to Congestion Avoidance.
+          </p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+        <button class="info-card wide phase-card" data-term="timeout" type="button">
+          <span class="tag">TIMEOUT EVENT</span>
+          <h2>Retransmission Timeout</h2>
+          <p>
+            A timeout indicates a more serious congestion condition.
+            TCP reduces its threshold and restarts with a congestion
+            window of 1 MSS in this teaching model.
+          </p>
+          <span class="text-button">Explore →</span>
+        </button>
+
+      </div>
+            <div class="info-card wide" id="phaseExplanation" style="margin-top:20px;">
+        <span class="tag">PHASE EXPLANATION</span>
+        <h2>Select a TCP phase</h2>
+        <p>Click any phase above to understand how TCP congestion control works during that stage.</p>
+      </div>
+
+      <div class="notice">
+        <b>Model note:</b>
+        This virtual lab demonstrates a simplified educational
+        TCP Reno-style congestion control model. Actual TCP
+        implementations may include additional mechanisms.
+      </div>
+
+    </section>
+    <!-- ANIMATION PAGE -->
+
+<section id="animation" class="page">
+
+  <div class="heading-row">
+    <div>
+      <p class="eyebrow">INTERACTIVE VIRTUAL LAB</p>
+      <h2>Packet transmission & congestion recovery</h2>
+      <p class="muted">
+        Follow each data packet, returning ACK and retransmission between sender and receiver.
+      </p>
+    </div>
+
+    <span id="anim-phaseBadge" class="badge">READY</span>
+  </div>
+
+
+  <div class="stats">
+
+    <article>
+      <small>CONGESTION WINDOW</small>
+      <strong><span id="anim-cwndValue">1</span> MSS</strong>
+    </article>
+
+    <article>
+      <small>SLOW-START THRESHOLD</small>
+      <strong><span id="anim-ssthreshValue">8</span> MSS</strong>
+    </article>
+
+    <article>
+      <small>ROUND TRIP TIME</small>
+      <strong id="anim-rttValue">0</strong>
+    </article>
+
+    <article>
+      <small>PACKET LOSSES</small>
+      <strong id="anim-lossValue">0</strong>
+    </article>
+
+  </div>
+
+
+  <section class="card network-card">
+
+    <div class="network-head">
+      <h3>Live packet flow</h3>
+      <span id="anim-flowStatus">Waiting to start</span>
+    </div>
+
+    <div class="network" id="anim-network">
+
+      <div class="endpoint sender">
+        <div class="device-icon">⇧</div>
+        <b>Sender</b>
+        <small>TCP source</small>
+      </div>
+
+      <div class="lane">
+
+        <div class="lane-label">
+          DATA PACKETS&nbsp; →
+        </div>
+
+        <div class="track" id="anim-dataTrack"></div>
+
+        <div class="lane-label ack-label">
+          ← &nbsp;ACKNOWLEDGEMENTS
+        </div>
+
+        <div class="track ack-track" id="anim-ackTrack"></div>
+
+        <div class="router">
+          <span>◇</span>
+          <small>NETWORK</small>
+        </div>
+
+      </div>
+
+      <div class="endpoint receiver">
+        <div class="device-icon">⇩</div>
+        <b>Receiver</b>
+        <small>TCP destination</small>
+      </div>
+
+    </div>
+
+
+    <div class="event-message" id="anim-eventMessage" aria-live="polite">
+      Press Start to begin packet transmission.
+    </div>
+
+
+    <div class="block-key">
+
+      <span>
+        <i class="key data"></i>Data packet
+      </span>
+
+      <span>
+        <i class="key ack"></i>ACK
+      </span>
+
+      <span>
+        <i class="key duplicate"></i>Duplicate ACK
+      </span>
+
+      <span>
+        <i class="key retransmit"></i>Retransmission
+      </span>
+
+      <span>
+        <i class="key loss"></i>Loss / timeout
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <div class="lower-grid">
+
+    <section class="card graph-card">
+
+      <div class="network-head">
+        <h3>Congestion window graph</h3>
+        <small>CWND vs RTT</small>
+      </div>
+
+      <canvas
+        id="anim-cwndGraph"
+        height="270"
+        aria-label="Congestion window graph">
+      </canvas>
+
+      <div class="legend">
+
+        <span>
+          <i class="dot blue"></i>CWND
+        </span>
+
+        <span>
+          <i class="dot orange"></i>SSThresh
+        </span>
+
+        <span>
+          <i class="dot red"></i>Loss / timeout event
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <section class="card controls">
+
+      <h3>Simulation controls</h3>
+
+      <label>
+        Slow-start threshold
+        <output id="anim-thresholdOut">8 MSS</output>
+
+        <input
+          id="anim-initialThreshold"
+          type="range"
+          min="4"
+          max="32"
+          step="1"
+          value="8">
+      </label>
+
+
+      <label>
+        Animation speed
+        <output id="anim-speedOut">1×</output>
+
+        <input
+          id="anim-speed"
+          type="range"
+          min="1"
+          max="3"
+          step="1"
+          value="1">
+
+        <small class="field-note">
+          1× is slowest and easiest to observe.
+        </small>
+      </label>
+
+
+      <label>
+        Retransmission timeout
+        <output id="anim-rtoOut">3 s</output>
+
+        <input
+          id="anim-rto"
+          type="range"
+          min="1"
+          max="10"
+          step="1"
+          value="3">
+
+        <small class="field-note">
+          How long TCP waits before declaring a timeout.
+        </small>
+      </label>
+
+
+      <label>
+        Packets to lose
+        <output id="anim-lossCountOut">1 packet</output>
+
+        <input
+          id="anim-lossCount"
+          type="range"
+          min="1"
+          max="5"
+          step="1"
+          value="1">
+
+        <small class="field-note">
+          Number of outgoing packets to drop in the next transmission round.
+        </small>
+      </label>
+
+
+      <label>
+        Specific packet numbers to lose
+
+        <input
+          id="anim-lossPacketIds"
+          type="text"
+          inputmode="numeric"
+          placeholder="e.g. 3, 5, 8">
+
+        <small class="field-note">
+          Optional: enter future packet numbers separated by commas.
+          Leave blank to use the packet-loss count above.
+        </small>
+      </label>
+
+
+      <label>
+        Loss event type
+
+        <select id="anim-lossMode">
+
+          <option value="duplicate">
+            3 duplicate ACKs – Fast Retransmit + Fast Recovery
+          </option>
+
+          <option value="timeout">
+            Retransmission timeout
+          </option>
+
+        </select>
+
+      </label>
+
+
+      <div class="button-row">
+
+        <button id="anim-startBtn" class="primary">
+          ▶ Start
+        </button>
+
+        <button id="anim-pauseBtn">
+          Ⅱ Pause
+        </button>
+
+        <button id="anim-resetBtn">
+          ↻ Reset
+        </button>
+
+      </div>
+
+
+      <button id="anim-lossBtn" class="danger full">
+        ⚡ Trigger packet loss
+      </button>
+
+
+      <p class="hint">
+        Start the simulation, then trigger a loss. The selected number
+        of packets will be dropped; the selected recovery method will
+        be shown in the packet lane and graph.
+      </p>
+
+    </section>
+
+  </div>
+
+
+  <section class="card log-card">
+
+    <h3>Event log</h3>
+
+    <ol id="anim-eventLog">
+      <li>
+        Simulation ready. Initial CWND = 1 MSS.
+      </li>
+    </ol>
+
+  </section>
+
+</section>
+
+
+    <!-- EXPERIMENT PAGE -->
+
+    <section id="experiment" class="page">
+
+      <div class="page-heading">
+        <div class="eyebrow">INTERACTIVE LAB</div>
+        <h1>Run the simulation</h1>
+        <p>
+          Start the model, watch the congestion window change and
+          introduce loss events to study TCP Reno behaviour.
+        </p>
+      </div>
+
+      <div class="lab-layout">
+
+        <div class="lab-main">
+
+          <div class="panel">
+
+            <div class="panel-title">
+              <div>
+                <span class="tag">LIVE SIMULATION</span>
+                <h2>Congestion window over time</h2>
+              </div>
+
+              <span class="status-pill" id="runStatus">● READY</span>
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="cwndChart" aria-label="Congestion window versus RTT chart"></canvas>
+            </div>
+
+            <div class="chart-legend">
+              <span><i class="legend-blue"></i> cwnd (MSS)</span>
+              <span><i class="legend-dash"></i> ssthresh</span>
+            </div>
+
+          </div>
+
+
+          <div class="panel topology-panel">
+
+            <div class="panel-title">
+              <div>
+                <span class="tag">PACKET FLOW</span>
+                <h2>Sender → Router → Receiver</h2>
+              </div>
+
+              <span class="small-muted" id="rttLabel">RTT: 0</span>
+            </div>
+
+            <div class="flow-visual">
+
+              <div class="flow-node">
+                <div class="flow-symbol">▤</div>
+                <b>Sender</b>
+                <small>Transmits data</small>
+              </div>
+
+              <div class="flow-line">
+                <div class="moving-packets" id="movingPackets">
+                  <i></i><i></i><i></i>
+                </div>
+                <span>DATA PACKETS</span>
+              </div>
+
+              <div class="flow-node router-node">
+                <div class="flow-symbol">◇</div>
+                <b>Router</b>
+                <small id="routerStatus">Normal traffic</small>
+              </div>
+
+              <div class="flow-line ack-line">
+                <div class="moving-packets" id="movingAcks">
+                  <i></i><i></i>
+                </div>
+                <span>ACKNOWLEDGEMENTS</span>
+              </div>
+
+              <div class="flow-node">
+                <div class="flow-symbol">▣</div>
+                <b>Receiver</b>
+                <small>Receives data</small>
+              </div>
+
+            </div>
+
+            <div class="event-message" id="eventMessage">
+              Ready. Start the simulation to transmit packets.
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <aside class="lab-side">
+
+          <div class="panel controls">
+
+            <div class="panel-title">
+              <div>
+                <span class="tag">CONTROL PANEL</span>
+                <h2>Experiment settings</h2>
+              </div>
+            </div>
+
+            <label for="initialCwnd">
+              Initial cwnd <output id="initialCwndOut">1 MSS</output>
+            </label>
+            <input id="initialCwnd" type="range" min="1" max="5" value="1">
+
+            <label for="threshold">
+              Initial ssthresh <output id="thresholdOut">16 MSS</output>
+            </label>
+            <input id="threshold" type="range" min="4" max="32" step="1" value="16">
+
+            <label for="speed">
+              Simulation speed <output id="speedOut">1.0×</output>
+            </label>
+            <input id="speed" type="range" min="1" max="4" value="2">
+
+            <div class="control-divider"></div>
+
+            <label for="lossType">Packet-loss event</label>
+
+            <select id="lossType">
+              <option value="duplicate">3 duplicate ACKs (Fast Retransmit)</option>
+              <option value="timeout">Retransmission timeout</option>
+            </select>
+
+            <button id="lossBtn" class="btn danger full" disabled>
+              ⚡ Introduce packet loss
+            </button>
+
+            <div class="button-row">
+              <button id="startBtn" class="btn primary">▶ Start</button>
+              <button id="pauseBtn" class="btn secondary" disabled>Ⅱ Pause</button>
+            </div>
+
+            <button id="resetBtn" class="btn reset full">
+              ↻ Reset experiment
+            </button>
+
+            <p class="control-hint">
+              Tip: Start the simulation and introduce a loss event while it is running.
+            </p>
+
+          </div>
+
+
+          <div class="metrics-grid">
+
+            <div class="metric">
+              <span>CONGESTION WINDOW</span>
+              <strong id="cwndValue">1 <small>MSS</small></strong>
+            </div>
+
+            <div class="metric">
+              <span>SLOW-START THRESHOLD</span>
+              <strong id="ssthreshValue">16 <small>MSS</small></strong>
+            </div>
+
+            <div class="metric">
+              <span>ROUND-TRIP TIME</span>
+              <strong id="rttValue">0</strong>
+            </div>
+
+            <div class="metric">
+              <span>PACKET-LOSS EVENTS</span>
+              <strong id="lossValue">0</strong>
+            </div>
+
+          </div>
+
+
+          <div class="panel phase-panel">
+            <span class="tag">CURRENT TCP PHASE</span>
+            <h2 id="phaseValue">Ready</h2>
+            <p id="phaseDescription">
+              Start the experiment to observe TCP congestion control.
+            </p>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+
+    <!-- RESULTS PAGE -->
+
+    <section id="results" class="page">
+
+      <div class="page-heading">
+        <div class="eyebrow">EXPERIMENT SUMMARY</div>
+        <h1>Results & observations</h1>
+        <p>
+          Review the simulation metrics and use the observations
+          in your lab record.
+        </p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="metric">
+          <span>ROUNDS COMPLETED</span>
+          <strong id="resultRtt">0</strong>
+        </div>
+
+        <div class="metric">
+          <span>FINAL cwnd</span>
+          <strong id="resultCwnd">1 MSS</strong>
+        </div>
+
+        <div class="metric">
+          <span>LOSS EVENTS</span>
+          <strong id="resultLoss">0</strong>
+        </div>
+
+        <div class="metric">
+          <span>FINAL PHASE</span>
+          <strong id="resultPhase">Ready</strong>
+        </div>
+
+      </div>
+
+
+      <div class="panel">
+
+        <div class="panel-title">
+          <h2>Observation guide</h2>
+          <button class="btn secondary small-btn" id="refreshResults">
+            Refresh summary
+          </button>
+        </div>
+
+        <ol class="observation-list">
+          <li>
+            During Slow Start, the congestion window grows exponentially
+            (approximately doubles per RTT in this model).
+          </li>
+
+          <li>
+            After reaching ssthresh, the simulation enters Congestion
+            Avoidance and increases cwnd linearly.
+          </li>
+
+          <li>
+            Three duplicate ACKs trigger Fast Retransmit and Fast Recovery
+            in the Reno-style model.
+          </li>
+
+          <li>
+            A retransmission timeout reduces cwnd to 1 MSS and restarts
+            Slow Start.
+          </li>
+
+          <li>
+            Packet loss reduces the sending window, helping TCP respond
+            to possible congestion.
+          </li>
+        </ol>
+
+      </div>
+
+      <div class="notice">
+        <b>For your lab record:</b>
+        Include the initial cwnd and ssthresh, the event you introduced,
+        screenshots of the graph before and after loss, and a short
+        comparison of duplicate-ACK and timeout responses.
+      </div>
+
+    </section>
+
+
+    <!-- QUIZ PAGE -->
+
+    <section id="quiz" class="page">
+
+      <div class="page-heading">
+        <div class="eyebrow">CHECK YOUR UNDERSTANDING</div>
+        <h1>Knowledge check</h1>
+        <p>
+          Answer these questions to test your understanding
+          of TCP congestion control.
+        </p>
+      </div>
+
+      <div class="quiz-card">
+
+        <div class="quiz-progress">
+          <span id="quizCount">QUESTION 1 OF 5</span>
+          <span id="quizScore">SCORE: 0</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="quizProgress"></div>
+        </div>
+
+        <h2 id="questionText"></h2>
+
+        <div id="answerOptions" class="answer-options"></div>
+
+        <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+
+        <div class="quiz-actions">
+          <button class="btn primary" id="nextQuestion" disabled>
+            Next question →
+          </button>
+
+          <button class="btn reset" id="restartQuiz">
+            Restart quiz
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <span>TCP VIRTUAL LAB</span>
+    <span>Data Communication Networks · Transport Layer</span>
+    <span>Educational simulation</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="tcp-animation.js"></script>
+
+</body>
+</html>

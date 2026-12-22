@@ -1,0 +1,449 @@
+/* V7.3.4 · Live Simulation layout only.
+   The network now uses the entire content width; activity information is below in aligned cards. */
+#view-simulation > .page.wide { max-width: 1770px; width: 100%; padding-inline: clamp(14px, 2.4vw, 36px); }
+#view-simulation .cockpit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; }
+#view-simulation .cockpit-main { min-width: 0; width: 100%; }
+#view-simulation .sim-top { align-items: center; gap: 14px; margin-bottom: 16px; }
+#view-simulation .sim-top h1 { font-size: clamp(1.65rem, 2.3vw, 2.15rem); letter-spacing: -.03em; }
+#view-simulation .sim-top .simnote { max-width: 70ch; line-height: 1.5; font-size: .83rem; }
+#view-simulation .cockpit-main > .controls { display: flex; flex-wrap: wrap; gap: 9px; padding: 11px 13px; margin-bottom: 10px; overflow: visible; }
+#view-simulation .cockpit-main > .controls .btn { min-height: 39px; padding: 8px 15px; }
+#view-simulation .controls .speed { margin-left: auto; }
+#view-simulation .statusbar { display: flex; align-items: center; gap: 12px 18px; padding: 12px 16px; }
+#view-simulation .statusbar .title { flex: 1 1 275px; line-height: 1.4; }
+#view-simulation .sim-tweaks { margin-bottom: 14px; }
+#view-simulation .sim-tweaks > summary { min-height: 44px; }
+#view-simulation .sim-section-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 13px; }
+#view-simulation .sim-section-heading .sim-kicker { color: #087c99; font-weight: 850; font-size: .73rem; letter-spacing: .14em; }
+#view-simulation .sim-section-heading h2 { margin: 4px 0 2px; font-size: clamp(1.13rem, 1.7vw, 1.45rem); line-height: 1.3; color: var(--ink); }
+#view-simulation .sim-section-heading p { margin: 2px 0 0; color: var(--muted); font-size: .87rem; line-height: 1.55; }
+#view-simulation .sim-heading-tip { display: inline-flex; padding: 7px 11px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: .79rem; white-space: nowrap; }
+/* Full-width diagram: no empty right column, no restricted 380px sidebar. */
+#view-simulation .sim-canvas { width: 100%; min-width: 0; padding: clamp(9px, 1.2vw, 16px); overflow: hidden; }
+#view-simulation #sim-graph { width: 100%; min-width: 0; }
+#view-simulation #sim-graph .topo-svg:not(.is-vertical) { display: block; width: 100%; height: auto; max-height: none; min-height: 0; }
+#view-simulation #sim-graph .topo-svg.is-vertical { width: 100%; height: auto; max-height: none; min-height: 0; }
+#view-simulation .sim-canvas .canvas-chips { gap: 8px; padding-bottom: 11px; }
+#view-simulation .sim-canvas .canvas-chips .badge { padding: 7px 11px; font-size: .8rem; }
+#view-simulation #sim-paymap { margin-bottom: 8px; padding: 10px 13px; }
+#view-simulation #sim-paymap .pm-bar { height: 26px; }
+#view-simulation #sim-paymap .pm-head { font-size: .79rem; gap: 14px; flex-wrap: wrap; }
+#view-simulation .sim-canvas .legend { gap: 7px 17px; padding-top: 12px; font-size: .76rem; }
+#view-simulation .stepper { margin-top: 10px; margin-bottom: 5px; padding: 13px 7px 20px; border-bottom: 1px solid var(--line-2); }
+/* Activity panels remain visually associated with the diagram without stealing its width. */
+#view-simulation .sim-activity-section { min-width: 0; margin-top: 8px; }
+#view-simulation .cockpit-side { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 14px; position: static; top: auto; max-height: none; overflow: visible; padding: 0; }
+#view-simulation .cockpit-side .sim-detail-card { margin: 0; display: flex; flex-direction: column; min-width: 0; min-height: 175px; padding: 19px 20px; border: 1px solid var(--line); border-radius: 16px; }
+#view-simulation .cockpit-side .sim-detail-card h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 13px; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
+#view-simulation .cockpit-side .sim-detail-card h3::before { content: ''; flex: none; width: 4px; height: 1.05em; border-radius: 4px; background: linear-gradient(180deg,#06b6d4,#6366f1); }
+#view-simulation #sim-events { max-height: 250px; overflow-y: auto; min-width: 0; }
+#view-simulation #sim-events li { font-size: .88rem; line-height: 1.55; overflow-wrap: anywhere; }
+#view-simulation #sim-tray { min-width: 0; flex: 1; align-content: start; gap: 7px; }
+#view-simulation #sim-tray .pk-chip { min-width: 84px; flex: 0 1 auto; }
+#view-simulation #sim-log { max-height: 270px; min-height: 102px; width: 100%; box-sizing: border-box; flex: 1; font-size: .78rem; line-height: 1.55; overflow: auto; }
+#view-simulation .sim-empty-hint { color: var(--muted); font-size: .84rem; line-height: 1.55; padding: 12px; border: 1px dashed var(--line-2); background: var(--card-2); border-radius: 10px; align-self: start; }
+#view-simulation .sim-empty-log { color: var(--muted); border-bottom: 0; padding: 13px 4px; font-family: var(--sans); font-size: .84rem; line-height: 1.5; }
+/* Keep related technical cards together in a neat balanced row. */
+#view-simulation .sim-inspect-heading { margin-top: 25px; }
+#view-simulation .sim-lower { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 14px; margin-top: 0; }
+#view-simulation .sim-lower .card { min-width: 0; border-radius: 16px; padding: 20px; }
+#view-simulation .sim-lower .card h2 { font-size: 1.08rem; }
+/* Story mode hides section labels along with its normal graph and side panels. */
+#view-simulation.story-mode-on .sim-network-heading,
+#view-simulation.story-mode-on .sim-activity-section,
+#view-simulation.story-mode-on .sim-inspect-heading { display: none !important; }
+@media (max-width: 1120px) {
+  #view-simulation .cockpit-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-simulation .cockpit-side .sim-detail-card:last-child { grid-column: 1 / -1; min-height: 120px; }
+}
+@media (max-width: 760px) {
+  #view-simulation .sim-top { align-items: flex-start; }
+  #view-simulation .sim-top .simnote { max-width: none; }
+  #view-simulation .sim-heading-tip { white-space: normal; }
+  #view-simulation .cockpit-side, #view-simulation .sim-lower { grid-template-columns: minmax(0, 1fr); }
+  #view-simulation .cockpit-side .sim-detail-card:last-child { grid-column: auto; }
+  #view-simulation .cockpit-side .sim-detail-card { min-height: 115px; padding: 16px; }
+  #view-simulation .sim-lower .card { padding: 15px; }
+  #view-simulation #sim-graph .topo-svg.is-vertical { max-height: none; }
+  #view-simulation .cockpit-main > .controls { gap: 7px; padding: 10px; }
+  #view-simulation .cockpit-main > .controls .btn { flex: 1 1 auto; }
+  #view-simulation .controls .speed { width: 100%; min-width: 0; justify-content: space-between; }
+  #view-simulation .sim-section-heading { margin-top: 17px; }
+  #view-simulation .sim-canvas .canvas-chips .badge { font-size: .73rem; padding: 5px 8px; }
+  #view-simulation .sim-canvas .legend { font-size: .7rem; }
+}
+@media (max-width: 420px) {
+  #view-simulation .sim-canvas { padding: 7px; }
+  #view-simulation .sim-heading-tip { display: none; }
+}
+[data-theme="dark"] #view-simulation .sim-kicker { color: #67e8f9; }
+/* Keep the current simulation step visible while scrolling through the larger diagram. */
+@media (min-width: 1100px) {
+  #view-simulation .cockpit-main .statusbar {
+    position: sticky;
+    top: calc(var(--nav-h) + 4px);
+    z-index: 8;
+    box-shadow: 0 5px 16px rgba(15, 23, 42, .12);
+  }
+}
+@media (max-width: 760px) {
+  /* Advanced controls remain available on tap, without the lengthy summary on phones. */
+  #view-simulation .sim-tweaks > summary span { display: none; }
+}
+
+
+/* V7.3.12 — optional timing diagram disclosure at the bottom of Live Simulation. */
+#view-simulation .sim-timing-details {
+  margin-top: 14px;
+  padding: 0;
+  overflow: hidden;
+}
+#view-simulation .sim-timing-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+#view-simulation .sim-timing-summary::-webkit-details-marker { display: none; }
+#view-simulation .sim-timing-summary::marker { content: ""; }
+#view-simulation .sim-timing-summary-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+#view-simulation .sim-timing-summary-copy strong { font-size: 1rem; }
+#view-simulation .sim-timing-summary-copy .sim-kicker { margin: 0; }
+#view-simulation .sim-timing-summary-copy .muted { font-size: .84rem; }
+#view-simulation .sim-timing-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+#view-simulation .sim-timing-chevron {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--accent);
+  font-size: 1.25rem;
+  transition: transform .18s ease;
+}
+#view-simulation .sim-timing-details[open] .sim-timing-chevron { transform: rotate(180deg); }
+#view-simulation .sim-timing-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+#view-simulation .sim-timing-content {
+  padding: 0 20px 18px;
+  border-top: 1px solid var(--line);
+}
+#view-simulation .sim-timing-content .lad-wrap { margin-top: 14px; }
+#view-simulation.story-mode-on .sim-timing-details { display: none !important; }
+@media (max-width: 680px) {
+  #view-simulation .sim-timing-summary { padding: 13px 14px; }
+  #view-simulation .sim-timing-summary-right { gap: 6px; }
+  #view-simulation .sim-timing-summary-right .hud { display: none; }
+  #view-simulation .sim-timing-content { padding: 0 12px 14px; }
+}
+
+
+/* V7.3.13 — compact Live Simulation canvas and collapsible Node Activity. */
+#view-simulation .sim-canvas {
+  padding: clamp(8px, 1vw, 13px);
+}
+#view-simulation #sim-graph .topo-svg:not(.is-vertical),
+#view-simulation #sim-graph .topo-svg.is-vertical {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(360px, 58vh, 560px);
+  min-height: 0;
+  object-fit: contain;
+}
+#view-simulation .sim-activity-details {
+  margin-top: 12px;
+  padding: 0;
+  overflow: hidden;
+}
+#view-simulation .sim-activity-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 19px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+#view-simulation .sim-activity-summary::-webkit-details-marker { display: none; }
+#view-simulation .sim-activity-summary::marker { content: ""; }
+#view-simulation .sim-activity-summary-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+#view-simulation .sim-activity-summary-copy strong { font-size: 1rem; }
+#view-simulation .sim-activity-summary-copy .sim-kicker { margin: 0; }
+#view-simulation .sim-activity-summary-copy .muted { font-size: .84rem; }
+#view-simulation .sim-activity-chevron {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--accent);
+  font-size: 1.25rem;
+  transition: transform .18s ease;
+}
+#view-simulation .sim-activity-details[open] .sim-activity-chevron { transform: rotate(180deg); }
+#view-simulation .sim-activity-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+#view-simulation .sim-activity-details .sim-activity-section {
+  margin: 0;
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--line);
+}
+#view-simulation .sim-activity-details .sim-section-heading { margin-top: 14px; }
+@media (max-width: 680px) {
+  #view-simulation #sim-graph .topo-svg:not(.is-vertical),
+  #view-simulation #sim-graph .topo-svg.is-vertical {
+    max-height: min(54vh, 420px);
+  }
+  #view-simulation .sim-activity-summary { padding: 13px 14px; }
+  #view-simulation .sim-activity-details .sim-activity-section { padding: 0 12px 14px; }
+}
+
+
+/* V7.3.13 — compact Live Simulation canvas and collapsible Node Activity. */
+#view-simulation .sim-canvas { padding: clamp(8px, 1vw, 13px); }
+#view-simulation #sim-graph .topo-svg:not(.is-vertical),
+#view-simulation #sim-graph .topo-svg.is-vertical {
+  display: block; width: 100%; height: auto;
+  max-height: clamp(360px, 58vh, 560px); min-height: 0; object-fit: contain;
+}
+#view-simulation .sim-activity-details { margin-top: 12px; padding: 0; overflow: hidden; }
+#view-simulation .sim-activity-summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 15px 19px; cursor: pointer; list-style: none; user-select: none;
+}
+#view-simulation .sim-activity-summary::-webkit-details-marker { display: none; }
+#view-simulation .sim-activity-summary::marker { content: ""; }
+#view-simulation .sim-activity-summary-copy { display: grid; gap: 4px; min-width: 0; }
+#view-simulation .sim-activity-summary-copy strong { font-size: 1rem; }
+#view-simulation .sim-activity-summary-copy .sim-kicker { margin: 0; }
+#view-simulation .sim-activity-summary-copy .muted { font-size: .84rem; }
+#view-simulation .sim-activity-chevron {
+  display: inline-grid; place-items: center; flex: 0 0 auto; width: 30px; height: 30px;
+  border: 1px solid var(--line); border-radius: 9px; color: var(--accent);
+  font-size: 1.25rem; transition: transform .18s ease;
+}
+#view-simulation .sim-activity-details[open] .sim-activity-chevron { transform: rotate(180deg); }
+#view-simulation .sim-activity-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+#view-simulation .sim-activity-details .sim-activity-section {
+  margin: 0; padding: 0 18px 18px; border-top: 1px solid var(--line);
+}
+#view-simulation .sim-activity-details .sim-section-heading { margin-top: 14px; }
+@media (max-width: 680px) {
+  #view-simulation #sim-graph .topo-svg:not(.is-vertical),
+  #view-simulation #sim-graph .topo-svg.is-vertical { max-height: min(54vh, 420px); }
+  #view-simulation .sim-activity-summary { padding: 13px 14px; }
+  #view-simulation .sim-activity-details .sim-activity-section { padding: 0 12px 14px; }
+}
+
+
+/* V7.3.25 — Live Simulation follows the selected site theme.
+   Dark mode keeps the original navy cockpit; light mode uses the site's
+   pale blue surfaces and readable slate/cyan graph styling. */
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas {
+  background:
+    radial-gradient(900px 340px at 15% -10%, rgba(99,102,241,.075), transparent 60%),
+    radial-gradient(800px 320px at 95% 110%, rgba(6,182,212,.075), transparent 60%),
+    linear-gradient(180deg, #f8fbff 0%, #edf4fb 100%) !important;
+  border: 1px solid #cbd8e8 !important;
+  box-shadow: 0 14px 34px rgba(30, 64, 120, .10) !important;
+  color: #17243b;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas::before {
+  background-image:
+    linear-gradient(rgba(71,85,105,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71,85,105,.075) 1px, transparent 1px) !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .node .card {
+  fill: #dbeafe !important;
+  stroke: #4f75b9 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .node.router .card {
+  fill: #e0e7ff !important;
+  stroke: #6476c7 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .node.source .card {
+  fill: #cffafe !important;
+  stroke: #0891b2 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .node.destination .card {
+  fill: #dcfce7 !important;
+  stroke: #16a34a !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .node text.role {
+  fill: #52627a !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .node text.name {
+  fill: #17243b !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .node .nbadge circle {
+  fill: #f8fafc !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .edge {
+  stroke: #94a3b8 !important;
+  opacity: .9 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .edge.route {
+  stroke: #0891b2 !important;
+  opacity: 1 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .edge.alt,
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .edge.assigned-route {
+  stroke: #8b5cf6 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .chip rect {
+  fill: #ffffff !important;
+  stroke: #94a3b8 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .chip text {
+  fill: #1e293b !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .chip.tight rect {
+  fill: #fef3c7 !important;
+  stroke: #d97706 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .chip.tight text {
+  fill: #92400e !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .legend {
+  color: #475569 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation .sim-canvas .canvas-chips .badge {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+:root:not([data-theme="dark"]) #view-simulation #sim-paymap {
+  background: #ffffff;
+  border-color: #cbd8e8;
+  color: #334155;
+}
+:root:not([data-theme="dark"]) #view-simulation #sim-paymap .pm-head b {
+  color: #1e293b;
+}
+:root:not([data-theme="dark"]) #view-simulation #sim-paymap .pm-head span,
+:root:not([data-theme="dark"]) #view-simulation #sim-paymap .pm-scale {
+  color: #64748b;
+}
+:root:not([data-theme="dark"]) #view-simulation #sim-paymap .pm-bar {
+  background: repeating-linear-gradient(135deg, #e2e8f0 0 6px, #f8fafc 6px 12px);
+  border-color: #cbd5e1;
+}
+:root:not([data-theme="dark"]) #view-simulation .dock {
+  color: #334155;
+  background: linear-gradient(145deg, #ffffff, #edf4ff);
+  border-color: #cbd8e8;
+  box-shadow: 0 8px 22px rgba(30,64,120,.08);
+}
+:root:not([data-theme="dark"]) #view-simulation .dock.idle {
+  color: #64748b;
+}
+:root:not([data-theme="dark"]) #view-simulation .dock-idle b {
+  color: #1e293b;
+}
+:root:not([data-theme="dark"]) #view-simulation .bench.docked .bench-head b {
+  color: #1e293b;
+}
+:root:not([data-theme="dark"]) #view-simulation .bench.docked .bench-head small {
+  color: #64748b;
+}
+:root:not([data-theme="dark"]) #view-simulation .bench.docked .bench-row {
+  color: #475569;
+  border-top-color: #e2e8f0;
+}
+:root:not([data-theme="dark"]) #view-simulation .bench.docked .bench-row b {
+  color: #1e293b;
+}
+:root:not([data-theme="dark"]) #view-simulation .bench.docked .gauge {
+  background: #e2e8f0;
+}
+:root:not([data-theme="dark"]) #view-simulation .bench.docked .gauge-cap {
+  color: #64748b;
+}
+:root:not([data-theme="dark"]) #view-simulation .bench.docked .gauge-mtu {
+  background: #334155;
+  box-shadow: none;
+}
+:root:not([data-theme="dark"]) #view-simulation .bench.docked .gauge-mtu i {
+  background: #334155;
+  color: #ffffff;
+}
+
+
+/* V7.3.32 — student-friendly Live Simulation learning panels */
+#view-simulation .sim-learning-guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 11px 0 13px; }
+#view-simulation .sim-learning-panel { min-width: 0; margin: 0 0 10px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--card); box-shadow: var(--shadow); }
+#view-simulation .sim-learning-guides .sim-learning-panel { margin: 0; }
+#view-simulation .sim-learning-panel > summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 11px 14px; cursor: pointer; list-style: none; user-select: none; }
+#view-simulation .sim-learning-panel > summary::-webkit-details-marker { display: none; }
+#view-simulation .sim-learning-panel > summary::marker { content: ''; }
+#view-simulation .sim-learning-summary-copy { display: grid; gap: 3px; flex: 1; min-width: 0; }
+#view-simulation .sim-learning-summary-copy strong { color: var(--ink); font-size: .9rem; line-height: 1.35; }
+#view-simulation .sim-learning-summary-copy > span { color: var(--muted); font-size: .77rem; line-height: 1.4; }
+#view-simulation .sim-learning-chevron { width: 9px; height: 9px; flex: 0 0 9px; margin-right: 4px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .18s ease; }
+#view-simulation .sim-learning-panel[open] > summary { border-bottom: 1px solid var(--line); background: var(--card-2); }
+#view-simulation .sim-learning-panel[open] .sim-learning-chevron { transform: rotate(45deg); }
+#view-simulation .sim-learning-panel > summary:hover { background: var(--card-2); }
+#view-simulation .sim-learning-panel > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+#view-simulation .sim-learning-body { padding: 13px 15px 15px; color: var(--ink-2); font-size: .84rem; line-height: 1.6; }
+#view-simulation .sim-learning-body > p:first-child { margin-top: 0; }
+#view-simulation .sim-learning-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 11px; }
+#view-simulation .sim-learning-outcomes > div,
+#view-simulation .sim-control-guide > div { display: grid; gap: 3px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--card-2); }
+#view-simulation .sim-learning-outcomes b,
+#view-simulation .sim-control-guide b { color: var(--ink); font-size: .8rem; }
+#view-simulation .sim-learning-outcomes span,
+#view-simulation .sim-control-guide span { color: var(--muted); font-size: .77rem; line-height: 1.45; }
+#view-simulation .sim-control-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#view-simulation .sim-hop-explainer { display: grid; gap: 9px; margin: 0; padding-left: 22px; }
+#view-simulation .sim-hop-explainer li { padding-left: 3px; }
+#view-simulation .sim-hop-explainer b { display: block; color: var(--ink); }
+#view-simulation .sim-hop-explainer span { display: block; color: var(--muted); }
+#view-simulation .sim-learning-tip { margin: 12px 0 0; padding: 9px 11px; border-left: 3px solid var(--accent); border-radius: 7px; background: var(--card-2); color: var(--muted); font-size: .8rem; }
+#view-simulation .sim-glossary-panel { margin-top: 14px; }
+#view-simulation .sim-glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+#view-simulation .sim-glossary > div { min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--card-2); }
+#view-simulation .sim-glossary dt { margin: 0 0 3px; color: var(--ink); font-size: .8rem; font-weight: 800; }
+#view-simulation .sim-glossary dd { margin: 0; color: var(--muted); font-size: .77rem; line-height: 1.5; }
+#view-simulation.story-mode-on .sim-learning-guides { display: none !important; }
+@media (max-width: 760px) {
+  #view-simulation .sim-learning-guides { grid-template-columns: 1fr; }
+  #view-simulation .sim-learning-outcomes,
+  #view-simulation .sim-control-guide,
+  #view-simulation .sim-glossary { grid-template-columns: 1fr; }
+  #view-simulation .sim-learning-panel > summary { min-height: 54px; padding: 10px 12px; }
+  #view-simulation .sim-learning-body { padding: 11px 12px 13px; }
+}
+
+
+/* V7.3.39 — playback controls scroll the network map into view. */
+#view-simulation #sim-network-heading,
+#view-simulation .sim-canvas,
+#view-simulation #sim-graph {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}

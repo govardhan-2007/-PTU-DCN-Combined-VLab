@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Lab Portal | DCN</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home" data-base="">
+  <div id="site-header"></div>
+
+  <div class="container layout">
+    <main class="main">
+      <h1>Preface</h1>
+      <p>The journey of an engineer is shaped by the ability to transform theoretical concepts into practical understanding. In <strong>Data Communication Networks</strong>, this transformation is especially important, as frames, packets and segments travel across links and protocols that cannot be directly observed.</p>
+      <p>While textbooks introduce error control, routing, flow control and application protocols through equations and diagrams, true understanding emerges when students can watch a frame get corrupted, a datagram get fragmented or a congestion window collapse &mdash; and then change the parameters to see why. Seeing a protocol respond to user-defined inputs often becomes the moment where learning truly connects.</p>
+      <p>This <strong>Virtual Laboratory for Data Communication Networks</strong> is designed to bridge the gap between theory and practice. It provides an interactive environment where students can explore error detection and correction, fragmentation and routing, reliable transport, mobility support and application layer protocols without the limitations of physical laboratory resources.</p>
+      <p>Learners can inject errors, vary packet loss, move a mobile node and repeat experiments as needed, and adjust parameters without any risk. Whether it is observing how a CRC catches a burst error or understanding how TCP backs off after a loss, the focus remains on learning rather than on limitations.</p>
+      <p>This approach encourages curiosity and confidence, allowing learners to engage more deeply with network protocols and develop a clearer, more intuitive understanding of how data communication networks work.</p>
+
+      <h2>Features</h2>
+      <p>This Virtual Laboratory is designed to make learning data communication networks more intuitive and engaging. Instead of only reading equations or static diagrams, students can interact with live simulations and observe how protocols behave in real time.</p>
+      <ul>
+        <li>Visualize frames, packets and segments through animated, step-by-step simulations.</li>
+        <li>Inject single-bit, burst and random errors and observe detection and correction instantly.</li>
+        <li>Compare protocols such as Go-Back-N and Selective Repeat and measure throughput under packet loss.</li>
+        <li>Modify parameters such as MTU, window size, loss rate and topology and instantly view the resulting changes.</li>
+        <li>Listen to voice-assisted explanations, watch demo videos and repeat experiments without any hardware limitations.</li>
+      </ul>
+
+      <h2>How This Virtual Lab Helps You Learn</h2>
+      <ul>
+        <li>Every experiment follows the same flow: Aim, Theory, Procedure, Simulation, Demo Video and Quiz.</li>
+        <li>Experiments are grouped by protocol layer &mdash; Data Link, Network, Transport, Mobile-IP and Application.</li>
+        <li>Animated, colourful simulations turn abstract protocol rules into something you can see.</li>
+        <li>A built-in voice assistant reads the aim, theory and procedure aloud.</li>
+      </ul>
+
+      <h2>Who Can Use This Lab?</h2>
+      <ul>
+        <li>Undergraduate students learning data communication network fundamentals.</li>
+        <li>Students preparing for laboratory sessions and examinations.</li>
+        <li>Learners who wish to revise concepts through visual and interactive methods.</li>
+        <li>Faculty members using simulations as a teaching aid.</li>
+      </ul>
+
+      <h2>List of Laboratory Experiments</h2>
+      <table class="exp-table">
+        <thead><tr><th>Sl. No</th><th>Experiment Name</th><th>Domain</th><th>Action</th></tr></thead>
+        <tbody id="exp-table-body"></tbody>
+      </table>
+      <p class="table-note">Adaptive Error Detection (switching between VRC / LRC / CRC by channel error rate) is built jointly by Teams 01&ndash;03 as an extension of experiments 01&ndash;03.</p>
+    </main>
+
+    <aside class="sidebar">
+      <figure class="side-card">
+        <h3>ECE Department</h3>
+        <img src="assets/img/department.jpg" width="420" height="313" alt="Department of Electronics and Communication Engineering building">
+        <figcaption>Department of Electronics and Communication Engineering</figcaption>
+      </figure>
+      <figure class="side-card">
+        <h3>Virtual Lab in Action</h3>
+        <img src="assets/img/lab-action.jpg" width="420" height="634" alt="Students using the virtual lab">
+        <figcaption>Students exploring simulations in the laboratory</figcaption>
+      </figure>
+      <section class="co-panel">
+        <h3>Course Outcomes</h3>
+        <div class="co-bar"></div>
+        <p class="co-sub">Master the fundamental concepts of data communication networks through hands-on experimentation</p>
+        <div id="outcome-list"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="site-footer">&copy; Puducherry Technological University &middot; Virtual Laboratory for Data Communication Networks</footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/experiments.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/fx.js"></script>
+</body>
+</html>

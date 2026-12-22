@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation | Mobile IP Virtual Lab</title>
+  <meta name="description" content="Interactive Mobile IP simulation: select Tamil Nadu locations, enter a message, watch packet encapsulation, tunneling, and delivery with real binary waveform.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/global.css">
+  <style>
+    /* Clean white page title */
+    .lab-page-title {
+      font-family: var(--lab-font-title);
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.85) !important;
+      letter-spacing: 0.08em !important;
+    }
+
+    /* Light glass panels with dark text */
+    
+    
+
+    /* Session 3 - Cosmic Dark Blue Reference Theme */
+    .session3-panel {
+      background: linear-gradient(135deg, rgba(14, 20, 48, 0.96) 0%, rgba(20, 28, 68, 0.96) 100%) !important;
+      border: 1.5px solid rgba(0, 240, 255, 0.45) !important;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(0, 240, 255, 0.08) !important;
+      border-radius: 24px !important;
+      padding: 26px 28px !important;
+      color: #ffffff !important;
+      margin-bottom: 24px;
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+    .session3-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .session3-badge {
+      background: linear-gradient(135deg, #a855f7, #6366f1);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 4px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 0 14px rgba(168,85,247,0.5);
+      letter-spacing: 0.02em;
+    }
+    .session3-title {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ffffff !important;
+      letter-spacing: 0.02em;
+    }
+    .session3-subtitle {
+      color: rgba(220, 235, 255, 0.85);
+      font-size: 0.95rem;
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+
+    .session3-box {
+      background: rgba(10, 15, 38, 0.75);
+      border: 1px solid rgba(86, 184, 232, 0.35);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      overflow-y: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+    .session3-pill {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 5px 18px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(124, 58, 237, 0.35);
+      letter-spacing: 0.03em;
+    }
+
+    /* A. Packet Transformation Cards (7-Stage Horizontal Scrollable Sequence) */
+    .pkt-transform-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      overflow-x: auto;
+      overflow-y: visible !important;
+      max-height: none !important;
+      height: auto !important;
+      padding: 8px 4px 14px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(56, 189, 248, 0.55) rgba(15, 23, 42, 0.6);
+    }
+    .pkt-transform-row::-webkit-scrollbar {
+      height: 7px;
+    }
+    .pkt-transform-row::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 999px;
+    }
+    .pkt-transform-row::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.55);
+      border-radius: 999px;
+    }
+    .pkt-transform-row::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.85);
+    }
+    .pkt-step-card {
+      flex: 0 0 198px;
+      min-width: 198px;
+      max-width: 198px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1.5px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+    .pkt-reg-icon, .pkt-bind-icon {
+      width: 100%;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .pkt-step-card.is-active-step {
+      border-color: #00f0ff;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.6), inset 0 0 12px rgba(0, 240, 255, 0.2);
+      transform: translateY(-4px) scale(1.03);
+      background: rgba(15, 23, 56, 0.95);
+    }
+    .pkt-step-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .pkt-step-title .pkt-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 600;
+      display: block;
+    }
+    .pkt-blocks-wrap {
+      display: flex;
+      gap: 4px;
+      align-items: stretch;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .pkt-block {
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .block-ip {
+      background: #38bdf8;
+      color: #082f49;
+      border: 1px solid #7dd3fc;
+      flex: 1.1;
+    }
+    .block-data {
+      background: #fde047;
+      color: #713f12;
+      border: 1px solid #fef08a;
+      flex: 0.9;
+    }
+    .block-outer {
+      background: #f472b6;
+      color: #831843;
+      border: 1px solid #fbcfe8;
+      width: 100%;
+      margin-bottom: 4px;
+    }
+    .block-inner-combined {
+      background: #38bdf8;
+      color: #082f49;
+      border: 1px solid #7dd3fc;
+      width: 100%;
+    }
+    .pkt-blocks-stacked {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .pkt-tunnel-cylinder {
+      width: 100%;
+      height: 68px;
+      background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.45) 100%);
+      border: 2px solid #10b981;
+      border-radius: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.4), inset 0 0 10px rgba(16, 185, 129, 0.3);
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      position: relative;
+    }
+    .tunnel-inner-pkt {
+      display: flex;
+      flex-direction: column;
+      width: 90%;
+      gap: 2px;
+    }
+    .block-outer-mini {
+      background: #f472b6;
+      color: #831843;
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 2px 4px;
+      line-height: 1.15;
+    }
+    .block-inner-mini {
+      background: #38bdf8;
+      color: #082f49;
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 2px 4px;
+      line-height: 1.15;
+    }
+    .pkt-laptop-icon {
+      width: 100%;
+      height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .laptop-screen {
+      width: 72px;
+      height: 46px;
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+    .laptop-check {
+      font-size: 1.3rem;
+      color: #10b981;
+      filter: drop-shadow(0 0 6px #10b981);
+      font-weight: 900;
+    }
+    .laptop-base {
+      width: 88px;
+      height: 6px;
+      background: #38bdf8;
+      border-radius: 0 0 6px 6px;
+      margin-top: 2px;
+    }
+    .pkt-step-desc {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .pkt-arrow {
+      font-size: 1.25rem;
+      color: #38bdf8;
+      font-weight: 900;
+      flex-shrink: 0;
+      align-self: center;
+      padding: 0 1px;
+      text-shadow: 0 0 8px rgba(56,189,248,0.7);
+    }
+
+    /* B. Digital Bitstream Badges & Legend */
+    .session3-info-badge {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.82rem;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .bit-legend {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(10, 15, 30, 0.85);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      color: #e2e8f0;
+      pointer-events: none;
+    }
+    .leg-item { display: flex; align-items: center; }
+    .leg-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 3px;
+      margin-right: 6px;
+      border-radius: 2px;
+    }
+    .leg-tx { background: #00f0ff; box-shadow: 0 0 6px #00f0ff; }
+    .leg-up { background: #c084fc; box-shadow: 0 0 6px #c084fc; }
+
+    /* C. RF Two-Column Layout */
+    .rf-two-col-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .rf-two-col-layout { grid-template-columns: 1fr; }
+    }
+    .rf-canvas-wrap {
+      background: rgba(5, 10, 25, 0.75);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rf-info-card {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.8), rgba(49, 46, 129, 0.6));
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .rf-pill-title {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 4px 12px;
+      border-radius: 14px;
+      display: inline-block;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(124,58,237,0.4);
+    }
+    .rf-bullets {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .rf-bullets li { margin-bottom: 4px; }
+    .rf-tower-graphic {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Map Packet Transformation Badges */
+    .map-pkt-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 12px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+    .map-pkt-orig {
+      background: #0284c7;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(2,132,199,0.85);
+    }
+    .map-pkt-encap {
+      background: linear-gradient(135deg, #db2777, #7c3aed);
+      border: 2px solid #f472b6;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(219,39,119,0.9);
+      flex-direction: column;
+      gap: 2px;
+    }
+    .map-pkt-tunnel {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border: 2px solid #34d399;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(16,185,129,0.95);
+      flex-direction: column;
+      gap: 2px;
+    }
+    .map-pkt-decap {
+      background: linear-gradient(135deg, #7c3aed, #0284c7);
+      border: 2px solid #a855f7;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(124,58,237,0.85);
+      flex-direction: column;
+      gap: 2px;
+    }
+    .map-pkt-delivered {
+      background: #059669;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(5,150,105,0.9);
+    }
+
+    /* Local Offline Geographical Map */
+    .mip-local-map-viewport {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      background: #cfe9f7;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .mip-local-map-viewport.is-dragging {
+      cursor: grabbing;
+    }
+    @media (max-width: 640px) {
+      .mip-local-map-viewport {
+        height: 420px;
+      }
+    }
+    .mip-local-map-stage {
+      position: relative;
+      height: 100%;
+      max-width: 100%;
+      aspect-ratio: 1280 / 1590;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .mip-local-map-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .mip-local-map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .mip-local-pkt-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .mip-local-pkt-anchor {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .mip-map-zoom-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mip-map-zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(8, 20, 52, 0.88);
+      color: #e0f2fe;
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .mip-map-zoom-btn:hover {
+      background: rgba(14, 165, 233, 0.9);
+      color: #ffffff;
+    }
+    .mip-tunnel-dash {
+      stroke-dasharray: 22 14;
+      animation: mipTunnelDash 1.2s linear infinite;
+    }
+    @keyframes mipTunnelDash {
+      to { stroke-dashoffset: -36; }
+    }
+    #mip-map { display: none !important; }
+
+    /* Section 2 two-column layout */
+    .sim-sec2-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .sim-sec2-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Stages List */
+    .mip-stages {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      counter-reset: stage-num;
+    }
+    .mip-stages li {
+      counter-increment: stage-num;
+      padding: 9px 12px 9px 42px;
+      position: relative;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #334155;
+      transition: all 0.25s;
+    }
+    .mip-stages li::before {
+      content: counter(stage-num);
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .mip-stages li.mip-done {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .mip-stages li.mip-done::before {
+      background: #10b981;
+    }
+    .mip-stages li.mip-active {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+    .mip-stages li.mip-active::before {
+      background: #2563eb;
+    }
+
+    /* Live Info Panel */
+    #mip-info-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    #mip-info-stage-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+    #mip-info-desc {
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .mip-info-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .mip-info-badge {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+    .mip-info-badge span {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    #mip-info-status {
+      font-size: 0.84rem;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .lab-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lab-controls button {
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    #mip-start {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    }
+    #mip-start:hover:not(:disabled) { background: #1d4ed8; }
+    #mip-pause, #mip-resume, #mip-reset {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+    #mip-pause:hover:not(:disabled),
+    #mip-resume:hover:not(:disabled),
+    #mip-reset:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+    .lab-controls button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Form selectors */
+    .lab-field select, .lab-field input[type="text"] {
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      border-radius: 8px !important;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    .lab-field select:focus, .lab-field input[type="text"]:focus {
+      border-color: #2563eb !important;
+      outline: none;
+    }
+
+    /* ASCII bit cards */
+    .lab-bits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .mip-bit {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 8px;
+      text-align: center;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: #334155;
+    }
+    .mip-bit b {
+      display: block;
+      color: #2563eb;
+      font-size: 0.92rem;
+      font-family: var(--lab-font-body);
+    }
+    .mip-bit small { color: #64748b; }
+    .mip-bit.mip-hot {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    /* Packet Structure Layers */
+    .mip-pkt-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.82rem;
+    }
+    .mip-pkt-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .mip-pkt-legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+    .mip-layer {
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 8px 0;
+      background: #f8fafc;
+    }
+    .mip-layer h4 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+    .mip-layer.mip-inner {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+    }
+    .mip-layer.mip-payload {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+    .mip-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 3px 12px;
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+    }
+    .mip-fields span:nth-child(odd) { color: #64748b; }
+    .mip-fields span:nth-child(even) { color: #0f172a; font-weight: 600; }
+
+    /* Waveform and Modulations */
+    #mip-wave, #mip-rf-canvas {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #cbd5e1;
+      margin-top: 6px;
+    }
+    #mip-binary-out {
+      font-family: Consolas, monospace;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+      word-break: break-all;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.88rem;
+      min-height: 2em;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Modulation selector buttons */
+    .mod-btn-group {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    .mod-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mod-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    }
+    .mod-desc-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+      line-height: 1.55;
+    }
+
+    /* Troubleshooting Study Cases - Stacked Book-like Panels (Transferred from Learning Page) */
+    .cases-stacked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .case-book-panel {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      box-shadow: 0 4px 16px rgba(4, 10, 28, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: all 0.22s ease;
+    }
+    .case-book-panel:hover {
+      transform: translateX(4px);
+      border-color: #56B8E8;
+      box-shadow: 0 6px 18px rgba(10,15,36,0.12);
+    }
+    .case-book-badge {
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #101a35, #1e293b);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(16,26,53,0.22);
+    }
+    .case-book-badge .badge-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #38bdf8;
+      font-family: 'Cinzel', Georgia, serif;
+    }
+    .case-book-badge .badge-lbl {
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .case-book-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .case-book-content h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: #0f172a !important;
+      font-weight: 700;
+    }
+    .case-book-content p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #475569 !important;
+      line-height: 1.5;
+    }
+    .case-book-action {
+      flex-shrink: 0;
+    }
+    .case-view-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff !important;
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(37,99,235,0.3);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .case-view-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37,99,235,0.4);
+    }
+    @media (max-width: 768px) {
+      .case-book-panel {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px;
+      }
+      .case-book-action {
+        width: 100%;
+      }
+      .case-view-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* Section 3 Dynamic Packet Serializer & NRZ-L Controls */
+    .s3-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s3-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .s3-top-btn.run {
+      background: linear-gradient(135deg, #22d3ee, #00d2ff);
+      color: #041028;
+      border: 1px solid #67e8f9;
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
+    }
+    .s3-top-btn.run:hover:not(:disabled) {
+      box-shadow: 0 0 26px rgba(0, 210, 255, 0.75);
+      transform: translateY(-1px);
+    }
+    .s3-top-btn.pause {
+      background: rgba(15, 23, 42, 0.92);
+      color: #e2e8f0;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+    }
+    .s3-top-btn.pause:hover:not(:disabled) {
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .s3-top-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .s3-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 12px;
+    }
+    @media (max-width: 1024px) {
+      .s3-telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .s3-telemetry-grid { grid-template-columns: 1fr; }
+    }
+    .s3-tele-card {
+      background: rgba(10, 18, 44, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .s3-tele-lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .s3-tele-val {
+      font-size: 0.84rem;
+      color: #f8fafc;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .s3-tele-stage-val {
+      color: #fde047;
+    }
+    .s3-prog-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+    .s3-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #22d3ee);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+      transition: width 0.08s linear;
+    }
+    .s3-packet-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+    .s3-seg-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      min-width: 0;
+      overflow: hidden;
+      word-wrap: break-word;
+    }
+    .s3-seg-outer {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+    .s3-seg-inner {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+    .s3-seg-payload {
+      background: rgba(6, 78, 59, 0.42);
+      border: 1px solid rgba(52, 211, 153, 0.65);
+      color: #d1fae5;
+    }
+    .s3-seg-bits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      line-height: 1.55;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin-top: 6px;
+      opacity: 0.94;
+      color: #cbd5e1;
+    }
+    .s3-stage-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .s3-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10, 18, 44, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 210, 255, 0.16);
+      transition: all 0.2s ease;
+    }
+    .s3-nav-btn:hover:not(:disabled) {
+      border-color: #22d3ee;
+      background: rgba(14, 116, 144, 0.35);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.4);
+    }
+    .s3-nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .pkt-step-card {
+      cursor: pointer;
+    }
+
+    /* 3-Row Signal Transmission & Digital Bitstream */
+    .s3-wave-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s3-wave-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .s3-wave-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .s3-wave-label-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s3-wave-label-card.is-cyan {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .s3-wave-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #c4b5fd;
+    }
+    .s3-wave-label-card.is-cyan .s3-wave-icon {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #67e8f9;
+    }
+    .s3-wave-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+    .s3-wave-sub {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+    .s3-wave-canvas-box {
+      position: relative;
+      width: 100%;
+      background: rgba(5, 10, 25, 0.78);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+    }
+    .s3-wave-canvas-box canvas {
+      width: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body class="lab-page">
+
+  <!-- Original Background Video -->
+  <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="../assets/videos/video-simulation-poster.jpg" aria-hidden="true">
+    <source src="../assets/videos/video-simulation.mp4" type="video/mp4">
+  </video>
+  <div class="bg-video-overlay" aria-hidden="true"></div>
+
+
+  <!-- Background Video: Pink Dreamcore video -->
+  
+  
+
+  <!-- Navigation -->
+  <nav id="lab-nav" data-active="simulation"></nav>
+
+  <main class="lab-wrap">
+
+    <header class="lab-hero">
+      <h1 class="lab-page-title">SIMULATION</h1>
+      <p class="lab-page-sub">Interactive Mobile IP Laboratory: Configuration, Geographical Packet Flow &amp; Waveform Analysis</p>
+      <div class="lab-page-bar"></div>
+    </header>
+
+    <!-- ================================================================
+         NETWORK CONFIGURATION & MESSAGE ENCODING
+         ================================================================ -->
+    <section class="lab-panel-white" aria-labelledby="sec1-config-h">
+      <h2 id="sec1-config-h">Network Configuration &amp; Message Encoding</h2>
+
+      <!-- Row 1: 3 Location Selectors on ONE horizontal row on desktop with short labels CN, HA, FA -->
+      <div class="sim-loc-row">
+        <label class="lab-field">
+          <b>CN</b>
+          <select id="mip-sel-cn"><option value="">Select CN location</option></select>
+        </label>
+        <label class="lab-field">
+          <b>HA</b>
+          <select id="mip-sel-ha"><option value="">Select HA location</option></select>
+        </label>
+        <label class="lab-field">
+          <b>FA</b>
+          <select id="mip-sel-fa"><option value="">Select FA location</option></select>
+        </label>
+        <div style="display:flex;align-items:flex-end;">
+          <button class="lab-btn" id="mip-loc-ok" type="button" style="height:42px;white-space:nowrap;">Confirm Locations</button>
+        </div>
+      </div>
+      <p class="lab-msg" id="mip-loc-msg" role="status" style="margin-bottom:14px;"></p>
+
+      <!-- Row 2: Message Input & 8-Bit ASCII Conversion Control -->
+      <div class="sim-msg-row">
+        <label class="lab-field" style="flex:1;">
+          Transmission Message (ASCII, up to 40 characters)
+          <input id="mip-input" type="text" maxlength="40" autocomplete="off" placeholder="e.g., Mobile IP Lab 2026">
+        </label>
+        <div style="display:flex;align-items:flex-end;">
+          <button class="lab-btn" id="mip-msg-ok" type="button" style="height:42px;white-space:nowrap;">Convert to 8-Bit ASCII</button>
+        </div>
+      </div>
+      <p class="lab-msg" id="mip-text-msg" role="status"></p>
+
+      <!-- 8-Bit ASCII Binary Display -->
+      <div id="mip-bits" class="lab-bits" aria-label="ASCII binary representation"></div>
+    </section>
+
+    <!-- ================================================================
+         LIVE PACKET SIMULATION (Two-Column Layout)
+         ================================================================ -->
+    <section class="lab-panel-dark" aria-labelledby="sec2-sim-h">
+      <h2 id="sec2-sim-h">Live Packet Simulation &amp; Geographical Routing</h2>
+
+      <div class="sim-sec2-grid">
+        <!-- Left Side: Local Offline Tamil Nadu Geographical Map -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;">Tamil Nadu Geographical Map</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:0.75rem;font-weight:700;">
+              <span style="background:rgba(14,165,233,0.2);border:1px solid #38bdf8;color:#e0f2fe;padding:2px 8px;border-radius:999px;">CN</span>
+              <span style="background:rgba(245,158,11,0.2);border:1px solid #fbbf24;color:#fef3c7;padding:2px 8px;border-radius:999px;">HA</span>
+              <span style="background:rgba(168,85,247,0.2);border:1px solid #c084fc;color:#f3e8ff;padding:2px 8px;border-radius:999px;">FA</span>
+              <span style="background:rgba(16,185,129,0.22);border:1px solid #34d399;color:#d1fae5;padding:2px 8px;border-radius:999px;">MN</span>
+            </div>
+          </div>
+          <div id="mip-local-map-viewport" class="mip-local-map-viewport" aria-label="Interactive Tamil Nadu Geographical Map">
+            <div class="mip-map-zoom-controls" aria-label="Map Zoom Controls">
+              <button type="button" class="mip-map-zoom-btn" id="mip-zoom-in" title="Zoom In">+</button>
+              <button type="button" class="mip-map-zoom-btn" id="mip-zoom-out" title="Zoom Out">&minus;</button>
+              <button type="button" class="mip-map-zoom-btn" id="mip-zoom-reset" title="Reset View" style="font-size:0.72rem;">&#8634;</button>
+            </div>
+            <div id="mip-local-map-stage" class="mip-local-map-stage">
+              <img id="mip-local-map-img" class="mip-local-map-img" src="../assets/maps/tamilnadu_map.jpeg" alt="Tamil Nadu Geographical Map" draggable="false">
+              <svg id="mip-local-map-svg" class="mip-local-map-svg" viewBox="0 0 1280 1590" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+              <div id="mip-local-pkt-layer" class="mip-local-pkt-layer"></div>
+            </div>
+          </div>
+          <!-- Hidden SVG kept for simulation.js compatibility -->
+          <svg id="mip-map" viewBox="0 0 520 640" role="img" aria-hidden="true" style="display:none;"></svg>
+        </div>
+
+        <!-- Right Side: Stages + Dynamic Info Panel + Controls -->
+        <div>
+          <h3 style="margin-top:0;">Simulation Stages &amp; Controls</h3>
+          <ol class="mip-stages" id="mip-stages">
+            <li>Packet Generation at CN</li>
+            <li>Packet Interception at HA</li>
+            <li>Encapsulation at HA</li>
+            <li>Forward Tunneling to FA</li>
+            <li>Decapsulation at FA</li>
+            <li>Final Delivery to Mobile Node</li>
+          </ol>
+
+          <!-- Dynamic Info Panel (Updates live, no scroll needed) -->
+          <div id="mip-info-panel">
+            <div id="mip-info-stage-name">Waiting to Start&hellip;</div>
+            <div id="mip-info-desc">Confirm locations and message above, then click START.</div>
+            <div class="mip-info-row">
+              <div class="mip-info-badge">Source: <span id="mip-info-src-dst">&mdash;</span></div>
+              <div class="mip-info-badge">Destination: <span id="mip-info-dst-val">&mdash;</span></div>
+            </div>
+            <div id="mip-info-status">Status: Idle</div>
+          </div>
+
+          <!-- Controls -->
+          <div class="lab-controls">
+            <button id="mip-start" type="button">START</button>
+            <button id="mip-pause" type="button">PAUSE</button>
+            <button id="mip-resume" type="button">RESUME</button>
+            <button id="mip-reset" type="button">RESET</button>
+          </div>
+          <p class="lab-msg" id="mip-run-msg" role="status" style="margin-top:8px;font-size:0.88rem;"></p>
+
+          <!-- Hidden binding containers for simulation.js -->
+          <div id="mip-step-info" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: SIGNAL AND PACKET VISUALIZATION
+         ================================================================ -->
+    <!-- ================================================================
+         PACKET HEADER TRANSFORMATION & DIGITAL BITSTREAM
+         ================================================================ -->
+    <section class="session3-panel" aria-labelledby="sec3-vis-h">
+      <div class="session3-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:14px;">
+        <div>
+          <h2 class="session3-title" id="sec3-vis-h" style="margin:0;">Packet Header Transformation &amp; Digital Bitstream</h2>
+        </div>
+        <div class="s3-top-actions">
+          <button class="s3-top-btn run" id="s3-btn-run" type="button">&#9654; RUN</button>
+          <button class="s3-top-btn pause" id="s3-btn-pause" type="button" disabled>&#10074;&#10074; PAUSE</button>
+        </div>
+      </div>
+
+      <!-- Subsection A: Packet Transformation -->
+      <div class="session3-box">
+        <div class="session3-pill">Packet Transformation (Encapsulation &amp; Decapsulation)</div>
+
+        <div class="pkt-transform-row" id="pkt-transform-flow">
+          <!-- Card 1: Original Packet (from CN) -->
+          <div class="pkt-step-card is-active-step" id="pkt-card-1">
+            <div class="pkt-step-title">Original Packet <span class="pkt-sub">(from CN)</span></div>
+            <div class="pkt-blocks-wrap">
+              <div class="pkt-block block-ip" id="blk-orig-ip">IP Header<br><small>(CN &rarr; MN)</small></div>
+              <div class="pkt-block block-data" id="blk-orig-data">Data<br><b id="blk-data-text">&mdash;</b></div>
+            </div>
+            <div class="pkt-step-desc">Data created at Correspondent Node</div>
+          </div>
+
+          <div class="pkt-arrow">&rarr;</div>
+
+          <!-- Card 2: Mobile IP Registration (NEW) -->
+          <div class="pkt-step-card" id="pkt-card-2">
+            <div class="pkt-step-title">Mobile IP Registration</div>
+            <div class="pkt-reg-icon" aria-hidden="true">
+              <svg width="68" height="52" viewBox="0 0 68 52" fill="none">
+                <rect x="4" y="6" width="52" height="36" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                <circle cx="17" cy="21" r="5" fill="#60a5fa"/>
+                <path d="M10 34c0-4 3-6 7-6s7 2 7 6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+                <line x1="29" y1="18" x2="48" y2="18" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="29" y1="25" x2="45" y2="25" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="29" y1="32" x2="40" y2="32" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="53" cy="37" r="10" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+                <path d="M48.5 37l3 3 6-6" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="pkt-step-desc">MN requests CoA registration via FA; HA validates and replies.</div>
+          </div>
+
+          <div class="pkt-arrow">&rarr;</div>
+
+          <!-- Card 3: HA Binding Check (NEW) -->
+          <div class="pkt-step-card" id="pkt-card-3">
+            <div class="pkt-step-title">HA Binding Check</div>
+            <div class="pkt-bind-icon" aria-hidden="true">
+              <svg width="68" height="52" viewBox="0 0 68 52" fill="none">
+                <ellipse cx="28" cy="13" rx="18" ry="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+                <path d="M10 13v24c0 3.3 8 6 18 6s18-2.7 18-6V13" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+                <path d="M10 25c0 3.3 8 6 18 6s18-2.7 18-6" stroke="#64748b" stroke-width="1.8"/>
+                <circle cx="46" cy="29" r="10" fill="#0b1736" stroke="#38bdf8" stroke-width="2.4"/>
+                <line x1="53" y1="36" x2="61" y2="44" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="pkt-step-desc">HA checks binding table, retrieves CoA &amp; prepares tunneling.</div>
+          </div>
+
+          <div class="pkt-arrow">&rarr;</div>
+
+          <!-- Card 4: Encapsulation at HA -->
+          <div class="pkt-step-card" id="pkt-card-4">
+            <div class="pkt-step-title">Encapsulation at HA</div>
+            <div class="pkt-blocks-stacked">
+              <div class="pkt-block block-outer" id="blk-encap-outer">Outer IP Header<br><small>(HA &rarr; CoA)</small></div>
+              <div class="pkt-block block-inner-combined" id="blk-encap-inner">
+                Original Packet<br><small>(CN &rarr; MN) + Data</small>
+              </div>
+            </div>
+            <div class="pkt-step-desc">Home Agent adds a new outer IP header (tunneling).</div>
+          </div>
+
+          <div class="pkt-arrow">&rarr;</div>
+
+          <!-- Card 5: Tunneling (HA -> FA) -->
+          <div class="pkt-step-card" id="pkt-card-5">
+            <div class="pkt-step-title">Tunneling (HA &rarr; FA)</div>
+            <div class="pkt-tunnel-cylinder">
+              <div class="tunnel-inner-pkt">
+                <div class="pkt-block block-outer-mini" id="blk-tunnel-outer">Outer IP Header<br><small>(HA &rarr; CoA)</small></div>
+                <div class="pkt-block block-inner-mini">Original Packet + Data</div>
+              </div>
+            </div>
+            <div class="pkt-step-desc">Encapsulated packet travels through the tunnel.</div>
+          </div>
+
+          <div class="pkt-arrow">&rarr;</div>
+
+          <!-- Card 6: Decapsulation at FA -->
+          <div class="pkt-step-card" id="pkt-card-6">
+            <div class="pkt-step-title">Decapsulation at FA</div>
+            <div class="pkt-blocks-wrap">
+              <div class="pkt-block block-ip" id="blk-decap-ip">IP Header<br><small>(CN &rarr; MN)</small></div>
+              <div class="pkt-block block-data" id="blk-decap-data">Data<br><b id="blk-data-text2">&mdash;</b></div>
+            </div>
+            <div class="pkt-step-desc">Foreign Agent removes the outer header.</div>
+          </div>
+
+          <div class="pkt-arrow">&rarr;</div>
+
+          <!-- Card 7: Delivery to MN -->
+          <div class="pkt-step-card" id="pkt-card-7">
+            <div class="pkt-step-title">Delivery to MN</div>
+            <div class="pkt-laptop-icon">
+              <div class="laptop-screen">
+                <span class="laptop-check">&#10004;</span>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="pkt-step-desc">Original packet delivered to the Mobile Node.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Information Panels -->
+      <div class="s3-telemetry-grid">
+        <div class="s3-tele-card">
+          <div class="s3-tele-lbl">Current Stage</div>
+          <div class="s3-tele-val s3-tele-stage-val" id="s3-tele-stage">Stage 1 / 7 &ndash; Original Packet (from CN)</div>
+        </div>
+        <div class="s3-tele-card">
+          <div class="s3-tele-lbl">Packet Type</div>
+          <div class="s3-tele-val" id="s3-tele-type">Original IPv4 Packet (0 bytes / 0 bits)</div>
+        </div>
+        <div class="s3-tele-card">
+          <div class="s3-tele-lbl">Active Header Fields</div>
+          <div class="s3-tele-val" id="s3-tele-hdr">Inner: 203.0.113.10 &rarr; 192.0.2.50 (TTL: 64)</div>
+        </div>
+        <div class="s3-tele-card">
+          <div class="s3-tele-lbl">Transmitting Bit &amp; Progress</div>
+          <div class="s3-tele-val" id="s3-tele-bit">0 / 0 bits (0.00%)</div>
+          <div class="s3-prog-track"><div class="s3-prog-fill" id="s3-tele-prog"></div></div>
+        </div>
+      </div>
+
+      <!-- Packet Information Panels (Outer IP Header, Original IP Header, Payload) -->
+      <div class="s3-packet-layout" id="s3-packet-segments"></div>
+
+      <!-- Subsection B: Signal Transmission & Digital Bitstream (3 Continuous Waveforms) -->
+      <div class="session3-box" style="margin-bottom:0;">
+        <div class="session3-pill" style="margin-bottom:12px;">Signal Transmission &amp; Digital Bitstream</div>
+
+        <div class="s3-wave-stack">
+          <!-- Row 1: Radio / Carrier & Modulated Signal -->
+          <div class="s3-wave-row">
+            <div class="s3-wave-label-card">
+              <div class="s3-wave-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <circle cx="12" cy="19" r="1"/>
+                </svg>
+              </div>
+              <div>
+                <div class="s3-wave-title">Mobile &rarr; Router</div>
+                <div class="s3-wave-sub">(Wireless Link)<br>Carrier + Modulated Signal</div>
+              </div>
+            </div>
+            <div class="s3-wave-canvas-box">
+              <canvas id="s3-rf-wave" height="74"></canvas>
+            </div>
+          </div>
+
+          <!-- Row 2: Digital Bitstream (NRZ-L Encoding) -->
+          <div class="s3-wave-row">
+            <div class="s3-wave-label-card is-cyan">
+              <div class="s3-wave-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </div>
+              <div>
+                <div class="s3-wave-title">Digital Bitstream</div>
+                <div class="s3-wave-sub">(NRZ-L Encoding)<br>Packet Bits</div>
+              </div>
+            </div>
+            <div class="s3-wave-canvas-box">
+              <canvas id="s3-nrzl-wave" height="82"></canvas>
+            </div>
+          </div>
+
+          <!-- Row 3: Full Packet Bitstream -->
+          <div class="s3-wave-row">
+            <div class="s3-wave-label-card">
+              <div class="s3-wave-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                </svg>
+              </div>
+              <div>
+                <div class="s3-wave-title">Full Packet Bitstream</div>
+                <div class="s3-wave-sub" id="s3-full-wave-sub">(Original Packet)<br>Header + Payload</div>
+              </div>
+            </div>
+            <div class="s3-wave-canvas-box">
+              <canvas id="s3-full-wave" height="76"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="mip-wave" height="10" style="display:none;"></canvas>
+        <div id="mip-binary-out" style="display:none;"></div>
+        <div id="mip-packet" style="display:none;"></div>
+      </div>
+
+      <!-- Bottom Stage Navigation -->
+      <div class="s3-stage-nav">
+        <button type="button" class="s3-nav-btn" id="s3-btn-prev">&#9664; PREVIOUS STAGE</button>
+        <button type="button" class="s3-nav-btn" id="s3-btn-next">NEXT STAGE &#9654;</button>
+      </div>
+
+    </section>
+
+    <!-- Study Cases Section (Transferred from Learning Page) -->
+    <section class="lab-panel-dark" aria-labelledby="study-cases-h" id="study-cases">
+      <h2 id="study-cases-h">Troubleshooting Study Cases</h2>
+
+      <div class="cases-stacked-list">
+
+        <!-- Case 1 -->
+        <article class="case-book-panel" id="case-card-1">
+          <div class="case-book-badge">
+            <span class="badge-num">01</span>
+            <span class="badge-lbl">CASE</span>
+          </div>
+          <div class="case-book-content">
+            <h3>Home Agent Cannot Find Mobile Node</h3>
+            <p>Packets reach the home network, but the Home Agent has no valid mobility binding for the Mobile Node, causing datagrams to be dropped or misrouted.</p>
+          </div>
+          <div class="case-book-action">
+            <a class="case-view-btn" href="case-1.html" aria-label="View case 1 details">VIEW CASE 1 &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case-book-panel" id="case-card-2">
+          <div class="case-book-badge">
+            <span class="badge-num">02</span>
+            <span class="badge-lbl">CASE</span>
+          </div>
+          <div class="case-book-content">
+            <h3>Foreign Agent Registration Failure</h3>
+            <p>The Mobile Node attempts attachment in a foreign network, but the Foreign Agent refuses or fails to relay registration, preventing Care-of Address binding.</p>
+          </div>
+          <div class="case-book-action">
+            <a class="case-view-btn" href="case-2.html" aria-label="View case 2 details">VIEW CASE 2 &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Case 3 -->
+        <article class="case-book-panel" id="case-card-3">
+          <div class="case-book-badge">
+            <span class="badge-num">03</span>
+            <span class="badge-lbl">CASE</span>
+          </div>
+          <div class="case-book-content">
+            <h3>Encapsulation Failure at Home Agent</h3>
+            <p>The Home Agent successfully intercepts the datagram but fails to construct or transmit the outer IP-in-IP tunnel packet toward the Care-of Address.</p>
+          </div>
+          <div class="case-book-action">
+            <a class="case-view-btn" href="case-3.html" aria-label="View case 3 details">VIEW CASE 3 &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Case 4 -->
+        <article class="case-book-panel" id="case-card-4">
+          <div class="case-book-badge">
+            <span class="badge-num">04</span>
+            <span class="badge-lbl">CASE</span>
+          </div>
+          <div class="case-book-content">
+            <h3>Decapsulation Failure at Foreign Agent</h3>
+            <p>Tunneled packets arrive at the Foreign Agent, but the outer header cannot be stripped or visitor list validation fails, dropping the inner datagram.</p>
+          </div>
+          <div class="case-book-action">
+            <a class="case-view-btn" href="case-4.html" aria-label="View case 4 details">VIEW CASE 4 &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Case 5 -->
+        <article class="case-book-panel" id="case-card-5">
+          <div class="case-book-badge">
+            <span class="badge-num">05</span>
+            <span class="badge-lbl">CASE</span>
+          </div>
+          <div class="case-book-content">
+            <h3>Mobile Node Moves During Transmission</h3>
+            <p>The Mobile Node transitions between foreign links mid-transfer while packets are in flight, causing datagrams sent to the old Care-of Address to be lost.</p>
+          </div>
+          <div class="case-book-action">
+            <a class="case-view-btn" href="case-5.html" aria-label="View case 5 details">VIEW CASE 5 &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LOCAL OFFLINE TAMIL NADU MAP LOGIC (1280 x 1590 coordinate space) -->
+  <script>
+  (function(){
+    var MAP_W = 1280;
+    var MAP_H = 1590;
+
+    // Exact pixel coordinates on assets/maps/tamilnadu_map.jpeg (1280 x 1590)
+    var CITY_POINTS = {
+      'Chennai':                [1120, 150],
+      'Coimbatore':             [215,  780],
+      'Madurai':                [495,  1040],
+      'Tiruchirappalli':        [670,  745],
+      'Trichy':                 [670,  745],
+      'Salem':                  [545,  535],
+      'Tirunelveli':            [385,  1390],
+      'Kanyakumari':            [325,  1495],
+      'Vellore':                [775,  210],
+      'Thanjavur':              [795,  790],
+      'Kumbakonam':             [865,  735],
+      'Erode':                  [350,  580],
+      'Thoothukudi':            [520,  1310],
+      'Rameswaram':             [825,  1200],
+      'Udhagamandalam (Ooty)':  [145,  610],
+      'Ooty':                   [145,  610],
+      'Hosur':                  [465,  255],
+      'Cuddalore':              [915,  585],
+      'Dindigul':               [475,  905],
+      'Nagercoil':              [295,  1465],
+      'Tiruppur':               [335,  765],
+      'Karur':                  [555,  760],
+      'Namakkal':               [555,  650]
+    };
+
+    var viewport = document.getElementById('mip-local-map-viewport');
+    var stage = document.getElementById('mip-local-map-stage');
+    var svgLayer = document.getElementById('mip-local-map-svg');
+    var pktLayer = document.getElementById('mip-local-pkt-layer');
+
+    // Pan & Zoom state
+    var zoom = 1;
+    var panX = 0;
+    var panY = 0;
+    var dragging = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
+
+    function applyTransform() {
+      if (!stage) return;
+      if (zoom <= 1) {
+        zoom = 1;
+        panX = 0;
+        panY = 0;
+      } else {
+        var maxPanX = (viewport.clientWidth * (zoom - 1)) / 2 + 40;
+        var maxPanY = (viewport.clientHeight * (zoom - 1)) / 2 + 40;
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+      }
+      stage.style.transform = 'translate(' + panX + 'px, ' + panY + 'px) scale(' + zoom + ')';
+    }
+
+    function setZoom(next) {
+      zoom = Math.max(1, Math.min(2.8, next));
+      applyTransform();
+    }
+
+    var zIn = document.getElementById('mip-zoom-in');
+    var zOut = document.getElementById('mip-zoom-out');
+    var zReset = document.getElementById('mip-zoom-reset');
+    if (zIn) zIn.addEventListener('click', function() { setZoom(zoom + 0.35); });
+    if (zOut) zOut.addEventListener('click', function() { setZoom(zoom - 0.35); });
+    if (zReset) zReset.addEventListener('click', function() { zoom = 1; panX = 0; panY = 0; applyTransform(); });
+
+    if (viewport) {
+      viewport.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        setZoom(zoom + (e.deltaY < 0 ? 0.2 : -0.2));
+      }, { passive: false });
+
+      viewport.addEventListener('pointerdown', function(e) {
+        if (e.target && e.target.closest('.mip-map-zoom-controls')) return;
+        dragging = true;
+        dragStartX = e.clientX - panX;
+        dragStartY = e.clientY - panY;
+        viewport.classList.add('is-dragging');
+        if (viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId);
+      });
+      viewport.addEventListener('pointermove', function(e) {
+        if (!dragging) return;
+        panX = e.clientX - dragStartX;
+        panY = e.clientY - dragStartY;
+        applyTransform();
+      });
+      function endDrag() {
+        dragging = false;
+        viewport.classList.remove('is-dragging');
+      }
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+    }
+
+    var NODE_COLORS = { CN: '#2563eb', HA: '#f59e0b', FA: '#7c3aed', MN: '#10b981' };
+    var currentPts = { CN: null, HA: null, FA: null, MN: null };
+    var lastPacketStage = -99;
+    var pktAnchor = null;
+
+    function svgEl(tag, attrs, text) {
+      var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      if (text != null) el.textContent = text;
+      return el;
+    }
+
+    function computeMnPoint(faPt) {
+      var ox = faPt[0] > 980 ? -95 : 95;
+      var oy = faPt[1] > 1420 ? -85 : 85;
+      return [
+        Math.max(70, Math.min(MAP_W - 70, faPt[0] + ox)),
+        Math.max(70, Math.min(MAP_H - 70, faPt[1] + oy))
+      ];
+    }
+
+    window.updateMipMap = function(cnCity, haCity, faCity) {
+      if (!svgLayer) return;
+      svgLayer.innerHTML = '';
+
+      var pCN = CITY_POINTS[cnCity] || null;
+      var pHA = CITY_POINTS[haCity] || null;
+      var pFA = CITY_POINTS[faCity] || null;
+      var pMN = pFA ? computeMnPoint(pFA) : null;
+
+      currentPts = { CN: pCN, HA: pHA, FA: pFA, MN: pMN };
+      if (!pCN || !pHA || !pFA) return;
+
+      // 1. CN -> HA normal IP route
+      svgLayer.appendChild(svgEl('line', {
+        x1: pCN[0], y1: pCN[1], x2: pHA[0], y2: pHA[1],
+        stroke: '#2563eb', 'stroke-width': 9, 'stroke-dasharray': '18 12',
+        'stroke-linecap': 'round', opacity: '0.9'
+      }));
+
+      // 2. HA -> FA encapsulated IP-in-IP tunnel
+      svgLayer.appendChild(svgEl('line', {
+        x1: pHA[0], y1: pHA[1], x2: pFA[0], y2: pFA[1],
+        stroke: 'rgba(16, 185, 129, 0.28)', 'stroke-width': 30, 'stroke-linecap': 'round'
+      }));
+      svgLayer.appendChild(svgEl('line', {
+        x1: pHA[0], y1: pHA[1], x2: pFA[0], y2: pFA[1],
+        stroke: '#10b981', 'stroke-width': 11, 'stroke-linecap': 'round',
+        'class': 'mip-tunnel-dash'
+      }));
+
+      // 3. FA -> MN local wireless link
+      svgLayer.appendChild(svgEl('line', {
+        x1: pFA[0], y1: pFA[1], x2: pMN[0], y2: pMN[1],
+        stroke: '#0ea5e9', 'stroke-width': 7, 'stroke-dasharray': '10 10',
+        'stroke-linecap': 'round', opacity: '0.92'
+      }));
+
+      // 4. Draw CN, HA, FA, MN markers
+      var list = [
+        { role: 'CN', pt: pCN, label: cnCity },
+        { role: 'HA', pt: pHA, label: haCity },
+        { role: 'FA', pt: pFA, label: faCity },
+        { role: 'MN', pt: pMN, label: 'Mobile Node' }
+      ];
+
+      list.forEach(function(item) {
+        var g = svgEl('g', {});
+        var x = item.pt[0], y = item.pt[1];
+        var col = NODE_COLORS[item.role];
+
+        g.appendChild(svgEl('circle', {
+          cx: x, cy: y, r: 34,
+          fill: col, stroke: '#ffffff', 'stroke-width': 6
+        }));
+        g.appendChild(svgEl('text', {
+          x: x, y: y + 9,
+          'text-anchor': 'middle',
+          'font-size': '25',
+          'font-weight': '800',
+          'font-family': 'Outfit, sans-serif',
+          fill: '#ffffff'
+        }, item.role));
+
+        // City / node pill label above marker
+        var shortName = item.label.split(' (')[0];
+        var pillW = Math.max(120, shortName.length * 14 + 28);
+        var pillY = y < 120 ? y + 44 : y - 76;
+        g.appendChild(svgEl('rect', {
+          x: x - pillW / 2, y: pillY, width: pillW, height: 34, rx: 10,
+          fill: 'rgba(8, 20, 52, 0.9)', stroke: col, 'stroke-width': 3
+        }));
+        g.appendChild(svgEl('text', {
+          x: x, y: pillY + 23,
+          'text-anchor': 'middle',
+          'font-size': '20',
+          'font-weight': '700',
+          'font-family': 'Outfit, sans-serif',
+          fill: '#f8fafc'
+        }, shortName));
+
+        svgLayer.appendChild(g);
+      });
+    };
+
+    function getPacketHtmlForStage(st, msg) {
+      var displayMsg = msg || 'DATA';
+      if (displayMsg.length > 8) displayMsg = displayMsg.substring(0, 8) + '...';
+
+      if (st <= 1) {
+        return '<div class="map-pkt-badge map-pkt-orig">' +
+                 '<span style="background:#38bdf8;color:#082f49;padding:1px 4px;border-radius:4px;margin-right:4px;font-size:8px;">IP</span>' +
+                 '<span>' + displayMsg + '</span>' +
+               '</div>';
+      } else if (st === 2) {
+        return '<div class="map-pkt-badge map-pkt-encap">' +
+                 '<div style="background:#f43f5e;padding:1px 5px;border-radius:4px;font-size:7.5px;line-height:1.2;">+ Outer IP (Tunnel)</div>' +
+                 '<div style="display:flex;align-items:center;gap:3px;margin-top:1px;">' +
+                   '<span style="background:#38bdf8;color:#082f49;padding:0 3px;border-radius:3px;font-size:7.5px;">IP</span>' +
+                   '<span style="font-size:8px;">' + displayMsg + '</span>' +
+                 '</div>' +
+               '</div>';
+      } else if (st === 3) {
+        return '<div class="map-pkt-badge map-pkt-tunnel">' +
+                 '<div style="background:#059669;padding:1px 5px;border-radius:4px;font-size:7.5px;line-height:1.2;">TUNNEL IP &rarr; FA</div>' +
+                 '<div style="display:flex;align-items:center;gap:3px;margin-top:1px;">' +
+                   '<span style="background:#38bdf8;color:#082f49;padding:0 3px;border-radius:3px;font-size:7.5px;">[Inner Pkt]</span>' +
+                 '</div>' +
+               '</div>';
+      } else if (st === 4) {
+        return '<div class="map-pkt-badge map-pkt-decap">' +
+                 '<div style="background:#7c3aed;padding:1px 5px;border-radius:4px;font-size:7.5px;line-height:1.2;">- Stripping Outer IP</div>' +
+                 '<div style="display:flex;align-items:center;gap:3px;margin-top:1px;">' +
+                   '<span style="background:#38bdf8;color:#082f49;padding:0 3px;border-radius:3px;font-size:7.5px;">Original IP</span>' +
+                   '<span style="font-size:8px;">' + displayMsg + '</span>' +
+                 '</div>' +
+               '</div>';
+      } else {
+        return '<div class="map-pkt-badge map-pkt-delivered">' +
+                 '<span style="background:#10b981;color:#fff;padding:1px 4px;border-radius:4px;margin-right:4px;font-size:8px;">&#10004; MN</span>' +
+                 '<span>' + displayMsg + '</span>' +
+               '</div>';
+      }
+    }
+
+    function updateLocalMapPacket() {
+      if (!window.MIP_SIM || !window.MIP_SIM.state || !pktLayer) return;
+      var S = window.MIP_SIM.state;
+      if (!S.running && !S.done && S.stage < 0) {
+        pktLayer.innerHTML = '';
+        pktAnchor = null;
+        lastPacketStage = -99;
+        return;
+      }
+      var pCN = currentPts.CN, pHA = currentPts.HA, pFA = currentPts.FA, pMN = currentPts.MN;
+      if (!pCN || !pHA || !pFA || !pMN) return;
+
+      var t = Math.min(Math.max(S.t || 0, 0), 1);
+      var st = S.stage;
+      var px, py;
+
+      if (st === 0) {
+        px = pCN[0]; py = pCN[1];
+      } else if (st === 1) {
+        px = pCN[0] + (pHA[0] - pCN[0]) * t;
+        py = pCN[1] + (pHA[1] - pCN[1]) * t;
+      } else if (st === 2) {
+        px = pHA[0]; py = pHA[1];
+      } else if (st === 3) {
+        px = pHA[0] + (pFA[0] - pHA[0]) * t;
+        py = pHA[1] + (pFA[1] - pHA[1]) * t;
+      } else if (st === 4) {
+        px = pFA[0]; py = pFA[1];
+      } else {
+        px = pFA[0] + (pMN[0] - pFA[0]) * t;
+        py = pFA[1] + (pMN[1] - pFA[1]) * t;
+      }
+
+      if (!pktAnchor || lastPacketStage !== st) {
+        pktLayer.innerHTML = '';
+        pktAnchor = document.createElement('div');
+        pktAnchor.className = 'mip-local-pkt-anchor';
+        pktAnchor.innerHTML = getPacketHtmlForStage(st, S.msg);
+        pktLayer.appendChild(pktAnchor);
+        lastPacketStage = st;
+      }
+      pktAnchor.style.left = ((px / MAP_W) * 100).toFixed(2) + '%';
+      pktAnchor.style.top  = ((py / MAP_H) * 100).toFixed(2) + '%';
+    }
+
+    function packetLoop() {
+      updateLocalMapPacket();
+      requestAnimationFrame(packetLoop);
+    }
+    packetLoop();
+
+    function getSelectorCity(id) {
+      var sel = document.getElementById(id);
+      if (!sel || sel.value === '') return null;
+      var opt = sel.options[sel.selectedIndex];
+      var label = opt ? opt.text.trim() : '';
+      return CITY_POINTS[label] ? label : null;
+    }
+
+    function onSelectorsChange() {
+      var cn = getSelectorCity('mip-sel-cn');
+      var ha = getSelectorCity('mip-sel-ha');
+      var fa = getSelectorCity('mip-sel-fa');
+      if (cn && ha && fa) {
+        window.updateMipMap(cn, ha, fa);
+        if (typeof updateSession3NodeLabels === 'function') {
+          updateSession3NodeLabels(cn, ha, fa);
+        }
+      }
+    }
+
+    ['mip-sel-cn','mip-sel-ha','mip-sel-fa'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('change', onSelectorsChange);
+    });
+    var okBtn = document.getElementById('mip-loc-ok');
+    if (okBtn) {
+      okBtn.addEventListener('click', function() {
+        setTimeout(onSelectorsChange, 50);
+      });
+    }
+  })();
+  </script>
+
+  <!-- STAGE INFO OBSERVER -->
+  <script>
+  
+  // ================================================================
+  // PACKET SERIALIZER + SYNCHRONIZED 5-STAGE & NRZ-L ENGINE
+  // ================================================================
+  (function () {
+    'use strict';
+
+    var STAGE_META = [
+      null,
+      { num: 1, name: 'Original Packet (from CN)', type: 'Original IPv4 Packet' },
+      { num: 2, name: 'Mobile IP Registration',    type: 'Registration & CoA Binding (Original Packet)' },
+      { num: 3, name: 'HA Binding Check',          type: 'Mobility Binding Lookup (Original Packet)' },
+      { num: 4, name: 'Encapsulation at HA',       type: 'Encapsulated IP-in-IP Packet' },
+      { num: 5, name: 'Tunneling (HA → FA)',       type: 'Encapsulated IP-in-IP Packet' },
+      { num: 6, name: 'Decapsulation at FA',       type: 'Decapsulated Original Packet' },
+      { num: 7, name: 'Delivery to MN',            type: 'Original IPv4 Packet' }
+    ];
+
+    function pad8(n) {
+      var b = (n & 255).toString(2);
+      while (b.length < 8) b = '0' + b;
+      return b;
+    }
+
+    function hex2(n) {
+      var h = (n & 255).toString(16).toUpperCase();
+      return h.length < 2 ? '0' + h : h;
+    }
+
+    function hex4(n) {
+      var h = (n & 0xffff).toString(16).toUpperCase();
+      while (h.length < 4) h = '0' + h;
+      return '0x' + h;
+    }
+
+    function ipBytes(ip) {
+      return ip.split('.').map(function (x) { return parseInt(x, 10) & 255; });
+    }
+
+    function ipv4Checksum(bytes) {
+      var sum = 0;
+      for (var i = 0; i < bytes.length; i += 2) {
+        sum += ((bytes[i] << 8) | (bytes[i + 1] || 0));
+      }
+      while (sum >> 16) sum = (sum & 0xffff) + (sum >> 16);
+      return (~sum) & 0xffff;
+    }
+
+    function buildIPv4Bytes(srcIp, dstIp, proto, ttl, totalLen, id) {
+      var b = [
+        0x45, 0x00,
+        (totalLen >> 8) & 255, totalLen & 255,
+        (id >> 8) & 255, id & 255,
+        0x00, 0x00,
+        ttl & 255, proto & 255,
+        0x00, 0x00
+      ].concat(ipBytes(srcIp), ipBytes(dstIp));
+      var ck = ipv4Checksum(b);
+      b[10] = (ck >> 8) & 255;
+      b[11] = ck & 255;
+      return { bytes: b, checksum: hex4(ck) };
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toAsciiChars(msg) {
+      var clean = String(msg == null ? '' : msg);
+      if (!clean.length) return { error: 'Enter a transmission message in Network Configuration above.' };
+      var out = [];
+      for (var i = 0; i < clean.length; i++) {
+        var code = clean.charCodeAt(i);
+        if (code > 127) {
+          return { error: 'Unsupported non-ASCII character "' + clean.charAt(i) + '" (code ' + code + '). Use standard ASCII (0-127) only.' };
+        }
+        out.push({ ch: clean.charAt(i), code: code, bin: pad8(code) });
+      }
+      return { chars: out };
+    }
+
+    function serializeMobileIPPacket(stageNum, msg) {
+      var text = String(msg == null ? '' : msg);
+      var parsed = toAsciiChars(text);
+      if (parsed.error) {
+        return { error: parsed.error, stage: stageNum, msg: text, fullBits: '', segments: [] };
+      }
+      var chars = parsed.chars;
+      var payloadBytes = chars.map(function (c) { return c.code; });
+      var payloadBits = chars.map(function (c) { return c.bin; }).join('');
+      var innerTotal = 20 + payloadBytes.length;
+      var innerTtl = (stageNum <= 3) ? 64 : (stageNum <= 6 ? 63 : 62);
+      var inner = buildIPv4Bytes('203.0.113.10', '192.0.2.50', 253, innerTtl, innerTotal, 0x1A2B);
+      var innerBits = inner.bytes.map(pad8).join('');
+
+      var segments = [];
+      var hasOuter = (stageNum === 4 || stageNum === 5);
+      var outer = null;
+
+      if (hasOuter) {
+        outer = buildIPv4Bytes('192.0.2.1', '198.51.100.1', 4, 64, 20 + innerTotal, 0x3C4D);
+        var outerBits = outer.bytes.map(pad8).join('');
+        segments.push({
+          type: 'outer',
+          label: 'Outer IP Header (RFC 2003)',
+          summary: 'Src: 192.0.2.1 (HA) &rarr; Dst: 198.51.100.1 (CoA) | Proto: 4 | TTL: 64 | Len: ' + (20 + innerTotal) + 'B | Cksum: ' + outer.checksum,
+          bytes: outer.bytes,
+          bits: outerBits,
+          hex: outer.bytes.map(hex2).join(' ')
+        });
+      }
+
+      segments.push({
+        type: 'inner',
+        label: 'Original IP Header',
+        summary: 'Src: 203.0.113.10 (CN) &rarr; Dst: 192.0.2.50 (MN) | Proto: 253 | TTL: ' + innerTtl + ' | Len: ' + innerTotal + 'B | Cksum: ' + inner.checksum,
+        bytes: inner.bytes,
+        bits: innerBits,
+        hex: inner.bytes.map(hex2).join(' ')
+      });
+
+      segments.push({
+        type: 'payload',
+        label: 'Payload ("' + escapeHtml(text) + '")',
+        summary: payloadBytes.length + ' bytes / ' + payloadBits.length + ' bits (8-bit ASCII)',
+        bytes: payloadBytes,
+        bits: payloadBits,
+        hex: payloadBytes.map(hex2).join(' ')
+      });
+
+      var fullBits = segments.map(function (s) { return s.bits; }).join('');
+      return {
+        stage: stageNum,
+        msg: text,
+        chars: chars,
+        hasOuter: hasOuter,
+        outer: outer,
+        outerTotal: hasOuter ? (20 + innerTotal) : innerTotal,
+        innerTotal: innerTotal,
+        inner: inner,
+        innerTtl: innerTtl,
+        segments: segments,
+        fullBits: fullBits
+      };
+    }
+
+    window.MIP_PACKET_ENGINE = {
+      serializeMobileIPPacket: serializeMobileIPPacket,
+      toAsciiChars: toAsciiChars
+    };
+
+    var s3State = {
+      stage: 1,
+      msg: '',
+      packet: null,
+      bitCursor: 0,
+      running: false,
+      paused: false,
+      rafId: 0,
+      resetTimerId: 0,
+      lastTs: 0,
+      bitsPerSec: 85
+    };
+
+    var rfCanvas = document.getElementById('s3-rf-wave');
+    var rfCtx = rfCanvas ? rfCanvas.getContext('2d') : null;
+    var waveCanvas = document.getElementById('s3-nrzl-wave');
+    var wCtx = waveCanvas ? waveCanvas.getContext('2d') : null;
+    var fullCanvas = document.getElementById('s3-full-wave');
+    var fCtx = fullCanvas ? fullCanvas.getContext('2d') : null;
+    var rfPhase = 0;
+
+    function getActiveMessage() {
+      var mipInp = document.getElementById('mip-input');
+      if (mipInp && mipInp.value.length > 0) return mipInp.value;
+      if (window.MIP_SIM && window.MIP_SIM.state && window.MIP_SIM.state.msg) return window.MIP_SIM.state.msg;
+      return '';
+    }
+
+    function highlightStageCard(stageNum) {
+      var rowEl = document.getElementById('pkt-transform-flow');
+      var activeEl = null;
+      for (var c = 1; c <= 7; c++) {
+        var cardEl = document.getElementById('pkt-card-' + c);
+        if (!cardEl) continue;
+        if (c === stageNum) {
+          activeEl = cardEl;
+          cardEl.classList.add('is-active-step');
+          cardEl.style.borderColor = '#00d2ff';
+          cardEl.style.boxShadow = '0 0 24px rgba(0, 210, 255, 0.75), inset 0 0 12px rgba(0, 210, 255, 0.25)';
+          cardEl.style.transform = 'translateY(-3px) scale(1.03)';
+        } else {
+          cardEl.classList.remove('is-active-step');
+          cardEl.style.borderColor = '';
+          cardEl.style.boxShadow = '';
+          cardEl.style.transform = '';
+        }
+      }
+      if (rowEl && activeEl) {
+        var targetLeft = activeEl.offsetLeft - (rowEl.clientWidth / 2) + (activeEl.offsetWidth / 2);
+        rowEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
+      var d1 = document.getElementById('blk-data-text');
+      var d2 = document.getElementById('blk-data-text2');
+      var disp = s3State.msg ? ('"' + s3State.msg + '"') : '—';
+      if (d1) d1.textContent = disp;
+      if (d2) d2.textContent = disp;
+    }
+
+    function renderPacketDetails() {
+      var pkt = s3State.packet;
+      var meta = STAGE_META[s3State.stage] || STAGE_META[1];
+      var stEl = document.getElementById('s3-tele-stage');
+      var tyEl = document.getElementById('s3-tele-type');
+      var hdEl = document.getElementById('s3-tele-hdr');
+      var segEl = document.getElementById('s3-packet-segments');
+      var fullSubEl = document.getElementById('s3-full-wave-sub');
+
+      if (!pkt || pkt.error) {
+        if (stEl) stEl.textContent = 'Stage ' + meta.num + ' / 7 \u2013 ' + meta.name;
+        if (tyEl) tyEl.textContent = pkt && pkt.error ? 'Invalid ASCII Input' : 'Waiting for Transmission Message (0 bytes / 0 bits)';
+        if (hdEl) hdEl.innerHTML = '<span style="color:#fda4af;">' + escapeHtml((pkt && pkt.error) || 'Enter a message in Network Configuration above.') + '</span>';
+        if (segEl) segEl.innerHTML = '';
+        if (fullSubEl) fullSubEl.innerHTML = '(Original Packet)<br>Header + Payload';
+        updateBitTelemetry();
+        return;
+      }
+
+      if (stEl) stEl.textContent = 'Stage ' + meta.num + ' / 7 \u2013 ' + meta.name;
+      if (tyEl) tyEl.textContent = meta.type + ' (' + (pkt.fullBits.length / 8) + ' bytes / ' + pkt.fullBits.length + ' bits)';
+      if (fullSubEl) {
+        fullSubEl.innerHTML = pkt.hasOuter
+          ? '(After Encapsulation)<br>Outer + Original + Payload'
+          : (s3State.stage === 6 ? '(After Decapsulation)<br>Original + Payload' : '(Original Packet)<br>Header + Payload');
+      }
+      if (hdEl) {
+        hdEl.innerHTML = pkt.hasOuter
+          ? '<b>Outer:</b> 192.0.2.1 &rarr; 198.51.100.1 | Proto: 4 | TTL: 64 | Len: ' + pkt.outerTotal + 'B | Cksum: ' + pkt.outer.checksum +
+            '<br><b>Inner:</b> 203.0.113.10 &rarr; 192.0.2.50 | Proto: 253 | TTL: ' + pkt.innerTtl + ' | Len: ' + pkt.innerTotal + 'B | Cksum: ' + pkt.inner.checksum
+          : '<b>Inner:</b> 203.0.113.10 &rarr; 192.0.2.50 | Proto: 253 | TTL: ' + pkt.innerTtl + ' | Len: ' + pkt.innerTotal + 'B | Cksum: ' + pkt.inner.checksum;
+      }
+
+      // Serialized packet segment boxes (Complete binary bits, auto-wrapping inside each box)
+      if (segEl) {
+        segEl.innerHTML = pkt.segments.map(function (seg) {
+          var cls = seg.type === 'outer' ? 's3-seg-outer' : (seg.type === 'inner' ? 's3-seg-inner' : 's3-seg-payload');
+          var groupedBits = seg.bits.match(/.{1,8}/g).join(' ');
+          var line2 = seg.type === 'payload'
+            ? ('ASCII Hex: ' + seg.hex + ' &bull; ' + seg.summary)
+            : seg.summary;
+          return '<div class="s3-seg-box ' + cls + '">' +
+            '<div><b>' + seg.label + '</b> (' + seg.bytes.length + 'B / ' + seg.bits.length + ' bits)</div>' +
+            '<div style="font-size:0.73rem;opacity:0.92;margin-top:3px;">' + line2 + '</div>' +
+            '<div class="s3-seg-bits">' + groupedBits + '</div>' +
+            '</div>';
+        }).join('');
+      }
+
+      updateBitTelemetry();
+    }
+
+    function updateBitTelemetry() {
+      var pkt = s3State.packet;
+      var el = document.getElementById('s3-tele-bit');
+      var progEl = document.getElementById('s3-tele-prog');
+      if (!el) return;
+      if (!pkt || pkt.error || !pkt.fullBits.length) {
+        el.textContent = '0 / 0 bits (0.00%)';
+        if (progEl) progEl.style.width = '0%';
+        return;
+      }
+      var total = pkt.fullBits.length;
+      var idx = Math.min(Math.floor(s3State.bitCursor), total);
+      var pct = total ? ((idx / total) * 100) : 0;
+      el.textContent = idx + ' / ' + total + ' bits (' + pct.toFixed(2) + '%)';
+      if (progEl) progEl.style.width = pct.toFixed(2) + '%';
+    }
+
+    function updateControlButtons() {
+      var bRun = document.getElementById('s3-btn-run');
+      var bPause = document.getElementById('s3-btn-pause');
+      var bPrev = document.getElementById('s3-btn-prev');
+      var bNext = document.getElementById('s3-btn-next');
+      var hasValid = !!(s3State.packet && !s3State.packet.error && s3State.packet.fullBits.length > 0);
+      if (bRun) bRun.disabled = !hasValid || (s3State.running && !s3State.paused);
+      if (bPause) bPause.disabled = !s3State.running || s3State.paused;
+      if (bPrev) bPrev.disabled = s3State.stage <= 1;
+      if (bNext) bNext.disabled = s3State.stage >= 7;
+    }
+
+    function sizeCanvas(cvs, ctx, hPx) {
+      if (!cvs || !ctx) return;
+      var dpr = window.devicePixelRatio || 1;
+      var w = cvs.clientWidth || 640;
+      cvs.width = w * dpr;
+      cvs.height = hPx * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function resizeWave() {
+      sizeCanvas(rfCanvas, rfCtx, 74);
+      sizeCanvas(waveCanvas, wCtx, 82);
+      sizeCanvas(fullCanvas, fCtx, 76);
+    }
+
+    function drawRfWave() {
+      if (!rfCanvas || !rfCtx) return;
+      var dpr = window.devicePixelRatio || 1;
+      var w = rfCanvas.width / dpr;
+      var h = rfCanvas.height / dpr;
+      rfCtx.clearRect(0, 0, w, h);
+
+      if (!s3State.packet || s3State.packet.error || !s3State.packet.fullBits.length) {
+        rfCtx.fillStyle = '#64748b';
+        rfCtx.font = '600 11px sans-serif';
+        rfCtx.textAlign = 'center';
+        rfCtx.fillText('Carrier + Modulated RF Signal waiting for ASCII message...', w / 2, h / 2 + 4);
+        return;
+      }
+
+      var bits = s3State.packet.fullBits;
+      var total = bits.length;
+      var curIdx = Math.min(Math.floor(s3State.bitCursor), total);
+      var winSize = Math.min(20, total);
+      var winStart = total > winSize ? Math.max(0, Math.min(curIdx - Math.floor(winSize * 0.45), total - winSize)) : 0;
+      var winEnd = winStart + winSize;
+      var startX = 16, bitW = (w - 32) / winSize, midY = h * 0.56;
+
+      // Bit markers along top
+      for (var i = winStart; i < winEnd; i++) {
+        var bx = startX + (i - winStart) * bitW;
+        var bv = bits.charAt(i);
+        rfCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        rfCtx.lineWidth = 1;
+        rfCtx.beginPath(); rfCtx.moveTo(bx, 18); rfCtx.lineTo(bx, h - 6); rfCtx.stroke();
+        rfCtx.fillStyle = i <= curIdx ? '#fde047' : '#94a3b8';
+        rfCtx.font = 'bold 10px monospace';
+        rfCtx.textAlign = 'center';
+        rfCtx.fillText(bv, bx + bitW / 2, 13);
+      }
+
+      // 1. Carrier Wave (continuous cyan sine)
+      rfCtx.strokeStyle = 'rgba(34, 211, 238, 0.65)';
+      rfCtx.lineWidth = 1.5;
+      rfCtx.beginPath();
+      for (var px = startX; px <= w - 16; px += 2) {
+        var cy = midY + Math.sin((px * 0.14) - rfPhase) * (h * 0.24);
+        if (px === startX) rfCtx.moveTo(px, cy); else rfCtx.lineTo(px, cy);
+      }
+      rfCtx.stroke();
+
+      // 2. Modulated Signal (magenta ASK/PSK envelope driven by actual bits)
+      rfCtx.strokeStyle = '#e879f9';
+      rfCtx.lineWidth = 2;
+      rfCtx.beginPath();
+      for (var px2 = startX; px2 <= w - 16; px2 += 2) {
+        var slotIdx = Math.min(winSize - 1, Math.max(0, Math.floor((px2 - startX) / bitW)));
+        var bit = bits.charAt(winStart + slotIdx);
+        var amp = (bit === '1') ? (h * 0.30) : (h * 0.11);
+        var freq = (bit === '1') ? 0.24 : 0.12;
+        var my = midY + Math.sin((px2 * freq) - rfPhase * 1.4) * amp;
+        if (px2 === startX) rfCtx.moveTo(px2, my); else rfCtx.lineTo(px2, my);
+      }
+      rfCtx.stroke();
+    }
+
+    function drawNrzlWaveform() {
+      if (!waveCanvas || !wCtx) return;
+      var dpr = window.devicePixelRatio || 1;
+      var w = waveCanvas.width / dpr;
+      var h = waveCanvas.height / dpr;
+      wCtx.clearRect(0, 0, w, h);
+
+      if (!s3State.packet || s3State.packet.error || !s3State.packet.fullBits.length) {
+        wCtx.fillStyle = '#94a3b8';
+        wCtx.font = '600 12px sans-serif';
+        wCtx.textAlign = 'center';
+        wCtx.fillText((s3State.packet && s3State.packet.error) || 'Enter an ASCII message in Network Configuration above to generate the NRZ-L bitstream.', w / 2, h / 2 + 4);
+        return;
+      }
+
+      var bits = s3State.packet.fullBits;
+      var total = bits.length;
+      var curIdx = Math.min(Math.floor(s3State.bitCursor), total);
+      var winSize = Math.min(28, total);
+      var winStart = total > winSize ? Math.max(0, Math.min(curIdx - Math.floor(winSize * 0.45), total - winSize)) : 0;
+      var winEnd = winStart + winSize;
+
+      var startX = 28;
+      var bitW = (w - startX - 12) / winSize;
+      var highY = 16;
+      var lowY = h - 22;
+
+      wCtx.fillStyle = '#94a3b8';
+      wCtx.font = 'bold 10px monospace';
+      wCtx.textAlign = 'right';
+      wCtx.fillText('1', 20, highY + 4);
+      wCtx.fillText('0', 20, lowY + 4);
+
+      wCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+      wCtx.lineWidth = 1;
+      wCtx.beginPath();
+      wCtx.moveTo(startX, highY); wCtx.lineTo(w - 12, highY);
+      wCtx.moveTo(startX, lowY);  wCtx.lineTo(w - 12, lowY);
+      wCtx.stroke();
+
+      for (var i = winStart; i < winEnd; i++) {
+        var slot = i - winStart;
+        var bx = startX + slot * bitW;
+        var bitVal = bits.charAt(i);
+        var y = (bitVal === '1') ? highY : lowY;
+        var isActive = (i === curIdx && curIdx < total);
+        var isTx = (i < curIdx);
+
+        wCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        wCtx.lineWidth = 1;
+        wCtx.beginPath(); wCtx.moveTo(bx, highY - 6); wCtx.lineTo(bx, lowY + 8); wCtx.stroke();
+
+        if (isActive) {
+          wCtx.fillStyle = 'rgba(0, 240, 255, 0.16)';
+          wCtx.fillRect(bx, highY - 6, bitW, (lowY - highY) + 14);
+        }
+
+        wCtx.lineWidth = isActive ? 3.2 : 2.3;
+        wCtx.strokeStyle = isTx || isActive ? '#00d2ff' : '#c084fc';
+        wCtx.beginPath(); wCtx.moveTo(bx, y); wCtx.lineTo(bx + bitW, y); wCtx.stroke();
+
+        if (i < winEnd - 1) {
+          var nextVal = bits.charAt(i + 1);
+          if (nextVal !== bitVal) {
+            var nextY = (nextVal === '1') ? highY : lowY;
+            wCtx.beginPath(); wCtx.moveTo(bx + bitW, y); wCtx.lineTo(bx + bitW, nextY); wCtx.stroke();
+          }
+        }
+
+        wCtx.fillStyle = isActive ? '#ffffff' : (isTx ? '#67e8f9' : '#d8b4fe');
+        wCtx.font = isActive ? 'bold 11px monospace' : '10px monospace';
+        wCtx.textAlign = 'center';
+        wCtx.fillText(bitVal, bx + bitW / 2, h - 6);
+      }
+
+      if (curIdx >= winStart && curIdx < winEnd) {
+        var cx = startX + (curIdx - winStart) * bitW;
+        wCtx.strokeStyle = '#ffffff';
+        wCtx.setLineDash([4, 3]);
+        wCtx.lineWidth = 1.5;
+        wCtx.beginPath(); wCtx.moveTo(cx, highY - 8); wCtx.lineTo(cx, lowY + 8); wCtx.stroke();
+        wCtx.setLineDash([]);
+      }
+    }
+
+    function drawFullPacketWave() {
+      if (!fullCanvas || !fCtx) return;
+      var dpr = window.devicePixelRatio || 1;
+      var w = fullCanvas.width / dpr;
+      var h = fullCanvas.height / dpr;
+      fCtx.clearRect(0, 0, w, h);
+
+      if (!s3State.packet || s3State.packet.error || !s3State.packet.fullBits.length) {
+        fCtx.fillStyle = '#64748b';
+        fCtx.font = '600 11px sans-serif';
+        fCtx.textAlign = 'center';
+        fCtx.fillText('Full Packet Bitstream Structure waiting for ASCII message...', w / 2, h / 2 + 4);
+        return;
+      }
+
+      var bits = s3State.packet.fullBits;
+      var total = bits.length;
+      var curIdx = Math.min(Math.floor(s3State.bitCursor), total);
+      var startX = 12, barW = w - 24, barY = 4, barH = 18;
+      var segOffset = 0;
+
+      // Top Segment Pills: Outer IP (Purple), Original IP (Cyan), Payload (Green)
+      s3State.packet.segments.forEach(function (seg) {
+        var sx = startX + (segOffset / total) * barW;
+        var sw = Math.max(2, (seg.bits.length / total) * barW - 3);
+        var fillC = seg.type === 'outer' ? 'rgba(139, 92, 246, 0.35)' : (seg.type === 'inner' ? 'rgba(56, 189, 248, 0.32)' : 'rgba(16, 185, 129, 0.32)');
+        var strokeC = seg.type === 'outer' ? '#a855f7' : (seg.type === 'inner' ? '#38bdf8' : '#34d399');
+        fCtx.fillStyle = fillC;
+        fCtx.strokeStyle = strokeC;
+        fCtx.lineWidth = 1.2;
+        fCtx.beginPath();
+        fCtx.roundRect ? fCtx.roundRect(sx, barY, sw, barH, 8) : fCtx.rect(sx, barY, sw, barH);
+        fCtx.fill(); fCtx.stroke();
+
+        fCtx.fillStyle = '#f8fafc';
+        fCtx.font = 'bold 10px sans-serif';
+        fCtx.textAlign = 'center';
+        if (sw > 78) {
+          var lbl = seg.type === 'outer' ? ('Outer IP (' + seg.bits.length + 'b)') : (seg.type === 'inner' ? ('Original IP (' + seg.bits.length + 'b)') : ('Payload (' + seg.bits.length + 'b)'));
+          fCtx.fillText(lbl, sx + sw / 2, barY + 12.5);
+        }
+
+        // Waveform across full packet colored by segment
+        var segBits = seg.bits;
+        var hiY = 32, loY = h - 10;
+        var step = Math.max(1, Math.floor(segBits.length / Math.max(12, Math.floor(sw / 3))));
+        fCtx.strokeStyle = strokeC;
+        fCtx.lineWidth = 1.8;
+        fCtx.beginPath();
+        for (var bi = 0; bi < segBits.length; bi += step) {
+          var bx = sx + (bi / segBits.length) * sw;
+          var nx = sx + (Math.min(segBits.length, bi + step) / segBits.length) * sw;
+          var y = segBits.charAt(bi) === '1' ? hiY : loY;
+          if (bi === 0) fCtx.moveTo(bx, y); else fCtx.lineTo(bx, y);
+          fCtx.lineTo(nx, y);
+        }
+        fCtx.stroke();
+        segOffset += seg.bits.length;
+      });
+
+      // Global progress cursor
+      var curX = startX + (curIdx / total) * barW;
+      fCtx.strokeStyle = '#ffffff';
+      fCtx.setLineDash([3, 3]);
+      fCtx.lineWidth = 1.5;
+      fCtx.beginPath(); fCtx.moveTo(curX, barY + barH + 2); fCtx.lineTo(curX, h - 4); fCtx.stroke();
+      fCtx.setLineDash([]);
+    }
+
+    function drawAllWaves() {
+      drawRfWave();
+      drawNrzlWaveform();
+      drawFullPacketWave();
+    }
+
+    function rebuildStage(stageNum, resetCursor) {
+      s3State.stage = Math.max(1, Math.min(7, stageNum));
+      s3State.msg = getActiveMessage();
+      s3State.packet = serializeMobileIPPacket(s3State.stage, s3State.msg);
+      if (resetCursor) s3State.bitCursor = 0;
+      highlightStageCard(s3State.stage);
+      renderPacketDetails();
+      updateControlButtons();
+      drawAllWaves();
+    }
+
+    function stopAnim() {
+      if (s3State.rafId) {
+        cancelAnimationFrame(s3State.rafId);
+        s3State.rafId = 0;
+      }
+      if (s3State.resetTimerId) {
+        clearTimeout(s3State.resetTimerId);
+        s3State.resetTimerId = 0;
+      }
+    }
+
+    function tick(ts) {
+      s3State.rafId = 0;
+      if (!s3State.running || s3State.paused) return;
+      var dt = Math.min((ts - s3State.lastTs) / 1000, 0.08);
+      s3State.lastTs = ts;
+      s3State.bitCursor += dt * s3State.bitsPerSec;
+      rfPhase += dt * 10;
+
+      var total = s3State.packet ? s3State.packet.fullBits.length : 0;
+      if (s3State.bitCursor >= total) {
+        if (s3State.stage < 7) {
+          rebuildStage(s3State.stage + 1, true);
+        } else {
+          s3State.bitCursor = total;
+          s3State.running = false;
+          s3State.paused = false;
+          updateBitTelemetry();
+          updateControlButtons();
+          drawAllWaves();
+          // Briefly preserve completed state, then return to initial state ready for another RUN
+          s3State.resetTimerId = setTimeout(function () {
+            s3State.resetTimerId = 0;
+            if (!s3State.running && !s3State.paused) {
+              rebuildStage(1, true);
+            }
+          }, 1500);
+          return;
+        }
+      } else {
+        updateBitTelemetry();
+        drawAllWaves();
+      }
+      s3State.rafId = requestAnimationFrame(tick);
+    }
+
+    function runOrResumeTransmission() {
+      if (s3State.resetTimerId) {
+        clearTimeout(s3State.resetTimerId);
+        s3State.resetTimerId = 0;
+      }
+      if (s3State.running && s3State.paused) {
+        s3State.paused = false;
+        s3State.lastTs = performance.now();
+        updateControlButtons();
+        s3State.rafId = requestAnimationFrame(tick);
+        return;
+      }
+      stopAnim();
+      s3State.running = true;
+      s3State.paused = false;
+      rebuildStage(1, true);
+      s3State.lastTs = performance.now();
+      s3State.rafId = requestAnimationFrame(tick);
+    }
+
+    function pauseTransmission() {
+      if (!s3State.running || s3State.paused) return;
+      s3State.paused = true;
+      stopAnim();
+      updateControlButtons();
+    }
+
+    // Automatic message synchronization from Network Configuration (#mip-input & #mip-msg-ok)
+    var mipInp = document.getElementById('mip-input');
+    var mipMsgOk = document.getElementById('mip-msg-ok');
+    function syncMessageFromConfig() {
+      stopAnim();
+      s3State.running = false;
+      s3State.paused = false;
+      rebuildStage(s3State.stage, true);
+    }
+    if (mipInp) {
+      mipInp.addEventListener('input', syncMessageFromConfig);
+      mipInp.addEventListener('change', syncMessageFromConfig);
+    }
+    if (mipMsgOk) {
+      mipMsgOk.addEventListener('click', function () {
+        setTimeout(syncMessageFromConfig, 0);
+      });
+    }
+
+    document.getElementById('s3-btn-run').addEventListener('click', runOrResumeTransmission);
+    document.getElementById('s3-btn-pause').addEventListener('click', pauseTransmission);
+    document.getElementById('s3-btn-prev').addEventListener('click', function () {
+      stopAnim(); s3State.running = false; s3State.paused = false;
+      rebuildStage(s3State.stage - 1, true);
+    });
+    document.getElementById('s3-btn-next').addEventListener('click', function () {
+      stopAnim(); s3State.running = false; s3State.paused = false;
+      rebuildStage(s3State.stage + 1, true);
+    });
+
+    for (var c = 1; c <= 7; c++) {
+      (function (stNum) {
+        var card = document.getElementById('pkt-card-' + stNum);
+        if (card) {
+          card.addEventListener('click', function () {
+            stopAnim(); s3State.running = false; s3State.paused = false;
+            rebuildStage(stNum, true);
+          });
+        }
+      })(c);
+    }
+
+    window.addEventListener('resize', function () { resizeWave(); drawAllWaves(); });
+    resizeWave();
+    rebuildStage(1, true);
+  })();
+  </script>
+
+  <script src="../scripts/global-nav.js"></script>
+  <script src="../scripts/map-data.js"></script>
+  <script src="../scripts/simulation.js"></script>
+
+  <!-- Shinchi Floating Chatbot Assistant -->
+  <script src="../shinchi/frontend/js/shinchi-kb-data.js"></script>
+  <script src="../shinchi/frontend/js/shinchi-widget.js" data-mode="floating"></script>
+</body>
+</html>

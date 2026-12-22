@@ -1,0 +1,26 @@
+Experiment 04 - IP Fragmentation and Reassembly (IPv4 + IPv6)
+================================================================
+
+Source: DCN-Vlab-Ip-main-v7.3.42(1).zip, release 7.3.42.
+The complete supplied simulator and its supporting CSS, JavaScript, images, tests,
+release notes, and legacy reference copy are included in this folder.
+
+OPEN VIA PORTAL:
+  dcn-vlab/experiments/exp04-ip-fragmentation/lab.html
+
+DIRECT ENTRY:
+  index.html (complete app; link back to portal in masthead)
+
+ORIGINAL UNMODIFIED HTML:
+  original-ip-index.html (byte-for-byte HTML from uploaded source)
+
+The integrated index.html and lab.html are the original program with ONLY a
+non-invasive back-to-portal link and its small CSS added. All core logic and
+experiment behaviors remain supplied source code.
+
+The core simulator runs offline (file://) without npm, cloud services, or a database.
+External videos/references may require an Internet connection.
+
+Source tests (Node >= 18):
+  cd dcn-vlab/experiments/exp04-ip-fragmentation
+  node --test tests/*.test.js

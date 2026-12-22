@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCN Virtual Lab | PTU</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about.css">
+
+    <style>
+        .registration-number {
+            margin-top: 5px;
+            margin-bottom: 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-content">
+            <img src="ptu-logo.png" alt="PTU Logo" class="ptu-logo">
+            <div class="header-text">
+                <h2>PUDUCHERRY TECHNOLOGICAL UNIVERSITY</h2>
+                <p>Department of Electronics and Communication Engineering</p>
+                <h1>Data Communication Networks Virtual Lab</h1>
+                <p class="header-subtitle">Error Detection Using VRC and LRC</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Virtual lab navigation">
+        <button class="nav-btn active" data-section="aim" onclick="showSection('aim', this)">Aim</button>
+        <button class="nav-btn" data-section="theory" onclick="showSection('theory', this)">Theory</button>
+        <button class="nav-btn" data-section="procedure" onclick="showSection('procedure', this)">Procedure</button>
+        <button class="nav-btn" data-section="vrc" onclick="showSection('vrc', this)">Simulation 1 — VRC</button>
+        <button class="nav-btn" data-section="lrc" onclick="showSection('lrc', this)">Simulation 2 — LRC</button>
+        <button class="nav-btn" data-section="quiz" onclick="showSection('quiz', this)">Quiz</button>
+        <button class="nav-btn" data-section="result" onclick="showSection('result', this)">Result</button>
+
+        <!-- NEW ABOUT TAB -->
+        <button class="nav-btn" data-section="about" onclick="showSection('about', this)">About</button>
+    </nav>
+
+    <main class="main-container">
+
+        <!-- 01. AIM -->
+        <section id="aim" class="lab-section active-section">
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <div>
+                    <h2>Aim</h2>
+                    <p>Objective of the experiment</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Experiment Aim</h3>
+                <p>
+                    To study and simulate error detection techniques used
+                    in the Data Link Layer of Digital communication networks using
+                    Vertical Redundancy Check (VRC) and Longitudinal
+                    Redundancy Check (LRC).
+                </p>
+
+                <h3>Learning Objectives</h3>
+                <ul>
+                    <li>Understand the concept of parity-based error detection.</li>
+                    <li>Generate parity bits using VRC.</li>
+                    <li>Generate column parity using LRC.</li>
+                    <li>Observe how parity checks detect transmission errors.</li>
+                    <li>Compare the working of VRC and LRC.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 02. THEORY -->
+        <section id="theory" class="lab-section">
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <div>
+                    <h2>Theory</h2>
+                    <p>Concepts and working of VRC and LRC</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <h3>1. Error Detection</h3>
+                <p>
+                    During data transmission, bits may change due to
+                    noise or interference in the communication channel.
+                    Error detection techniques add redundant bits to
+                    the original data so that the receiver can identify
+                    possible transmission errors.
+                </p>
+
+                <h3>Basic Block Diagram</h3>
+
+                <div class="theory-diagram">
+                    <div class="block-diagram">
+                        <div class="diagram-box">
+                            Sender
+                            <small>Original Data + Parity Bits</small>
+                        </div>
+
+                        <div class="diagram-arrow">→</div>
+
+                        <div class="diagram-box">
+                            Communication Channel
+                            <small>Data Transmission</small>
+                        </div>
+
+                        <div class="diagram-arrow">→</div>
+
+                        <div class="diagram-box">
+                            Receiver
+                            <small>Parity Checking</small>
+                        </div>
+                    </div>
+
+                    <p class="diagram-caption">
+                        Figure 1: Basic error detection process
+                    </p>
+                </div>
+
+                <hr>
+
+                <h3>2. Vertical Redundancy Check (VRC)</h3>
+
+                <p>
+                    Vertical Redundancy Check (VRC) is a simple
+                    error detection technique in which an additional
+                    parity bit is appended to the binary data.
+                    The parity bit is calculated using either
+                    even parity or odd parity.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Even Parity:</strong>
+                        The total number of 1s, including the
+                        parity bit, must be even.
+                    </li>
+                    <li>
+                        <strong>Odd Parity:</strong>
+                        The total number of 1s, including the
+                        parity bit, must be odd.
+                    </li>
+                </ul>
+
+                <h4>Working of VRC</h4>
+                <p>
+                    The sender counts the number of 1s in the data
+                    and generates a parity bit. This parity bit is
+                    appended to the original data and transmitted.
+                    At the receiver, the parity is checked again.
+                    A parity mismatch indicates an error.
+                </p>
+
+                <h4>VRC Flowchart</h4>
+
+                <div class="theory-diagram">
+                    <div class="flowchart">
+
+                        <div class="flow-node flow-start">Start</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Enter Binary Data</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Select Even or Odd Parity</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Count Number of 1s</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Calculate Parity Bit</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Append Parity Bit to Data</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Transmit Data Frame</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Receiver Checks Parity</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node flow-decision">Is Parity Valid?</div>
+
+                        <div class="flow-branches">
+                            <div class="flow-branch">
+                                <span class="branch-label">YES</span>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-node flow-success">No Error Detected</div>
+                            </div>
+
+                            <div class="flow-branch">
+                                <span class="branch-label">NO</span>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-node flow-error">Error Detected</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node flow-start">End</div>
+
+                    </div>
+
+                    <p class="diagram-caption">
+                        Figure 2: Flowchart of VRC error detection
+                    </p>
+                </div>
+
+                <h4>Example of VRC</h4>
+
+                <div class="theory-example">
+                    <p><strong>Binary Data:</strong> 1011001</p>
+                    <p><strong>Number of 1s:</strong> 4</p>
+                    <p><strong>Parity Type:</strong> Even</p>
+                    <p><strong>Parity Bit:</strong> 0</p>
+                    <p><strong>Transmitted Frame:</strong> 10110010</p>
+                </div>
+
+                <p>
+                    Since the original data contains four 1s,
+                    the even parity bit is 0.
+                    If an odd number of bits changes during
+                    transmission, the receiver detects a parity mismatch.
+                    VRC may fail to detect an even number of bit errors.
+                </p>
+
+                <hr>
+
+                <h3>3. Longitudinal Redundancy Check (LRC)</h3>
+
+                <p>
+                    Longitudinal Redundancy Check (LRC) is an
+                    error detection technique in which binary
+                    data is arranged into multiple rows.
+                    Parity bits are calculated for corresponding
+                    columns to form an additional parity row.
+                </p>
+
+                <p>
+                    In this virtual lab, a two-dimensional parity
+                    matrix is used. Both row parity and column parity
+                    are calculated using even parity.
+                    These checks can detect errors and help locate
+                    a single-bit error.
+                </p>
+
+                <h4>Working of LRC</h4>
+                <p>
+                    The sender arranges the data into a matrix
+                    and calculates row and column parity bits.
+                    The complete matrix is transmitted.
+                    At the receiver, parity checks are performed
+                    again. A mismatch in one row and one column
+                    identifies the position of a single-bit error.
+                </p>
+
+                <h4>LRC Flowchart</h4>
+
+                <div class="theory-diagram">
+                    <div class="flowchart">
+
+                        <div class="flow-node flow-start">Start</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Select Matrix Size (3×3 to 6×6)</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Enter Binary Data in Rows</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Calculate Row Parity Bits</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Calculate Column Parity Bits</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Generate 2D Parity Matrix</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Transmit Data with Parity Bits</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">Receiver Checks Row and Column Parity</div>
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node flow-decision">Any Parity Mismatch?</div>
+
+                        <div class="flow-branches">
+                            <div class="flow-branch">
+                                <span class="branch-label">NO</span>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-node flow-success">No Error Detected</div>
+                            </div>
+
+                            <div class="flow-branch">
+                                <span class="branch-label">YES</span>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-node flow-error">Error Detected</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-arrow">↓</div>
+
+                        <div class="flow-node">
+                            Locate Error if a Single Row and Column Fail
+                        </div>
+
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node flow-start">End</div>
+
+                    </div>
+
+                    <p class="diagram-caption">
+                        Figure 3: Flowchart of 2D LRC error detection
+                    </p>
+                </div>
+
+                <h4>Example of LRC Using a 3×3 Matrix</h4>
+
+                <div class="theory-diagram">
+                    <div class="table-container">
+                        <table class="theory-matrix">
+                            <thead>
+                                <tr>
+                                    <th>Row</th>
+                                    <th>C1</th>
+                                    <th>C2</th>
+                                    <th>C3</th>
+                                    <th>Row Parity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>R1</th>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td class="theory-parity">0</td>
+                                </tr>
+                                <tr>
+                                    <th>R2</th>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td class="theory-parity">0</td>
+                                </tr>
+                                <tr>
+                                    <th>R3</th>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td class="theory-parity">1</td>
+                                </tr>
+                                <tr class="theory-parity-row">
+                                    <th>Column Parity</th>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="diagram-caption">
+                        Figure 4: Two-dimensional even parity matrix
+                    </p>
+                </div>
+
+                <p>
+                    The parity bits are generated so that each
+                    complete row and column contains an even
+                    number of 1s. The bottom-right bit maintains
+                    parity for the added parity row and column.
+                </p>
+
+                <p>
+                    For example, if the data bit at Row 2,
+                    Column 2 changes from 1 to 0, the parity
+                    checks for Row 2 and Column 2 fail.
+                    Their intersection identifies the error position.
+                </p>
+
+                <p>
+                    <strong>Limitation:</strong>
+                    Some multiple-bit error patterns may not be
+                    detected. A unique error position cannot
+                    always be determined when multiple bits change.
+                </p>
+
+                <hr>
+
+                <h3>4. Difference Between VRC and LRC</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>VRC</th>
+                                <th>LRC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Method</td>
+                                <td>Parity for one data unit</td>
+                                <td>Parity across columns</td>
+                            </tr>
+                            <tr>
+                                <td>Organization</td>
+                                <td>One-dimensional</td>
+                                <td>Multiple data rows</td>
+                            </tr>
+                            <tr>
+                                <td>Parity</td>
+                                <td>Even or Odd</td>
+                                <td>Even in this simulation</td>
+                            </tr>
+                            <tr>
+                                <td>Error Location</td>
+                                <td>Cannot locate the error</td>
+                                <td>2D parity can locate a single-bit error</td>
+                            </tr>
+                            <tr>
+                                <td>Limitation</td>
+                                <td>May miss even-bit errors</td>
+                                <td>May miss some multiple-bit error patterns</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 03. PROCEDURE -->
+        <section id="procedure" class="lab-section">
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <div>
+                    <h2>Procedure</h2>
+                    <p>Steps to perform the experiment</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Part A: VRC Simulation</h3>
+                <ol>
+                    <li>Open the VRC simulation tab.</li>
+                    <li>Enter a binary data sequence of 1 to 8 bits containing only 0s and 1s.</li>
+                    <li>Select even parity or odd parity.</li>
+                    <li>Generate the parity bit and transmitted frame.</li>
+                    <li>Optionally flip a bit to simulate a transmission error.</li>
+                    <li>Observe the parity check result.</li>
+                </ol>
+
+                <h3>Part B: LRC Simulation</h3>
+                <ol>
+                    <li>Open the LRC simulation tab.</li>
+                    <li>Select a matrix size from 3×3 to 6×6.</li>
+                    <li>Enter binary data of the selected length in each row.</li>
+                    <li>Generate the column parity bits.</li>
+                    <li>Observe the generated LRC parity matrix.</li>
+                    <li>Optionally flip a data bit to simulate a transmission error.</li>
+                    <li>Observe whether the row and column parity checks detect the error.</li>
+                </ol>
+
+                <h3>Part C: Assessment</h3>
+                <ol>
+                    <li>Perform both simulations.</li>
+                    <li>Answer the quiz questions.</li>
+                    <li>Open the Result tab to review the experiment.</li>
+                </ol>
+
+<div class="video-container">
+    <iframe
+        src="https://www.youtube.com/embed/CBCVbO7Ug6g"
+        title="DCN Virtual Lab Demonstration"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+    </iframe>
+</div>
+
+            </div>
+        </section>
+
+        <!-- 04. VRC SIMULATION -->
+        <section id="vrc" class="lab-section">
+            <div class="section-heading">
+                <span class="section-number">04</span>
+                <div>
+                    <h2>Simulation 1 — VRC</h2>
+                    <p>Vertical Redundancy Check</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Enter Data</h3>
+                <p>
+                    Enter a binary sequence of 1 to 8 bits and select
+                    the parity type to generate the transmitted frame.
+                </p>
+
+                <div class="form-group">
+                    <label for="vrcData">Binary Data</label>
+                    <input type="text" id="vrcData"
+                           placeholder="Enter 8-bit data"
+                           maxlength="8" inputmode="numeric"
+                           autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="vrcParity">Parity Type</label>
+                    <select id="vrcParity">
+                        <option value="even">Even Parity</option>
+                        <option value="odd">Odd Parity</option>
+                    </select>
+                </div>
+
+                <button type="button" id="vrcGenerateBtn"
+                        class="primary-btn" onclick="generateVRC()">
+                    Generate VRC
+                </button>
+
+                <div id="vrcOutput" class="simulation-output"
+                     aria-live="polite" hidden>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. LRC SIMULATION -->
+        <section id="lrc" class="lab-section">
+            <div class="section-heading">
+                <span class="section-number">05</span>
+                <div>
+                    <h2>Simulation 2 — LRC</h2>
+                    <p>Longitudinal Redundancy Check</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Enter Data Rows</h3>
+                <p>
+                    Select the matrix size and enter binary data in each row.
+                    Each row must contain the same number of bits as the
+                    selected matrix size.
+                </p>
+
+                <div class="form-group">
+                    <label for="lrcSize">Select Matrix Size</label>
+                    <select id="lrcSize" onchange="createLRCInputs()">
+                        <option value="3" selected>3 × 3</option>
+                        <option value="4">4 × 4</option>
+                        <option value="5">5 × 5</option>
+                        <option value="6">6 × 6</option>
+                    </select>
+                </div>
+
+                <div id="lrcInputRows"></div>
+
+                <button type="button" id="lrcGenerateBtn"
+                        class="primary-btn" onclick="generateLRC()">
+                    Generate LRC
+                </button>
+
+                <div id="lrcOutput" class="simulation-output"
+                     aria-live="polite" hidden>
+                </div>
+
+                <hr>
+
+                <div id="lrcErrorOutput" class="simulation-output"
+                     aria-live="polite" hidden>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. QUIZ -->
+        <section id="quiz" class="lab-section">
+            <div class="section-heading">
+                <span class="section-number">06</span>
+                <div>
+                    <h2>Quiz</h2>
+                    <p>Test your understanding of VRC and LRC</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div id="quizContainer" class="quiz-container"></div>
+
+                <button type="button" class="primary-btn" onclick="gradeQuiz()">
+                    Submit Quiz
+                </button>
+
+                <div id="quizResult" class="quiz-result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- 07. RESULT -->
+        <section id="result" class="lab-section">
+            <div class="section-heading">
+                <span class="section-number">07</span>
+                <div>
+                    <h2>Result</h2>
+                    <p>Experiment summary</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Expected Outcome</h3>
+                <p>
+                    The VRC simulation demonstrates how a parity bit is
+                    generated and checked for a binary data sequence.
+                    The LRC simulation demonstrates how column parity
+                    bits are calculated and checked across multiple rows.
+                </p>
+
+                <h3>Conclusion</h3>
+                <p>
+                    Thus, the VRC and LRC error detection techniques
+                    are studied and simulated. The simulations demonstrate
+                    how parity mismatches can indicate possible errors
+                    during data transmission.
+                </p>
+
+                <div class="result-actions">
+                    <button type="button" class="secondary-btn"
+                            onclick="showSection('vrc')">
+                        Repeat VRC Simulation
+                    </button>
+
+                    <button type="button" class="secondary-btn"
+                            onclick="showSection('lrc')">
+                        Repeat LRC Simulation
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08. ABOUT - TEAM MEMBERS -->
+        <section id="about" class="lab-section">
+            <div class="section-heading">
+                <span class="section-number">08</span>
+                <div>
+                    <h2>About</h2>
+                    <p>Meet our team members</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Our Team</h3>
+
+                <p>
+                    We are the team behind this Data Communication Networks
+                    Virtual Lab project.
+                </p>
+
+                <div class="team-grid">
+
+                    <!-- MEMBER 1: ENTER REGISTRATION NUMBER BELOW NAME -->
+                    <div class="team-card">
+                        <img src="sriram.png" alt="Team Member 1">
+                        <h3>Sriram S</h3>
+                        <p class="registration-number">
+                            Reg. No: 2401109113
+                        </p>
+                    </div>
+
+                    <!-- MEMBER 2: ENTER REGISTRATION NUMBER BELOW NAME -->
+                    <div class="team-card">
+                        <img src="Anji.png" alt="Team Member 2">
+                        <h3>Anjanna Porsetti</h3>
+                        <p class="registration-number">
+                            Reg. No: 2401109093
+                        </p>
+                    </div>
+
+                    <!-- MEMBER 3: ENTER REGISTRATION NUMBER BELOW NAME -->
+                    <div class="team-card">
+                        <img src="naren.png" alt="Team Member 3">
+                        <h3>Naren Karthik K</h3>
+                        <p class="registration-number">
+                            Reg. No: 2401109084
+                        </p>
+                    </div>
+
+                    <!-- MEMBER 4: ENTER REGISTRATION NUMBER BELOW NAME -->
+                    <div class="team-card">
+                        <img src="vishnu.png" alt="Team Member 4">
+                        <h3>Vishnu Vardhan Reddy</h3>
+                        <p class="registration-number">
+                            Reg. No: 2401109082
+                        </p>
+                    </div>
+
+                    <!-- MEMBER 5: ENTER REGISTRATION NUMBER BELOW NAME -->
+                    <div class="team-card">
+                        <img src="Praveen.png" alt="Team Member 5">
+                        <h3>Praveen kumar naik</h3>
+                        <p class="registration-number">
+                            Reg. No: 2401109089
+                        </p>
+                    </div>
+
+                    <!-- MEMBER 6: ENTER REGISTRATION NUMBER BELOW NAME -->
+                    <div class="team-card">
+                        <img src="divya.png" alt="Team Member 6">
+                        <h3>Divyadharshini J</h3>
+                        <p class="registration-number">
+                            Reg. No: 2401109069
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Data Communication Networks Virtual Lab</p>
+        <p>Electronics and Communication Engineering</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

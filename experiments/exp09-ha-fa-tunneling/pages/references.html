@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Result | Mobile IP Virtual Lab</title>
+  <meta name="description" content="Experiment result and student learning outcomes for the Mobile IP Virtual Laboratory.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/global.css">
+  <style>
+    /* Clean white page title */
+    .lab-page-title {
+      font-family: var(--lab-font-title);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+      letter-spacing: 0.08em;
+    }
+
+    /* Light glass panels with dark text */
+    
+    
+
+    /* Reference card list */
+    .mip-ref-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mip-ref {
+      background: rgba(248, 250, 252, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mip-ref:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-color: #cbd5e1;
+    }
+
+    .mip-ref a {
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 1rem;
+      word-break: break-word;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .mip-ref a:hover {
+      text-decoration: underline;
+      color: #2563eb;
+    }
+
+    .mip-ref b {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .mip-ref p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="lab-page">
+
+  <!-- Restored Background Image -->
+  <div class="lab-bg lab-bg-references" aria-hidden="true"></div>
+  <!-- Background -->
+  
+
+  <!-- Navigation -->
+  <nav id="lab-nav" data-active="references"></nav>
+
+  <main class="lab-wrap">
+    <!-- PTU Institutional Branding Header -->
+    <section class="ptu-brand-banner" aria-label="University Branding">
+      <div class="ptu-brand-logo-wrap">
+        <img src="../assets/icons/ptu_logo.webp" alt="Puducherry Technological University Logo" class="ptu-brand-logo">
+      </div>
+      <div class="ptu-brand-text">
+        <div class="ptu-univ-name">PUDUCHERRY TECHNOLOGICAL UNIVERSITY</div>
+        <div class="ptu-dept-name">Department of Electronics and Communication Engineering</div>
+        <div class="ptu-lab-name">Mobile IP Virtual Lab &ndash; Home Agent and Foreign Agent Tunneling</div>
+      </div>
+    </section>
+    <style>
+      .ptu-brand-banner {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: rgba(8, 20, 52, 0.94);
+        border: 1.5px solid rgba(0, 210, 255, 0.45);
+        border-radius: 18px;
+        padding: 14px 24px;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(0, 210, 255, 0.14);
+      }
+      .ptu-brand-logo-wrap {
+        flex-shrink: 0;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 6px 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ptu-brand-logo {
+        width: 56px;
+        height: auto;
+        display: block;
+      }
+      .ptu-brand-text {
+        flex: 1;
+        text-align: center;
+        padding-right: 68px;
+      }
+      .ptu-univ-name {
+        font-family: var(--lab-font-title);
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #ffffff;
+        line-height: 1.25;
+      }
+      .ptu-dept-name {
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: var(--lab-cyan);
+        margin-top: 3px;
+      }
+      .ptu-lab-name {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #cbd5e1;
+        margin-top: 2px;
+      }
+      @media (max-width: 768px) {
+        .ptu-brand-banner {
+          flex-direction: column;
+          text-align: center;
+          padding: 14px 16px;
+          gap: 12px;
+        }
+        .ptu-brand-text {
+          padding-right: 0;
+        }
+        .ptu-univ-name {
+          font-size: 1.1rem;
+        }
+        .ptu-dept-name {
+          font-size: 0.92rem;
+        }
+        .ptu-lab-name {
+          font-size: 0.82rem;
+        }
+      }
+    </style>
+
+    <header class="lab-hero"><div class="lab-hero-content">
+      <h1 class="lab-page-title">RESULT</h1>
+      <p class="lab-page-sub">Experiment Result &amp; Student Learning Outcomes</p>
+      <div class="lab-page-bar"></div>
+    </div></header>
+
+    <!-- 1. RESULT -->
+    <section class="lab-panel-white" aria-labelledby="res-main-h">
+      <h2 id="res-main-h">RESULT</h2>
+      <p style="font-size:1rem;color:#1e293b;line-height:1.75;margin:0;">
+        The Home Agent and Foreign Agent tunneling mechanism in Mobile IP was successfully studied, implemented, and demonstrated using the interactive virtual laboratory. Through real-time simulation, packet header transformation, NRZ-L digital bitstream visualization, and diagnostic troubleshooting scenarios, the seamless delivery of IP datagrams to a roaming Mobile Node without interrupting active transport connections was verified.
+      </p>
+    </section>
+
+    <!-- 2. LEARNING OUTCOMES -->
+    <section class="lab-panel-white" aria-labelledby="res-outcomes-h">
+      <h2 id="res-outcomes-h">LEARNING OUTCOMES</h2>
+      <p style="font-size:0.96rem;color:#334155;margin:0 0 14px;line-height:1.6;">
+        Upon completing this virtual laboratory experiment, students have learned:
+      </p>
+      <ol style="margin:0;padding-left:22px;display:grid;gap:10px;color:#1e293b;font-size:0.96rem;line-height:1.6;">
+        <li>Mobile IP architecture and mobility management.</li>
+        <li>Roles and responsibilities of Home Agent and Foreign Agent.</li>
+        <li>Encapsulation, tunneling, and decapsulation.</li>
+        <li>Care-of Address and packet delivery.</li>
+        <li>Forward tunneling and reverse tunneling.</li>
+        <li>Packet transformation through interactive simulation.</li>
+        <li>Identification and troubleshooting of common Mobile IP communication failures.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <script src="../scripts/global-nav.js"></script>
+
+  <!-- Shinchi Floating Chatbot Assistant -->
+  <script src="../shinchi/frontend/js/shinchi-kb-data.js"></script>
+  <script src="../shinchi/frontend/js/shinchi-widget.js" data-mode="floating"></script>
+</body>
+</html>

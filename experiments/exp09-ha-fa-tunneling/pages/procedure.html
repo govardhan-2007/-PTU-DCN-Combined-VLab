@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procedure | Mobile IP Virtual Lab</title>
+  <meta name="description" content="Step-by-step 7-stage procedure to operate the Mobile IP simulation.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/global.css">
+  <style>
+    .proc-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      width: 100%;
+    }
+    .proc-item {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(4, 10, 28, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: all 0.22s ease;
+    }
+    .proc-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 6px 20px rgba(10, 15, 36, 0.14);
+      border-color: #00d2ff;
+    }
+    .proc-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+    /* Distinct badge colors per Part 10 */
+    .badge-step-1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); } /* Blue */
+    .badge-step-2 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); } /* Violet */
+    .badge-step-3 { background: linear-gradient(135deg, #0d9488, #0f766e); } /* Teal */
+    .badge-step-4 { background: linear-gradient(135deg, #16a34a, #15803d); } /* Green */
+    .badge-step-5 { background: linear-gradient(135deg, #d97706, #b45309); } /* Amber */
+    .badge-step-6 { background: linear-gradient(135deg, #06b6d4, #0891b2); } /* Cyan */
+    .badge-step-7 { background: linear-gradient(135deg, #6366f1, #4f46e5); } /* Blue-violet */
+
+    .proc-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .proc-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 4px;
+      border: none;
+      padding: 0;
+      letter-spacing: 0.02em;
+    }
+    .proc-body p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #334155;
+      margin: 0;
+    }
+    /* Video Section with In-Container Expand */
+    .proc-video-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 16px auto 22px;
+      background: rgba(8, 20, 52, 0.9);
+      border: 1.5px solid var(--lab-cyan);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.25);
+      transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+    }
+    .proc-video-container.is-expanded {
+      max-width: 100%;
+      box-shadow: 0 0 36px rgba(0, 210, 255, 0.45);
+    }
+    .proc-video-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+    .proc-video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--lab-cyan);
+      background: rgba(0, 210, 255, 0.12);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+    }
+    .proc-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(0, 210, 255, 0.15);
+      border: 1.5px solid var(--lab-cyan);
+      padding: 5px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 210, 255, 0.2);
+      transition: all 0.2s ease;
+    }
+    .proc-expand-btn:hover {
+      background: var(--lab-cyan);
+      color: #041028;
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+      transform: translateY(-1px);
+    }
+    .proc-video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    .proc-video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+  </style>
+</head>
+<body class="lab-page">
+
+  <!-- Static Procedure Background Image (no video) -->
+  <div class="lab-bg lab-bg-procedure" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <nav id="lab-nav" data-active="procedure" role="navigation" aria-label="Virtual Lab Sections"></nav>
+
+  <main class="lab-wrap">
+
+    <!-- Hero / Procedure Header -->
+    <header class="lab-hero">
+      <div class="lab-hero-content">
+        <h1 class="lab-page-title">PROCEDURE</h1>
+        <p class="lab-page-sub">Essential 7-Step Operating Guide for the Mobile IP Virtual Simulator</p>
+        <div class="lab-page-bar"></div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 7 STEP-BY-STEP INSTRUCTIONS (Crisp White Glass Panel) -->
+    <section class="lab-panel-white" aria-labelledby="proc-step-title">
+      <h2 id="proc-step-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"/>
+          <line x1="8" y1="12" x2="21" y2="12"/>
+          <line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/>
+          <line x1="3" y1="12" x2="3.01" y2="12"/>
+          <line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+        Step-by-Step Instructions
+      </h2>
+
+      <ol class="proc-grid">
+        <!-- Step 1 -->
+        <li class="proc-item">
+          <div class="proc-badge badge-step-1" aria-hidden="true">1</div>
+          <div class="proc-body">
+            <h3>1. Open the Simulation Page</h3>
+            <p>Navigate to the <b>Simulation</b> tab using the top navigation bar to launch the interactive virtual laboratory.</p>
+          </div>
+        </li>
+
+        <!-- Step 2 -->
+        <li class="proc-item">
+          <div class="proc-badge badge-step-2" aria-hidden="true">2</div>
+          <div class="proc-body">
+            <h3>2. Select the Correspondent Node</h3>
+            <p>Choose the geographic sending station from the Tamil Nadu dropdown menu where the data packet originates.</p>
+          </div>
+        </li>
+
+        <!-- Step 3 -->
+        <li class="proc-item">
+          <div class="proc-badge badge-step-3" aria-hidden="true">3</div>
+          <div class="proc-body">
+            <h3>3. Select the Home Agent</h3>
+            <p>Choose the home network location responsible for intercepting the Mobile Node's incoming packets via Proxy ARP.</p>
+          </div>
+        </li>
+
+        <!-- Step 4 -->
+        <li class="proc-item">
+          <div class="proc-badge badge-step-4" aria-hidden="true">4</div>
+          <div class="proc-body">
+            <h3>4. Select the Foreign Agent</h3>
+            <p>Choose the visited foreign network router where the Mobile Node is currently roaming and registered.</p>
+          </div>
+        </li>
+
+        <!-- Step 5 -->
+        <li class="proc-item">
+          <div class="proc-badge badge-step-5" aria-hidden="true">5</div>
+          <div class="proc-body">
+            <h3>5. Confirm Locations and Enter a Message</h3>
+            <p>Click <b>Confirm Locations</b> to bind coordinates, then type your transmission payload (e.g., <code>HELLO</code>).</p>
+          </div>
+        </li>
+
+        <!-- Step 6 -->
+        <li class="proc-item">
+          <div class="proc-badge badge-step-6" aria-hidden="true">6</div>
+          <div class="proc-body">
+            <h3>6. Convert the Message into Binary</h3>
+            <p>Click <b>Convert to 8-Bit ASCII</b> to generate the exact binary sequence and initialize the continuous NRZ-L bitstream.</p>
+          </div>
+        </li>
+
+        <!-- Step 7 -->
+        <li class="proc-item">
+          <div class="proc-badge badge-step-7" aria-hidden="true">7</div>
+          <div class="proc-body">
+            <h3>7. Start the Simulation</h3>
+            <p>Click <b>START</b> and observe packet generation, interception, IP-in-IP encapsulation, forward tunneling, decapsulation, and final delivery to the Mobile Node.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SECTION 2: SIMULATION WALKTHROUGH & QUICK LAUNCH (Dark Navy Panel with Cyan Border) -->
+    <section class="lab-panel-dark" aria-labelledby="proc-vid-title">
+      <h2 id="proc-vid-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        SIMULATION WALKTHROUGH &amp; LAUNCH
+      </h2>
+
+      <div class="proc-video-container" id="proc-video-container">
+        <div class="proc-video-toolbar" style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="proc-expand-btn" id="proc-expand-btn" onclick="toggleVideoExpansion('proc-video-container', this)">
+            <svg class="expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"/>
+              <polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/>
+              <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+            <span class="expand-label">Expand Size</span>
+          </button>
+          <button type="button" class="proc-expand-btn" id="proc-fullscreen-btn" onclick="toggleFullScreenVideo('proc-video-player')" title="Enter Full Screen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <span>Full Screen</span>
+          </button>
+        </div>
+
+        <div class="proc-video-frame">
+          <video id="proc-video-player" controls preload="metadata" playsinline poster="../assets/backgrounds/bg-procedure-new.png">
+            <source src="../assets/videos/Mobile_IP_Lab_Procedure_Synced.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:20px;">
+        <a class="lab-btn" href="../pages/simulation.html" style="font-size:1.05rem;padding:14px 36px;">LAUNCH LIVE SIMULATOR &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../scripts/global-nav.js"></script>
+
+  <script>
+    // In-Container Video Expansion Helper
+    function toggleVideoExpansion(containerId, btn) {
+      var container = document.getElementById(containerId);
+      if (!container) return;
+      var isExpanded = container.classList.toggle('is-expanded');
+      var label = btn.querySelector('.expand-label');
+      var icon = btn.querySelector('.expand-icon');
+
+      if (isExpanded) {
+        if (label) label.textContent = 'Collapse Size';
+        if (icon) {
+          icon.innerHTML = '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>';
+        }
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('title', 'Collapse back to default size');
+        container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        if (label) label.textContent = 'Expand Size';
+        if (icon) {
+          icon.innerHTML = '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>';
+        }
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('title', 'Expand size within container');
+      }
+    }
+
+    // Fullscreen Playback Helper
+    function toggleFullScreenVideo(videoId) {
+      var vid = document.getElementById(videoId);
+      if (!vid) return;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.mozFullScreenElement && !document.msFullscreenElement) {
+        if (vid.requestFullscreen) {
+          vid.requestFullscreen();
+        } else if (vid.webkitRequestFullscreen) {
+          vid.webkitRequestFullscreen();
+        } else if (vid.webkitEnterFullscreen) {
+          vid.webkitEnterFullscreen();
+        } else if (vid.mozRequestFullScreen) {
+          vid.mozRequestFullScreen();
+        } else if (vid.msRequestFullscreen) {
+          vid.msRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        } else if (document.mozCancelFullScreen) {
+          document.mozCancelFullScreen();
+        } else if (document.msExitFullscreen) {
+          document.msExitFullscreen();
+        }
+      }
+    }
+
+    // Press Escape to collapse any expanded in-container video
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var exp = document.querySelectorAll('.is-expanded');
+        exp.forEach(function (el) {
+          var btn = el.querySelector('.proc-expand-btn');
+          if (btn) toggleVideoExpansion(el.id, btn);
+        });
+      }
+    });
+  </script>
+
+  <!-- Shinchi Floating Chatbot Assistant -->
+  <script src="../shinchi/frontend/js/shinchi-kb-data.js"></script>
+  <script src="../shinchi/frontend/js/shinchi-widget.js" data-mode="floating"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Study 5: Mobile Node Changes Network During Transmission | Mobile IP Virtual Lab</title>
+  <meta name="description" content="Diagnostic case study: Mobile Node Changes Network During Transmission. Problem description, possible causes, step-by-step diagnostic procedure and Yes/No decision flowchart.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/global.css">
+  <style>
+    .fc-flowchart {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(203, 213, 225, 0.8);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 8px;
+    }
+    .fc-node {
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+    .fc-start {
+      background: #dbeafe;
+      border: 2px solid #3b82f6;
+      color: #1e3a8a;
+      font-weight: 700;
+      text-align: center;
+    }
+    .fc-arrow {
+      text-align: center;
+      font-size: 1.25rem;
+      color: #64748b;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .fc-step {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(4, 10, 28, 0.06);
+    }
+    .fc-q-title {
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fc-q-badge {
+      background: #2563eb;
+      color: #ffffff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .fc-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    @media (max-width: 650px) {
+      .fc-branches { grid-template-columns: 1fr; }
+    }
+    .fc-branch-no {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #991b1b;
+      line-height: 1.5;
+    }
+    .fc-branch-no b { color: #dc2626; }
+    .fc-branch-yes {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #166534;
+      line-height: 1.5;
+    }
+    .fc-branch-yes b { color: #16a34a; }
+    .fc-outcome {
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="lab-page">
+
+  <!-- Case Study Background Image -->
+  <div class="lab-bg lab-bg-case-study" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav id="lab-nav" data-active="simulation"></nav>
+
+  <main class="lab-wrap">
+    <!-- Header with Back Button -->
+    <header class="lab-hero" style="margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;width:100%;">
+        <div>
+          <span style="background:#2563eb;color:#ffffff;font-size:0.82rem;font-weight:800;padding:4px 12px;border-radius:6px;text-transform:uppercase;letter-spacing:0.06em;">Case Study 05</span>
+          <h1 class="lab-page-title" style="margin:8px 0 4px;font-size:clamp(1.5rem,3.2vw,2.4rem);">Mobile Node Changes Network During Transmission</h1>
+          <p class="lab-page-sub" style="margin:0;">Mobile IP Diagnostic Procedure &amp; Decision Flowchart</p>
+        </div>
+        <a class="lab-btn" href="simulation.html#study-cases" style="background:#0f172a;color:#ffffff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">&larr; Back to Simulation Page</a>
+      </div>
+    </header>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+      <!-- Left Column: Details -->
+      <div>
+        <section class="lab-panel-white" style="margin-bottom:20px;">
+          <h2 style="font-size:1.25rem;color:#0f172a;margin-top:0;">Problem Description</h2>
+          <p style="font-size:0.98rem;color:#1e293b;line-height:1.65;margin-bottom:18px;">The MN moves to a new foreign network mid-transfer, so packets tunneled to the old care-of address are lost.</p>
+
+          <h3 style="font-size:1.05rem;color:#1d4ed8;margin-bottom:8px;">Possible Causes</h3>
+          <ul class="aim-bullet-list" style="margin-bottom:0;">
+            <li>New registration not yet processed by the HA</li><li>HA still tunnels to the old FA</li><li>Old FA does not forward in-flight packets</li><li>Registration lifetime or timing too long</li>
+          </ul>
+        </section>
+
+        <section class="lab-panel-white">
+          <h2 style="font-size:1.25rem;color:#0f172a;margin-top:0;">Diagnostic Procedure</h2>
+          <ol style="margin:0 0 18px 20px;padding:0;color:#1e293b;line-height:1.65;font-size:0.95rem;">
+            <li>Check whether the MN detected the new agent advertisement</li><li>Compare HA binding CoA with the new FA address</li><li>Check whether registration reply was received</li><li>Measure the handoff delay</li>
+          </ol>
+
+          <h3 style="font-size:1.05rem;color:#1d4ed8;margin-bottom:8px;">Corrective Actions</h3>
+          <ul class="aim-bullet-list" style="margin-bottom:18px;">
+            <li>Register fast after movement</li><li>Verify binding update</li><li>Rely on retransmission for lost packets</li>
+          </ul>
+
+          <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:12px 16px;">
+            <strong style="color:#166534;font-size:0.95rem;">Expected Outcome:</strong>
+            <p style="color:#14532d;margin:4px 0 0;font-size:0.92rem;line-height:1.5;">The HA tunnels new packets to the new care-of address and the transfer continues after a short interruption.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Decision Flowchart -->
+      <div>
+        <section class="lab-panel-white">
+          <h2 style="font-size:1.25rem;color:#0f172a;margin-top:0;">Decision &amp; Troubleshooting Flowchart</h2>
+          <div class="fc-flowchart">
+            <div class="fc-node fc-start"><span style="font-size:0.75rem;display:block;opacity:0.85;">DIAGNOSTIC START</span> Mobile Node Changes Network During Transmission</div>
+            <div class="fc-arrow">&darr;</div>
+            
+        <div class="fc-step">
+          <div class="fc-q-title"><span class="fc-q-badge">CHECK 1</span> Did the MN detect the new FA (new advertisement)?</div>
+          <div class="fc-branches">
+            <div class="fc-branch-no"><b>NO &rarr;</b> Reduce advertisement interval or trigger a solicitation on link change.</div>
+            <div class="fc-branch-yes"><b>YES &darr;</b> Condition verified. Proceed to next step.</div>
+          </div>
+        </div>
+        <div class="fc-arrow">&darr;</div>
+        
+        <div class="fc-step">
+          <div class="fc-q-title"><span class="fc-q-badge">CHECK 2</span> Did the MN send a new Registration Request via the new FA?</div>
+          <div class="fc-branches">
+            <div class="fc-branch-no"><b>NO &rarr;</b> Send registration immediately after detecting movement.</div>
+            <div class="fc-branch-yes"><b>YES &darr;</b> Condition verified. Proceed to next step.</div>
+          </div>
+        </div>
+        <div class="fc-arrow">&darr;</div>
+        
+        <div class="fc-step">
+          <div class="fc-q-title"><span class="fc-q-badge">CHECK 3</span> Did the HA update the binding to the new care-of address?</div>
+          <div class="fc-branches">
+            <div class="fc-branch-no"><b>NO &rarr;</b> Check authentication and reply code; retry until accepted.</div>
+            <div class="fc-branch-yes"><b>YES &darr;</b> Condition verified. Proceed to next step.</div>
+          </div>
+        </div>
+        <div class="fc-arrow">&darr;</div>
+        
+        <div class="fc-step">
+          <div class="fc-q-title"><span class="fc-q-badge">CHECK 4</span> Does the old FA forward in-flight packets (smooth handoff)?</div>
+          <div class="fc-branches">
+            <div class="fc-branch-no"><b>NO &rarr;</b> Enable previous-FA notification or accept loss and rely on transport retransmission (TCP).</div>
+            <div class="fc-branch-yes"><b>YES &darr;</b> Condition verified. Proceed to next step.</div>
+          </div>
+        </div>
+        <div class="fc-arrow">&darr;</div>
+        
+            <div class="fc-node fc-outcome"><span style="font-size:0.75rem;display:block;opacity:0.85;">FINAL RESOLUTION</span> The HA tunnels new packets to the new care-of address and the transfer continues after a short interruption.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../scripts/global-nav.js"></script>
+
+  <!-- Shinchi Floating Chatbot Assistant -->
+  <script src="../shinchi/frontend/js/shinchi-kb-data.js"></script>
+  <script src="../shinchi/frontend/js/shinchi-widget.js" data-mode="floating"></script>
+</body>
+</html>

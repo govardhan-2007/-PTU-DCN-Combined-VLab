@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Team | DCN V-Lab</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about" data-base="">
+  <div id="site-header"></div>
+  <div class="container about-wrap">
+    <section class="mentor-card" id="mentor-card" aria-label="Mentor's message"></section>
+
+    <section class="teams-section">
+      <h2 class="teams-title">Laboratory Development Teams</h2>
+      <p class="teams-sub" id="teams-sub"></p>
+      <div class="team-grid" id="team-grid"></div>
+    </section>
+  </div>
+
+  <div class="team-modal" id="team-modal" hidden>
+    <div class="team-modal-box" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+      <button class="team-modal-close" id="tm-close" aria-label="Close">&times;</button>
+      <div class="co-badge small" id="tm-badge"></div>
+      <h3 id="tm-title"></h3>
+      <p class="tm-exp" id="tm-exp"></p>
+      <p class="tm-contrib" id="tm-contrib"></p>
+      <h4>Team Members</h4>
+      <ul id="tm-members"></ul>
+      <a class="btn" id="tm-link" href="#">Open Experiment &rarr;</a>
+    </div>
+  </div>
+  <footer class="site-footer">&copy; Puducherry Technological University &middot; Virtual Laboratory for Data Communication Networks</footer>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/experiments.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/fx.js"></script>
+</body>
+</html>

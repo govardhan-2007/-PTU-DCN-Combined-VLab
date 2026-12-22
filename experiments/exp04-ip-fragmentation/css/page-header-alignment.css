@@ -1,0 +1,33 @@
+/* V7.3.19 — consistent page-header alignment across all lab sections.
+   Every section heading now shares the same left edge and content width as its page. */
+.view > .page > .page-head,
+.view > .page > .sim-top .page-head {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+.view > .page > .page-head .eyebrow {
+  display: block;
+  text-align: left;
+  margin-left: 0;
+}
+
+.view > .page > .page-head h1 {
+  text-align: left;
+  margin-left: 0;
+}
+
+/* Keep the description aligned with the title rather than a narrower centered column. */
+.view > .page > .page-head p {
+  max-width: 78ch;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .view > .page > .page-head { width: 100%; }
+}

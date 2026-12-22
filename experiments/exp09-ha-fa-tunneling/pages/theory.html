@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theory | Mobile IP Virtual Lab</title>
+  <meta name="description" content="Comprehensive fundamentals of Mobile IPv4, specialized nodes, care-of addresses, and IP-in-IP encapsulation tunneling.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/global.css">
+
+  <style>
+    /* 3D Coverflow Specific Styles */
+    .coverflow-stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      margin: 14px auto 10px;
+      perspective: 1200px;
+      overflow: hidden;
+      padding: 24px 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .coverflow-container {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+    .cf-card {
+      position: absolute;
+      width: 440px;
+      max-width: 82vw;
+      height: 280px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border-radius: 20px;
+      border: 1.5px solid rgba(0, 210, 255, 0.45);
+      box-shadow: 0 10px 25px rgba(10, 15, 36, 0.4);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      user-select: none;
+      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+                  opacity 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+                  box-shadow 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+                  z-index 0.65s ease;
+      will-change: transform, opacity;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(0) translateZ(-120px) scale(0.65);
+      z-index: 1;
+    }
+    .cf-card img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      pointer-events: none;
+      display: block;
+      margin: auto;
+    }
+    .cf-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      background: rgba(10, 20, 50, 0.88);
+      color: var(--lab-cyan);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      border: 1px solid rgba(0, 210, 255, 0.4);
+    }
+    .cf-card.is-center {
+      transform: translateX(0) translateZ(60px) scale(1.0);
+      opacity: 1;
+      z-index: 10;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 210, 255, 0.6);
+      border: 2px solid var(--lab-cyan);
+      pointer-events: auto;
+      cursor: zoom-in;
+    }
+    .cf-card.is-left {
+      transform: translateX(-56%) translateZ(-40px) scale(0.82) rotateY(14deg);
+      opacity: 0.85;
+      z-index: 5;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .cf-card.is-left:hover {
+      opacity: 1;
+      transform: translateX(-54%) translateZ(-20px) scale(0.85) rotateY(10deg);
+    }
+    .cf-card.is-right {
+      transform: translateX(56%) translateZ(-40px) scale(0.82) rotateY(-14deg);
+      opacity: 0.85;
+      z-index: 5;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .cf-card.is-right:hover {
+      opacity: 1;
+      transform: translateX(54%) translateZ(-20px) scale(0.85) rotateY(-10deg);
+    }
+    .cf-card.is-far-left {
+      transform: translateX(-95%) translateZ(-120px) scale(0.65);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cf-card.is-far-right {
+      transform: translateX(95%) translateZ(-120px) scale(0.65);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cf-nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--lab-cyan);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .cf-nav-btn:hover {
+      background: var(--lab-cyan);
+      color: #041028;
+      box-shadow: 0 0 16px var(--lab-cyan);
+    }
+
+    /* Lightbox Modal */
+    #lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 28, 0.94);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+    #lightbox-overlay.open { display: flex; }
+    #lightbox-img-wrap {
+      position: relative;
+      max-width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #lightbox-img {
+      max-width: 85vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+      background: #ffffff;
+      border: 1px solid var(--lab-cyan);
+    }
+    #lightbox-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 0; right: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: 0.9rem;
+      background: rgba(4, 10, 28, 0.85);
+      padding: 6px 16px;
+      border-radius: 20px;
+      width: fit-content;
+      margin: 0 auto;
+      border: 1px solid rgba(0, 210, 255, 0.4);
+    }
+    .lb-controls {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 10001;
+    }
+    .lb-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid var(--lab-cyan);
+      color: #ffffff;
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .lb-btn:hover { background: var(--lab-cyan); color: #041028; }
+    .lb-nav-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid var(--lab-cyan);
+      color: #ffffff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.4rem;
+      z-index: 10000;
+    }
+    .lb-nav-btn:hover { background: var(--lab-cyan); color: #041028; }
+    #lb-prev { left: 20px; }
+    #lb-next { right: 20px; }
+
+    /* Video section - White Glassmorphism Style */
+    .video-glass-container {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto 22px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+    }
+    .video-glass-container.is-expanded {
+      max-width: 100%;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .video-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+    .video-info-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: rgba(2, 132, 199, 0.1);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+    }
+    .video-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+    }
+    .video-expand-btn:hover {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      transform: translateY(-1px);
+    }
+    .video-screen-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000000;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .video-screen-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000000;
+    }
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+      transition: all 0.25s ease;
+      margin-top: 6px;
+    }
+    .yt-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.5);
+      background: linear-gradient(135deg, #0369a1, #075985);
+      color: #ffffff;
+    }
+
+    /* FAQ accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(4, 10, 28, 0.08);
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: none;
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 44px 14px 18px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: #f1f5f9; }
+    .faq-q::after {
+      content: '+';
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      color: var(--lab-blue);
+      font-weight: 700;
+    }
+    .faq-q[aria-expanded="true"]::after { content: '−'; }
+    .faq-q[aria-expanded="true"] {
+      border-bottom: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1d4ed8;
+    }
+    .faq-num {
+      display: inline-block;
+      color: var(--lab-blue);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+    .faq-answer-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: #f8fafc;
+    }
+    .faq-answer-wrap.open { max-height: 400px; }
+    .faq-answer-inner {
+      padding: 14px 20px;
+      color: #334155;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body class="lab-page">
+
+  <!-- Original Background Video -->
+  <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="../assets/videos/video-theory-poster.jpg" aria-hidden="true">
+    <source src="../assets/videos/video-theory.mp4" type="video/mp4">
+  </video>
+  <div class="bg-video-overlay" aria-hidden="true"></div>
+
+
+  <!-- Navigation Bar -->
+  <nav id="lab-nav" data-active="theory" role="navigation" aria-label="Virtual Lab Sections"></nav>
+
+  <main class="lab-wrap">
+
+    <!-- Hero / Theory Header with Curved Orbital Glow -->
+    <header class="lab-hero">
+      <div class="lab-hero-content">
+        <h1 class="lab-page-title">THEORY</h1>
+        <p class="lab-page-sub">Comprehensive Fundamentals of Mobile IPv4 &amp; Packet Tunneling</p>
+        <div class="lab-page-bar"></div>
+      </div>
+    </header>
+
+        <!-- SECTION 1: 1. OVERVIEW (Crisp White Card matching Reference media_1794820196997_40f220ae) -->
+    <section class="lab-panel-white" aria-labelledby="th-ov-title">
+      <h2 id="th-ov-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        1. OVERVIEW
+      </h2>
+
+      <p style="font-size:0.98rem;color:#1e293b;line-height:1.7;margin-bottom:12px;">
+        In conventional IP networks, an IP address serves two fundamental purposes simultaneously: <b>host identification</b> and <b>topological location</b>. Standard routing relies on network prefixes to direct datagrams to their destination subnet. Consequently, when a mobile host roams into a foreign network, its IP address must either change—breaking all active TCP sockets, ongoing downloads, and live voice/video streams—or incoming packets become topologically unreachable.
+      </p>
+      <p style="font-size:0.98rem;color:#1e293b;line-height:1.7;margin-bottom:16px;">
+        <b>Mobile IPv4 (RFC 5944)</b> resolves this challenge by separating identity from location. The roaming device maintains its permanent <b>Home Address (HoA)</b> for ongoing connections while acquiring a temporary <b>Care-of Address (CoA)</b> on visited subnets. Through automated mobility registration and IP-in-IP encapsulation tunneling (RFC 2003), packets are intercepted by a Home Agent and forwarded through the Internet to a Foreign Agent, guaranteeing seamless, transparent mobility.
+      </p>
+
+      <ul class="aim-bullet-list">
+        <li>
+          <span class="aim-bullet-dot"></span>
+          <span><b>Mobile IP (RFC 5944)</b> enables a device to keep a permanent IP address (home address) while moving across different networks.</span>
+        </li>
+        <li>
+          <span class="aim-bullet-dot"></span>
+          <span>It avoids connection breaks during mobility (e.g., file transfer, calls, or live sessions).</span>
+        </li>
+        <li>
+          <span class="aim-bullet-dot"></span>
+          <span>It uses a <b>Home Agent (HA)</b> and a <b>Foreign Agent (FA)</b> to maintain continuous connectivity for the <b>Mobile Node (MN)</b>.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECTION 2: 2. DETAILED THEORY (Dark Navy Panel with 4 Chevrons and White Cards) -->
+    <section class="lab-panel-dark" aria-labelledby="th-det-title">
+      <h2 id="th-det-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+          <polyline points="2 17 12 22 22 17"/>
+          <polyline points="2 12 12 17 22 12"/>
+        </svg>
+        2. DETAILED THEORY
+      </h2>
+
+      <div class="theory-detailed-grid">
+        <!-- Row 1: Mobile IP Architecture (Cyan Chevron + White Card) -->
+        <div class="theory-row">
+          <div class="theory-pill-cyan">
+            <div class="theory-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.93 4.93a10 10 0 0 1 14.14 0"/>
+                <path d="M7.76 7.76a6 6 0 0 1 8.48 0"/>
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M12 14v8"/>
+              </svg>
+            </div>
+            <span>Mobile IP Architecture &amp; Specialized Nodes</span>
+          </div>
+          <div class="theory-card-white">
+            <ul>
+              <li><b>Entities:</b> Mobile Node (MN), Correspondent Node (CN), Home Agent (HA), Foreign Agent (FA).</li>
+              <li>Works together to keep the MN reachable at its permanent home address.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Row 2: HA & FA Functions (Purple Chevron + White Card) -->
+        <div class="theory-row">
+          <div class="theory-pill-purple">
+            <div class="theory-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                <line x1="6" y1="6" x2="6.01" y2="6"/>
+                <line x1="6" y1="18" x2="6.01" y2="18"/>
+              </svg>
+            </div>
+            <span>Home Agent &amp; Foreign Agent Functions</span>
+          </div>
+          <div class="theory-card-white">
+            <ul>
+              <li><b>HA:</b> Intercepts packets and tunnels them to the FA.</li>
+              <li><b>FA:</b> Provides a Care-of Address (CoA) and delivers packets to the MN.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Row 3: Care-of Address & Registration (Cyan Chevron + White Card) -->
+        <div class="theory-row">
+          <div class="theory-pill-cyan">
+            <div class="theory-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <span>Care-of Address (CoA) &amp; Registration</span>
+          </div>
+          <div class="theory-card-white">
+            <ul>
+              <li>The MN gets a temporary CoA in a foreign network.</li>
+              <li>The MN registers this CoA with the HA (via agents) to create a mobility binding.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Row 4: IP-in-IP Encapsulation & Tunneling (Purple Chevron + White Card) -->
+        <div class="theory-row">
+          <div class="theory-pill-purple">
+            <div class="theory-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </div>
+            <span>IP-in-IP Encapsulation &amp; Tunneling</span>
+          </div>
+          <div class="theory-card-white">
+            <ul>
+              <li><b>HA</b> adds a new outer IP header (IP-in-IP, RFC 2003) with destination = CoA.</li>
+              <li><b>FA</b> removes the outer header (decapsulation) and forwards the original packet to the MN.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- 3. CONCEPTUAL GALLERY SECTION - 3D COVER-FLOW -->
+    <section class="lab-panel-dark" aria-labelledby="th-gal-h" style="background:linear-gradient(145deg, rgba(12, 18, 42, 0.95), rgba(16, 26, 60, 0.92));border:1px solid rgba(86, 184, 232, 0.35);box-shadow:0 16px 40px rgba(5, 8, 22, 0.45);border-radius:20px;padding:28px 24px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <h2 id="th-gal-h" style="margin:0;color:#ffffff !important;border-bottom:2px solid #56B8E8;display:inline-block;padding-bottom:4px;">Conceptual Gallery</h2>
+        <div class="cf-controls" style="display:flex;gap:10px;align-items:center;">
+          <button class="cf-nav-btn" id="cf-prev" aria-label="Previous image" type="button">&#9664;</button>
+          <button class="cf-nav-btn" id="cf-next" aria-label="Next image" type="button">&#9654;</button>
+        </div>
+      </div>
+
+      <div class="coverflow-stage-wrap" id="coverflow-stage">
+        <div class="coverflow-container" id="coverflow-container" role="region" aria-label="3D Cover-Flow Conceptual Gallery">
+          <article class="cf-card" data-idx="0" tabindex="0" role="button" aria-label="Conceptual Image 1">
+            <img src="../assets/doc-images/image1.png" alt="Mobile IP Concept 1" loading="eager">
+            <div class="cf-badge">Concept 01 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="1" tabindex="0" role="button" aria-label="Conceptual Image 2">
+            <img src="../assets/doc-images/image2.png" alt="Mobile IP Concept 2" loading="eager">
+            <div class="cf-badge">Concept 02 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="2" tabindex="0" role="button" aria-label="Conceptual Image 3">
+            <img src="../assets/doc-images/image3.png" alt="Mobile IP Concept 3" loading="eager">
+            <div class="cf-badge">Concept 03 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="3" tabindex="0" role="button" aria-label="Conceptual Image 4">
+            <img src="../assets/doc-images/image4.png" alt="Mobile IP Concept 4" loading="lazy">
+            <div class="cf-badge">Concept 04 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="4" tabindex="0" role="button" aria-label="Conceptual Image 5">
+            <img src="../assets/doc-images/image5.png" alt="Mobile IP Concept 5" loading="lazy">
+            <div class="cf-badge">Concept 05 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="5" tabindex="0" role="button" aria-label="Conceptual Image 6">
+            <img src="../assets/doc-images/image6.png" alt="Mobile IP Concept 6" loading="lazy">
+            <div class="cf-badge">Concept 06 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="6" tabindex="0" role="button" aria-label="Conceptual Image 7">
+            <img src="../assets/doc-images/image7.png" alt="Mobile IP Concept 7" loading="lazy">
+            <div class="cf-badge">Concept 07 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="7" tabindex="0" role="button" aria-label="Conceptual Image 8">
+            <img src="../assets/doc-images/image8.png" alt="Mobile IP Concept 8" loading="lazy">
+            <div class="cf-badge">Concept 08 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="8" tabindex="0" role="button" aria-label="Conceptual Image 9">
+            <img src="../assets/doc-images/image9.png" alt="Mobile IP Concept 9" loading="lazy">
+            <div class="cf-badge">Concept 09 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="9" tabindex="0" role="button" aria-label="Conceptual Image 10">
+            <img src="../assets/doc-images/image10.png" alt="Mobile IP Concept 10" loading="lazy">
+            <div class="cf-badge">Concept 10 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="10" tabindex="0" role="button" aria-label="Conceptual Image 11">
+            <img src="../assets/doc-images/image11.png" alt="Mobile IP Concept 11" loading="lazy">
+            <div class="cf-badge">Concept 11 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="11" tabindex="0" role="button" aria-label="Conceptual Image 12">
+            <img src="../assets/doc-images/image12.png" alt="Mobile IP Concept 12" loading="lazy">
+            <div class="cf-badge">Concept 12 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="12" tabindex="0" role="button" aria-label="Conceptual Image 13">
+            <img src="../assets/doc-images/image13.png" alt="Mobile IP Concept 13" loading="lazy">
+            <div class="cf-badge">Concept 13 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="13" tabindex="0" role="button" aria-label="Conceptual Image 14">
+            <img src="../assets/doc-images/image14.png" alt="Mobile IP Concept 14" loading="lazy">
+            <div class="cf-badge">Concept 14 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="14" tabindex="0" role="button" aria-label="Conceptual Image 15">
+            <img src="../assets/doc-images/image15.png" alt="Mobile IP Concept 15" loading="lazy">
+            <div class="cf-badge">Concept 15 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="15" tabindex="0" role="button" aria-label="Conceptual Image 16">
+            <img src="../assets/doc-images/image16.png" alt="Mobile IP Concept 16" loading="lazy">
+            <div class="cf-badge">Concept 16 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="16" tabindex="0" role="button" aria-label="Conceptual Image 17">
+            <img src="../assets/doc-images/image17.png" alt="Mobile IP Concept 17" loading="lazy">
+            <div class="cf-badge">Concept 17 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="17" tabindex="0" role="button" aria-label="Conceptual Image 18">
+            <img src="../assets/doc-images/image18.png" alt="Mobile IP Concept 18" loading="lazy">
+            <div class="cf-badge">Concept 18 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="18" tabindex="0" role="button" aria-label="Conceptual Image 19">
+            <img src="../assets/doc-images/image19.png" alt="Mobile IP Concept 19" loading="lazy">
+            <div class="cf-badge">Concept 19 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="19" tabindex="0" role="button" aria-label="Conceptual Image 20">
+            <img src="../assets/doc-images/image20.png" alt="Mobile IP Concept 20" loading="lazy">
+            <div class="cf-badge">Concept 20 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="20" tabindex="0" role="button" aria-label="Conceptual Image 21">
+            <img src="../assets/doc-images/image21.png" alt="Mobile IP Concept 21" loading="lazy">
+            <div class="cf-badge">Concept 21 / 22</div>
+          </article>
+          <article class="cf-card" data-idx="21" tabindex="0" role="button" aria-label="Conceptual Image 22">
+            <img src="../assets/doc-images/image22.png" alt="Mobile IP Concept 22" loading="eager">
+            <div class="cf-badge">Concept 22 / 22</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX WITH ZOOM CONTROLS -->
+    <div id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Image preview">
+      <div class="lb-controls">
+        <button class="lb-btn" id="lb-zoom-in" title="Zoom In" aria-label="Zoom in">+</button>
+        <button class="lb-btn" id="lb-zoom-out" title="Zoom Out" aria-label="Zoom out">−</button>
+        <button class="lb-btn" id="lb-zoom-reset" title="Reset Zoom" aria-label="Reset zoom">1:1</button>
+        <button class="lb-btn" id="lb-close" title="Close" aria-label="Close preview">✕</button>
+      </div>
+
+      <button class="lb-nav-btn" id="lb-prev" aria-label="Previous image">&#9664;</button>
+      <div id="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Enlarged view">
+        <div id="lightbox-caption"></div>
+      </div>
+      <button class="lb-nav-btn" id="lb-next" aria-label="Next image">&#9654;</button>
+    </div>
+
+    
+
+<!-- 4. VIDEO LEARNING SECTION (Clean White Glassmorphism Style) -->
+    <section class="lab-panel-white video-learning-panel" aria-labelledby="th-vid-h">
+      <h2 id="th-vid-h">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        4. Video Learning
+      </h2>
+
+      <div class="video-glass-container" id="theory-video-container">
+        <div class="video-toolbar" style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="video-expand-btn" id="th-expand-btn" onclick="toggleVideoExpansion('theory-video-container', this)">
+            <svg class="expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"/>
+              <polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/>
+              <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+            <span class="expand-label">Expand Size</span>
+          </button>
+          <button type="button" class="video-expand-btn" id="th-fullscreen-btn" onclick="toggleFullScreenVideo('theory-video-player')" title="Enter Full Screen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <span>Full Screen</span>
+          </button>
+        </div>
+
+        <div class="video-screen-wrap">
+          <video id="theory-video-player" controls preload="metadata" playsinline poster="../assets/videos/video-theory-poster.jpg">
+            <source src="../assets/videos/Mobile_IP_improved_voice.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:14px;">
+        <a class="yt-btn" href="https://youtu.be/9Hi5rqfDPhc?si=o40u_Va80PfxP-r6" target="_blank" rel="noopener noreferrer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:#ff0033;">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          Watch the Shinchan Video for Further Explanation
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. FAQ SECTION -->
+    <section class="lab-panel-white" aria-labelledby="th-faq-h">
+      <h2 id="th-faq-h">5. Frequently Asked Questions</h2>
+      <div class="faq-list" id="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q1</span>What is Mobile IPv4 and why is it needed?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>Mobile IPv4 (RFC 5944) is an Internet standard that allows a mobile device to maintain a continuous, permanent IP address (Home Address) even when moving between different physical IP subnets. Without Mobile IP, moving to a new network would require obtaining a new IP address, which breaks all active TCP connections, streaming sessions, and socket sockets.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q2</span>What are the key entities in Mobile IP?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>The four primary entities are: (1) <b>Mobile Node (MN):</b> the mobile host that roams; (2) <b>Home Agent (HA):</b> a router on the MN's home link that intercepts and tunnels packets; (3) <b>Foreign Agent (FA):</b> a router on the visited foreign network that provides a Care-of Address and decapsulates incoming packets; (4) <b>Correspondent Node (CN):</b> any peer host communicating with the MN.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q3</span>What is the difference between Home Address and Care-of Address?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>The <b>Home Address (HoA)</b> is permanent, assigned from the home network prefix, and serves as the MN's identity known to Correspondent Nodes. The <b>Care-of Address (CoA)</b> is temporary, reflecting the MN's current topological point of attachment in a foreign network, and serves as the tunnel endpoint for packet delivery.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q4</span>How does Agent Discovery work?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>Mobility agents periodically broadcast <b>Agent Advertisements</b> (ICMP Router Discovery messages with Mobile IP extensions) announcing their availability and Care-of Addresses. If an MN enters a network and receives no advertisement, it can broadcast an <b>Agent Solicitation</b> to prompt immediate advertisement transmission.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q5</span>How does IP-in-IP Encapsulation work?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>Under RFC 2003, the Home Agent encapsulates the original datagram by adding an outer 20-byte IP header. In the outer header, the Source IP is the HA address and the Destination IP is the Care-of Address (FA), with IP Protocol set to 4 (IP-in-IP). The entire original datagram is treated as the outer packet's payload.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q6</span>What happens during Decapsulation at the Foreign Agent?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>The Foreign Agent receives the tunneled packet addressed to its CoA, strips off the outer 20-byte IP header, and restores the original datagram. It then inspects the inner header's destination (the MN's home address) and delivers the packet over the local link directly to the MN.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q7</span>What is Triangle Routing and how does it affect latency?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>Triangle Routing occurs because inbound packets must always travel from CN &rarr; HA &rarr; FA &rarr; MN, even if the CN and MN are physically adjacent in the same city. This triangular path introduces unnecessary propagation delay. Route optimization techniques and IPv6 direct binding help mitigate this overhead.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q8</span>Why is Reverse Tunneling needed in modern networks?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>Reverse Tunneling (RFC 3024) solves ingress filtering. Many network edge routers drop outbound packets whose Source IP does not match the local subnet prefix. If the MN sends packets directly to the CN using its Home Address as the source, edge routers discard them. Reverse tunneling encapsulates outbound packets from the FA back to the HA first.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q9</span>How does the Home Agent intercept packets for the absent Mobile Node?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>The Home Agent uses <b>Proxy ARP</b>. When other routers or hosts on the home network broadcast an ARP request for the Mobile Node's IP address, the Home Agent responds with its own hardware MAC address. All subsequent link-layer frames are therefore directed to the Home Agent for tunneling.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="faq-num">Q10</span>What occurs when the Mobile Node returns to its home network?</button>
+          <div class="faq-answer-wrap"><div class="faq-answer-inner"><p>When the MN detects it has returned home, it sends a deregistration request to the HA setting its Care-of Address equal to its Home Address. The HA deletes the mobility binding and stops proxy ARP. The MN broadcasts a <b>Gratuitous ARP</b> to notify all local switches and routers to associate its Home IP directly with its own MAC address.</p></div></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+<script src="../scripts/global-nav.js"></script>
+
+  <!-- Carousel & Lightbox Script -->
+  <script>
+        // 3D Cover-Flow Gallery & Lightbox Controller
+    (function () {
+      'use strict';
+
+      var cards = Array.from(document.querySelectorAll('.cf-card'));
+      var total = cards.length;
+      if (total === 0) return;
+
+      var prevBtn = document.getElementById('cf-prev');
+      var nextBtn = document.getElementById('cf-next');
+      var stage = document.getElementById('coverflow-stage');
+      var curIdx = 0; // Starts with Image 1 (idx 0)
+      var autoTimer = null;
+      var resumeTimeout = null;
+
+      function updateCoverFlow() {
+        var leftIdx = (curIdx - 1 + total) % total;
+        var rightIdx = (curIdx + 1) % total;
+
+        cards.forEach(function (card, idx) {
+          card.classList.remove('is-center', 'is-left', 'is-right', 'is-far-left', 'is-far-right');
+
+          if (idx === curIdx) {
+            card.classList.add('is-center');
+          } else if (idx === leftIdx) {
+            card.classList.add('is-left');
+          } else if (idx === rightIdx) {
+            card.classList.add('is-right');
+          } else {
+            var diff = (idx - curIdx + total) % total;
+            if (diff > total / 2) {
+              card.classList.add('is-far-left');
+            } else {
+              card.classList.add('is-far-right');
+            }
+          }
+        });
+      }
+
+      function goTo(idx) {
+        curIdx = (idx + total) % total;
+        updateCoverFlow();
+      }
+
+      function next() {
+        goTo(curIdx + 1);
+      }
+
+      function prev() {
+        goTo(curIdx - 1);
+      }
+
+      // Auto-rotation every 3 seconds
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(next, 3000);
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+        if (resumeTimeout) {
+          clearTimeout(resumeTimeout);
+          resumeTimeout = null;
+        }
+      }
+
+      function pauseAndResume() {
+        stopAuto();
+        resumeTimeout = setTimeout(startAuto, 4000);
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          next();
+          pauseAndResume();
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          prev();
+          pauseAndResume();
+        });
+      }
+
+      cards.forEach(function (card, idx) {
+        card.addEventListener('click', function () {
+          if (idx === curIdx) {
+            openLightbox(curIdx);
+          } else if (idx === (curIdx - 1 + total) % total) {
+            prev();
+            pauseAndResume();
+          } else if (idx === (curIdx + 1) % total) {
+            next();
+            pauseAndResume();
+          } else {
+            goTo(idx);
+            pauseAndResume();
+          }
+        });
+
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (idx === curIdx) {
+              openLightbox(curIdx);
+            } else {
+              goTo(idx);
+              pauseAndResume();
+            }
+          }
+        });
+      });
+
+      if (stage) {
+        stage.addEventListener('mouseenter', stopAuto);
+        stage.addEventListener('mouseleave', startAuto);
+      }
+
+      // Lightbox Modal
+      var overlay = document.getElementById('lightbox-overlay');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbCaption = document.getElementById('lightbox-caption');
+      var lbClose = document.getElementById('lb-close');
+      var lbPrev = document.getElementById('lb-prev');
+      var lbNext = document.getElementById('lb-next');
+      var lbZoomIn = document.getElementById('lb-zoom-in');
+      var lbZoomOut = document.getElementById('lb-zoom-out');
+      var lbZoomReset = document.getElementById('lb-zoom-reset');
+      var lbIndex = 0;
+      var zoomScale = 1.0;
+
+      function updateZoom() {
+        if (lbImg) lbImg.style.transform = 'scale(' + zoomScale + ')';
+      }
+
+      function openLightbox(idx) {
+        stopAuto();
+        lbIndex = (idx + total) % total;
+        var card = cards[lbIndex];
+        var img = card.querySelector('img');
+        var badge = card.querySelector('.cf-badge');
+        if (lbImg && img) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+        }
+        if (lbCaption) {
+          lbCaption.textContent = (badge ? badge.textContent + ' — ' : '') + (img ? img.alt : '');
+        }
+        zoomScale = 1.0;
+        updateZoom();
+        if (overlay) overlay.classList.add('open');
+      }
+
+      function closeLightbox() {
+        if (overlay) overlay.classList.remove('open');
+        if (lbImg) lbImg.src = '';
+        zoomScale = 1.0;
+        updateZoom();
+        startAuto();
+      }
+
+      function lbNav(step) {
+        lbIndex = (lbIndex + step + total) % total;
+        var card = cards[lbIndex];
+        var img = card.querySelector('img');
+        var badge = card.querySelector('.cf-badge');
+        if (lbImg && img) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+        }
+        if (lbCaption) {
+          lbCaption.textContent = (badge ? badge.textContent + ' — ' : '') + (img ? img.alt : '');
+        }
+        zoomScale = 1.0;
+        updateZoom();
+        goTo(lbIndex);
+      }
+
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', function () { lbNav(-1); });
+      if (lbNext) lbNext.addEventListener('click', function () { lbNav(1); });
+
+      if (lbZoomIn) lbZoomIn.addEventListener('click', function () {
+        if (zoomScale < 3.0) { zoomScale += 0.25; updateZoom(); }
+      });
+      if (lbZoomOut) lbZoomOut.addEventListener('click', function () {
+        if (zoomScale > 0.5) { zoomScale -= 0.25; updateZoom(); }
+      });
+      if (lbZoomReset) lbZoomReset.addEventListener('click', function () {
+        zoomScale = 1.0;
+        updateZoom();
+      });
+
+      if (overlay) {
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (overlay && overlay.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') lbNav(-1);
+          if (e.key === 'ArrowRight') lbNav(1);
+          if (e.key === '+' || e.key === '=') { zoomScale = Math.min(3.0, zoomScale + 0.25); updateZoom(); }
+          if (e.key === '-' || e.key === '_') { zoomScale = Math.max(0.5, zoomScale - 0.25); updateZoom(); }
+        }
+      });
+
+      // Mobile Touch Swiping
+      var touchStartX = 0;
+      var touchEndX = 0;
+      if (stage) {
+        stage.addEventListener('touchstart', function (e) {
+          touchStartX = e.changedTouches[0].screenX;
+          stopAuto();
+        }, { passive: true });
+        stage.addEventListener('touchend', function (e) {
+          touchEndX = e.changedTouches[0].screenX;
+          if (touchEndX < touchStartX - 40) {
+            next();
+          } else if (touchEndX > touchStartX + 40) {
+            prev();
+          }
+          pauseAndResume();
+        }, { passive: true });
+      }
+
+      // Initial state & start rotation
+      updateCoverFlow();
+      startAuto();
+    })();
+
+    // FAQ Accordion
+    (function () {
+      var items = Array.from(document.querySelectorAll('.faq-item'));
+      items.forEach(function (item) {
+        var btn = item.querySelector('.faq-q');
+        var wrap = item.querySelector('.faq-answer-wrap');
+        btn.addEventListener('click', function () {
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          items.forEach(function (it) {
+            it.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            it.querySelector('.faq-answer-wrap').classList.remove('open');
+          });
+          if (!isOpen) {
+            btn.setAttribute('aria-expanded', 'true');
+            wrap.classList.add('open');
+          }
+        });
+      });
+    })();
+
+    // In-Container Video Expansion Helper
+    function toggleVideoExpansion(containerId, btn) {
+      var container = document.getElementById(containerId);
+      if (!container) return;
+      var isExpanded = container.classList.toggle('is-expanded');
+      var label = btn.querySelector('.expand-label');
+      var icon = btn.querySelector('.expand-icon');
+
+      if (isExpanded) {
+        if (label) label.textContent = 'Collapse Size';
+        if (icon) {
+          icon.innerHTML = '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>';
+        }
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('title', 'Collapse back to default size');
+        container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        if (label) label.textContent = 'Expand Size';
+        if (icon) {
+          icon.innerHTML = '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>';
+        }
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('title', 'Expand size within container');
+      }
+    }
+
+    // Fullscreen Playback Helper
+    function toggleFullScreenVideo(videoId) {
+      var vid = document.getElementById(videoId);
+      if (!vid) return;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.mozFullScreenElement && !document.msFullscreenElement) {
+        if (vid.requestFullscreen) {
+          vid.requestFullscreen();
+        } else if (vid.webkitRequestFullscreen) {
+          vid.webkitRequestFullscreen();
+        } else if (vid.webkitEnterFullscreen) {
+          vid.webkitEnterFullscreen();
+        } else if (vid.mozRequestFullScreen) {
+          vid.mozRequestFullScreen();
+        } else if (vid.msRequestFullscreen) {
+          vid.msRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        } else if (document.mozCancelFullScreen) {
+          document.mozCancelFullScreen();
+        } else if (document.msExitFullscreen) {
+          document.msExitFullscreen();
+        }
+      }
+    }
+
+    // Press Escape to collapse any expanded in-container video
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var exp = document.querySelectorAll('.is-expanded');
+        exp.forEach(function (el) {
+          var btn = el.querySelector('.video-expand-btn');
+          if (btn) toggleVideoExpansion(el.id, btn);
+        });
+      }
+    });
+  </script>
+
+  <!-- Shinchi Floating Chatbot Assistant -->
+  <script src="../shinchi/frontend/js/shinchi-kb-data.js"></script>
+  <script src="../shinchi/frontend/js/shinchi-widget.js" data-mode="floating"></script>
+</body>
+</html>

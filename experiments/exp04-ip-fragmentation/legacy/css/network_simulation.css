@@ -1,0 +1,106 @@
+/* Multi-router network simulation workspace */
+.network-workspace { margin: 0 0 24px; overflow: hidden; }
+.network-workspace-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap; margin-bottom:18px; }
+.network-workspace-head h2 { margin:0 0 6px; }
+.network-workspace-head p { margin:0; max-width:760px; color:var(--muted, #68718b); line-height:1.55; }
+.network-chip { display:inline-flex; align-items:center; border:1px solid var(--line, #dce1ef); border-radius:999px; padding:6px 11px; font-size:.75rem; font-weight:700; letter-spacing:.04em; color:var(--accent, #4258ff); white-space:nowrap; }
+.network-controls { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.network-field { min-width:0; display:flex; flex-direction:column; gap:6px; }
+.network-field label { font-size:.82rem; font-weight:700; color:var(--text, #19213b); }
+.network-field select,.network-field input { width:100%; min-width:0; border:1px solid var(--line, #dce1ef); border-radius:10px; padding:10px 11px; background:var(--surface, #fff); color:var(--text, #19213b); font:inherit; }
+.network-advanced { margin:14px 0 18px; padding:12px 14px; border:1px solid var(--line, #dce1ef); border-radius:12px; background:var(--surface-soft, rgba(120,130,160,.06)); }
+.network-advanced summary { cursor:pointer; font-weight:700; }
+.network-advanced-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; padding-top:14px; }
+.network-range-head { display:flex; justify-content:space-between; gap:8px; font-size:.8rem; }
+.network-range-head output { font-weight:700; color:var(--accent, #4258ff); }
+.network-action-row { display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+.network-status { margin:12px 0; padding:10px 12px; border-radius:10px; background:var(--surface-soft, rgba(120,130,160,.07)); color:var(--text, #19213b); font-size:.88rem; }
+.network-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(250px,.85fr); gap:16px; align-items:start; }
+.network-topology-card { min-width:0; padding:12px; border:1px solid var(--line, #dce1ef); border-radius:14px; background:var(--surface, #fff); }
+.network-topology-wrap { width:100%; overflow:hidden; border-radius:10px; background:linear-gradient(180deg,rgba(100,120,170,.04),rgba(100,120,170,.015)); }
+#network-topology-svg { display:block; width:100%; height:auto; min-height:240px; }
+.network-edge { stroke:var(--line-strong, #bac4da); stroke-width:3; opacity:.82; }
+.network-edge.is-route { stroke:var(--accent, #4258ff); stroke-width:5; opacity:1; }
+.network-edge-label { font-size:10px; fill:var(--muted, #68718b); opacity:0; paint-order:stroke; stroke:var(--surface, #fff); stroke-width:4px; stroke-linejoin:round; }
+.network-edge-label.is-route-label { opacity:1; font-weight:800; fill:var(--accent, #4258ff); }
+.network-node circle { fill:var(--surface, #fff); stroke:var(--line-strong, #b7c1d8); stroke-width:3; }
+.network-node-router circle { fill:var(--surface-soft, #f4f6fb); }
+.network-node-source circle,.network-node-destination circle { fill:var(--accent-soft, #edf0ff); stroke:var(--accent, #4258ff); }
+.network-node-icon { font-size:12px; font-weight:800; fill:var(--text, #19213b); }
+.network-node-label { font-size:11px; font-weight:700; fill:var(--muted, #68718b); }
+.network-node.is-route-node circle { stroke:var(--accent, #4258ff); }
+.network-node.is-current circle { stroke:#12a66a; stroke-width:5; }
+.network-packet { fill:#f59e0b; stroke:#fff; stroke-width:3; filter:drop-shadow(0 1px 3px rgba(0,0,0,.25)); }
+.network-legend { display:flex; gap:15px; flex-wrap:wrap; padding:8px 5px 2px; color:var(--muted, #68718b); font-size:.76rem; }
+.network-legend span { display:inline-flex; align-items:center; gap:6px; }
+.network-legend i { width:9px; height:9px; border-radius:50%; display:inline-block; background:var(--accent, #4258ff); }
+.network-legend .legend-packet { background:#f59e0b; }
+.network-metrics-card { min-width:0; }
+.network-metrics { display:grid; gap:8px; }
+.network-metric { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line, #e2e6ef); font-size:.82rem; }
+.network-metric span { color:var(--muted, #68718b); }
+.network-metric strong { text-align:right; max-width:65%; overflow-wrap:anywhere; color:var(--text, #19213b); }
+.network-route-text { margin:12px 0 0; font-size:.88rem; font-weight:700; line-height:1.6; color:var(--accent, #4258ff); overflow-wrap:anywhere; }
+.network-fragment-note { margin-top:12px; padding:10px 11px; border-radius:10px; background:var(--surface-soft, rgba(120,130,160,.07)); color:var(--muted, #68718b); line-height:1.55; font-size:.8rem; }
+.network-transmission { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+.network-log { margin-top:12px; min-height:44px; padding:10px 12px; border:1px solid var(--line, #dce1ef); border-radius:10px; font-size:.82rem; line-height:1.5; color:var(--text, #19213b); }
+.network-workspace [hidden] { display:none !important; }
+@media (max-width:1050px) { .network-layout { grid-template-columns:1fr; } .network-controls,.network-advanced-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) { .network-controls,.network-advanced-grid { grid-template-columns:1fr 1fr; } #network-topology-svg { min-height:190px; } .network-workspace { padding:16px; } }
+@media (prefers-reduced-motion:no-preference) { .network-edge,.network-node circle { transition:stroke .2s ease,opacity .2s ease; } }
+
+.network-fragment-details { margin-top:9px; max-height:190px; overflow:auto; font-size:.76rem; color:var(--text, #19213b); }
+.network-fragment-list { margin:0; padding-left:20px; display:grid; gap:4px; }
+.network-fragment-list li { line-height:1.45; }
+
+.network-link-details { margin-top:13px; padding-top:10px; border-top:1px solid var(--line, #e2e6ef); }
+.network-link-details h4 { margin:0 0 7px; font-size:.8rem; color:var(--text, #19213b); }
+.network-link-details ul { margin:0; padding-left:18px; display:grid; gap:6px; }
+.network-link-details li { font-size:.74rem; line-height:1.5; color:var(--muted, #68718b); overflow-wrap:anywhere; }
+
+
+/* Unified dual-stack mode panels */
+.protocol-mode-card { margin-top: 18px; }
+.protocol-mode-card[hidden], [data-protocol-content][hidden] { display: none !important; }
+.mode-kicker { display: inline-block; margin-bottom: 8px; color: var(--accent, #4f46e5); font-size: .75rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.field-help { margin: 6px 0 0; color: var(--muted, #687386); font-size: .82rem; line-height: 1.45; }
+.ipv6-reassembly-controls { margin: 16px 0; }
+.ipv6-fragment-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.ipv6-fragment-chip { border: 1px solid var(--line, #d9deea); border-radius: 10px; padding: 9px 12px; background: var(--surface, #fff); color: var(--text, #1f2937); font-size: .84rem; }
+.ipv6-fragment-chip.is-received { border-color: #16a34a; background: rgba(22,163,74,.08); }
+.ipv6-fragment-chip.is-missing { border-color: #dc6b40; border-style: dashed; }
+.ipv6-byte-map { display: flex; gap: 3px; min-height: 32px; margin: 10px 0; overflow: hidden; border-radius: 8px; background: var(--surface-2, #f2f4f8); }
+.ipv6-byte-segment { display: grid; place-items: center; min-width: 0; padding: 5px 2px; background: rgba(59,130,246,.22); color: var(--text, #1f2937); font-size: .7rem; overflow: hidden; }
+.ipv6-byte-segment.missing { background: rgba(220,38,38,.14); color: #b91c1c; outline: 1px dashed #dc2626; }
+.card-subtle { margin: 14px 0; background: var(--surface-2, #f7f8fb); }
+
+
+/* Live Simulation: same multi-router graph selected in Experiment Setup. */
+.sim-multirouter-topology { padding: 18px 18px 14px; }
+.sim-topology-head { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.sim-network-badge { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid rgba(151,166,226,.28); border-radius: 999px; background: rgba(111,130,207,.12); color: #dbe4ff; font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
+#simulation-topology-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; min-height: 260px; overflow: visible; }
+#simulation-topology-svg .sim-network-edge { stroke: rgba(135,153,215,.45); stroke-width: 3; stroke-linecap: round; fill: none; }
+#simulation-topology-svg .sim-network-edge.is-route { stroke: #57c8ff; stroke-width: 5; filter: drop-shadow(0 0 5px rgba(67,190,255,.55)); }
+#simulation-topology-svg .sim-network-edge-label { fill: #93a2d2; font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; text-anchor: middle; paint-order: stroke; stroke: #080d28; stroke-width: 5px; stroke-linejoin: round; opacity: .88; }
+#simulation-topology-svg .sim-network-edge-label.is-route { fill: #8ce5ff; opacity: 1; }
+#simulation-topology-svg .sim-node-card { fill: #121d49; stroke: #6c7fc5; stroke-width: 2.2; }
+#simulation-topology-svg .sim-network-node.sim-node-router .sim-node-card { fill: #121d49; stroke: #7487cf; }
+#simulation-topology-svg .sim-node-source .sim-node-card { stroke: #25baff; }
+#simulation-topology-svg .sim-node-destination .sim-node-card { stroke: #20d6a1; }
+#simulation-topology-svg .sim-network-node.is-route-node .sim-node-card { stroke: #72d9ff; stroke-width: 3; filter: drop-shadow(0 0 7px rgba(75,191,255,.35)); }
+#simulation-topology-svg .sim-network-node.is-current .sim-node-card { stroke: #fbbf24; stroke-width: 4; filter: drop-shadow(0 0 9px rgba(251,191,36,.65)); }
+#simulation-topology-svg .sim-node-type { fill: #91a4e7; font: 800 10px Inter, Arial, sans-serif; letter-spacing: .12em; }
+#simulation-topology-svg .sim-node-label { fill: #f1f4ff; font: 700 14px Inter, Arial, sans-serif; }
+#simulation-topology-svg .sim-packet-dot { fill: #fbbf24; stroke: #fff7d6; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(251,191,36,.9)); }
+#simulation-topology-svg .sim-fragment-token { fill: #fbbf24; stroke: #fff7d6; stroke-width: 1.4; filter: drop-shadow(0 0 4px rgba(251,191,36,.7)); }
+#simulation-topology-svg .sim-packet-count { fill: #fff0bd; font: 800 12px ui-monospace, SFMono-Regular, Menlo, monospace; paint-order: stroke; stroke: #080d28; stroke-width: 4px; }
+#topology-caption { position: relative; z-index: 1; color: #aab7df; }
+#sec-simulation .sim-now { margin: 14px 0 8px; }
+#sec-simulation .sim-stepper .step.is-active .step-dot { background: #fbbf24; color: #211600; }
+#sec-simulation .sim-stepper .step.is-done .step-dot { background: #22c99a; color: #06251b; }
+#sec-simulation .sim-summary { margin-bottom: 14px; }
+@media (max-width: 700px) {
+  #simulation-topology-svg { min-height: 210px; }
+  .sim-multirouter-topology { min-width: 720px; }
+}

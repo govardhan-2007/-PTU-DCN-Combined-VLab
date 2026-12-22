@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aim | Mobile IP Virtual Lab</title>
+  <meta name="description" content="Aim and objectives of the Home Agent and Foreign Agent Tunneling virtual laboratory.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/global.css">
+</head>
+<body class="lab-page">
+
+  <!-- Original Background Visual -->
+  <div class="lab-bg lab-bg-aim" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <nav id="lab-nav" data-active="aim" role="navigation" aria-label="Virtual Lab Sections"></nav>
+
+  <main class="lab-wrap">
+
+    <!-- PTU Institutional Branding Header -->
+    <section class="ptu-brand-banner" aria-label="University Branding">
+      <div class="ptu-brand-logo-wrap">
+        <img src="../assets/icons/ptu_logo.webp" alt="Puducherry Technological University Logo" class="ptu-brand-logo">
+      </div>
+      <div class="ptu-brand-text">
+        <div class="ptu-univ-name">PUDUCHERRY TECHNOLOGICAL UNIVERSITY</div>
+        <div class="ptu-dept-name">Department of Electronics and Communication Engineering</div>
+        <div class="ptu-lab-name">Mobile IP Virtual Lab &ndash; Home Agent and Foreign Agent Tunneling</div>
+      </div>
+    </section>
+    <style>
+      .ptu-brand-banner {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: rgba(8, 20, 52, 0.94);
+        border: 1.5px solid rgba(0, 210, 255, 0.45);
+        border-radius: 18px;
+        padding: 14px 24px;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(0, 210, 255, 0.14);
+      }
+      .ptu-brand-logo-wrap {
+        flex-shrink: 0;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 6px 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ptu-brand-logo {
+        width: 56px;
+        height: auto;
+        display: block;
+      }
+      .ptu-brand-text {
+        flex: 1;
+        text-align: center;
+        padding-right: 68px;
+      }
+      .ptu-univ-name {
+        font-family: var(--lab-font-title);
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #ffffff;
+        line-height: 1.25;
+      }
+      .ptu-dept-name {
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: var(--lab-cyan);
+        margin-top: 3px;
+      }
+      .ptu-lab-name {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #cbd5e1;
+        margin-top: 2px;
+      }
+      @media (max-width: 768px) {
+        .ptu-brand-banner {
+          flex-direction: column;
+          text-align: center;
+          padding: 14px 16px;
+          gap: 12px;
+        }
+        .ptu-brand-text {
+          padding-right: 0;
+        }
+        .ptu-univ-name {
+          font-size: 1.1rem;
+        }
+        .ptu-dept-name {
+          font-size: 0.92rem;
+        }
+        .ptu-lab-name {
+          font-size: 0.82rem;
+        }
+      }
+    </style>
+
+    <!-- Hero / Aim Header -->
+    <header class="lab-hero">
+      <div class="lab-hero-content">
+        <h1 class="lab-page-title">AIM</h1>
+        <p class="lab-page-sub">Home Agent &amp; Foreign Agent Tunneling in Mobile IP</p>
+        <div class="lab-page-bar"></div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: PROJECT OBJECTIVE (Dark Navy Panel with Electric Cyan Border) -->
+    <section class="lab-panel-dark" aria-labelledby="aim-obj-title">
+      <h2 id="aim-obj-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="6"/>
+          <circle cx="12" cy="12" r="2"/>
+        </svg>
+        PROJECT OBJECTIVE
+      </h2>
+
+      <div class="aim-obj-list">
+        <!-- Objective 1 -->
+        <div class="aim-obj-item">
+          <div class="aim-obj-num aim-num-1">1</div>
+          <div class="aim-obj-divider"></div>
+          <div class="aim-obj-text">
+            <b>Demonstrate Mobile IP Mobility :</b> Explain how the Home Agent (HA) and Foreign Agent (FA) cooperate to maintain transparent, uninterrupted connectivity when a Mobile Node roams away from its home network.
+          </div>
+        </div>
+
+        <!-- Objective 2 -->
+        <div class="aim-obj-item">
+          <div class="aim-obj-num aim-num-2">2</div>
+          <div class="aim-obj-divider"></div>
+          <div class="aim-obj-text">
+            <b>Illustrate Packet Interception &amp; Encapsulation :</b> Show how packets sent to a Mobile Node's permanent home address are intercepted by the Home Agent and wrapped in an outer IP header using IP-in-IP tunneling (RFC 2003).
+          </div>
+        </div>
+
+        <!-- Objective 3 -->
+        <div class="aim-obj-item">
+          <div class="aim-obj-num aim-num-3">3</div>
+          <div class="aim-obj-divider"></div>
+          <div class="aim-obj-text">
+            <b>Visualize Tunneling &amp; Decapsulation :</b> Track the encapsulated datagram across intermediate network routers to the Foreign Agent, which strips the outer header and delivers the original packet to the Mobile Node.
+          </div>
+        </div>
+
+        <!-- Objective 4 -->
+        <div class="aim-obj-item">
+          <div class="aim-obj-num aim-num-4">4</div>
+          <div class="aim-obj-divider"></div>
+          <div class="aim-obj-text">
+            <b>Provide Hands-On Interactive Simulation :</b> Enable engineering students to configure real geographical nodes across Tamil Nadu, examine real-time 8-bit ASCII binary encoding, and inspect physical RF signal modulation (BPSK/QPSK/FSK).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHAT IS THIS PROJECT ABOUT? (Crisp White Card with Architecture Diagram) -->
+    <section class="lab-panel-white" aria-labelledby="aim-what-title">
+      <h2 id="aim-what-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        WHAT IS THIS PROJECT ABOUT?
+      </h2>
+
+      <div class="aim-what-grid">
+        <!-- Left Column: Explanation and Bullets -->
+        <div>
+          <p style="font-size:1.02rem;color:#1e293b;line-height:1.65;margin-bottom:14px;">
+            <b>Mobile IP</b> is an Internet standard (RFC 5944) that lets a device keep one permanent IP address &mdash; its <i>home address</i> &mdash; while it moves from one network to another.
+          </p>
+          <ul class="aim-bullet-list">
+            <li>
+              <span class="aim-bullet-dot"></span>
+              <span>The <b>Home Agent (HA)</b> intercepts packets for the Mobile Node.</span>
+            </li>
+            <li>
+              <span class="aim-bullet-dot"></span>
+              <span>It encapsulates and tunnels them to the <b>Foreign Agent (FA)</b>.</span>
+            </li>
+            <li>
+              <span class="aim-bullet-dot"></span>
+              <span>The <b>Foreign Agent</b> decapsulates the packets and delivers them to the <b>Mobile Node (MN)</b>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Column: Interactive Clean Architecture Diagram (SVG) -->
+        <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:16px;text-align:center;">
+          <svg viewBox="0 0 460 220" style="width:100%;height:auto;max-height:210px;display:block;margin:0 auto;" aria-label="Mobile IP Architecture Diagram">
+            <defs>
+              <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0e7ff"/>
+                <stop offset="100%" stop-color="#c7d2fe"/>
+              </linearGradient>
+              <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#1e293b"/>
+              </marker>
+              <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#0284c7"/>
+              </marker>
+            </defs>
+
+            <!-- Correspondent Node (CN) -->
+            <rect x="15" y="80" width="90" height="50" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="60" y="102" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Correspondent</text>
+            <text x="60" y="118" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Node (CN)</text>
+
+            <!-- Arrow CN <-> Internet -->
+            <line x1="105" y1="105" x2="135" y2="105" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+
+            <!-- Internet Cloud -->
+            <ellipse cx="185" cy="105" rx="48" ry="32" fill="url(#cloudGrad)" stroke="#6366f1" stroke-width="2"/>
+            <text x="185" y="110" font-size="13" font-weight="800" fill="#3730a3" text-anchor="middle">Internet</text>
+
+            <!-- Arrows to Networks -->
+            <path d="M225,90 L265,55" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+            <path d="M225,120 L265,155" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+
+            <!-- Home Network Container -->
+            <rect x="270" y="15" width="175" height="85" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="357" y="32" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">Home Network</text>
+            <!-- HA Box -->
+            <rect x="280" y="42" width="70" height="45" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="315" y="62" font-size="10" font-weight="700" fill="#5b21b6" text-anchor="middle">Home Agent</text>
+            <text x="315" y="76" font-size="10" font-weight="700" fill="#5b21b6" text-anchor="middle">(HA)</text>
+            <!-- MN at Home -->
+            <rect x="365" y="42" width="70" height="45" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="400" y="62" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">MN</text>
+            <text x="400" y="76" font-size="9" fill="#64748b" text-anchor="middle">(at home)</text>
+
+            <!-- Roaming path (dotted arrow from Home to Foreign) -->
+            <line x1="400" y1="90" x2="400" y2="135" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrBlue)"/>
+
+            <!-- Foreign Network Container -->
+            <rect x="270" y="125" width="175" height="85" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="357" y="142" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">Foreign Network</text>
+            <!-- FA Box -->
+            <rect x="280" y="152" width="70" height="45" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="315" y="172" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">Foreign Agent</text>
+            <text x="315" y="186" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">(FA)</text>
+            <!-- Arrow FA <-> MN -->
+            <line x1="350" y1="174" x2="365" y2="174" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+            <!-- MN in Foreign Network -->
+            <rect x="368" y="152" width="70" height="45" rx="6" fill="#ede9fe" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="403" y="172" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Mobile Node</text>
+            <text x="403" y="186" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">(MN)</text>
+          </svg>
+          <div style="font-size:0.84rem;color:#64748b;margin-top:6px;font-weight:600;">Standard Mobile IPv4 Routing &amp; Tunneling Architecture</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROJECT BY -->
+    <section class="lab-panel-dark" aria-labelledby="aim-project-by-title">
+      <h2 id="aim-project-by-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        PROJECT BY
+      </h2>
+
+      <div class="aim-team-table-wrap">
+        <table class="aim-team-table">
+          <thead>
+            <tr>
+              <th scope="col">Student Name</th>
+              <th scope="col">Registration Number</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SRIRAM. R</td>
+              <td class="aim-reg-num">2401109112</td>
+            </tr>
+            <tr>
+              <td>JEEVARATHINAM. V</td>
+              <td class="aim-reg-num">2401109074</td>
+            </tr>
+            <tr>
+              <td>METHUN BALAJI. D</td>
+              <td class="aim-reg-num">2401109080</td>
+            </tr>
+            <tr>
+              <td>PESALA JARUSHA</td>
+              <td class="aim-reg-num">2401109090</td>
+            </tr>
+            <tr>
+              <td>PRAJANA DEVY. V</td>
+              <td class="aim-reg-num">2401109094</td>
+            </tr>
+            <tr>
+              <td>SUJITHA. T</td>
+              <td class="aim-reg-num">2401109115</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <style>
+      .aim-team-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1px solid rgba(0, 210, 255, 0.25);
+        background: rgba(4, 12, 34, 0.65);
+      }
+      .aim-team-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      .aim-team-table thead th {
+        padding: 14px 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--lab-cyan);
+        background: rgba(0, 210, 255, 0.08);
+        border-bottom: 1.5px solid rgba(0, 210, 255, 0.28);
+      }
+      .aim-team-table tbody td {
+        padding: 13px 20px;
+        font-size: 0.98rem;
+        font-weight: 500;
+        color: #f1f5f9;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .aim-team-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .aim-team-table tbody tr:hover {
+        background: rgba(0, 210, 255, 0.05);
+      }
+      .aim-team-table .aim-reg-num {
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: #7dd3fc;
+      }
+      @media (max-width: 600px) {
+        .aim-team-table thead th,
+        .aim-team-table tbody td {
+          padding: 11px 14px;
+          font-size: 0.88rem;
+        }
+      }
+    </style>
+
+  </main>
+
+  <script src="../scripts/global-nav.js"></script>
+
+  <!-- Shinchi Floating Chatbot Assistant -->
+  <script src="../shinchi/frontend/js/shinchi-kb-data.js"></script>
+  <script src="../shinchi/frontend/js/shinchi-widget.js" data-mode="floating"></script>
+</body>
+</html>
