@@ -1,0 +1,22 @@
+
+.top{height:72px;padding:0 clamp(16px,3vw,44px);background:rgba(248,251,255,.94);border-bottom:1px solid #d5e1ef;box-shadow:0 3px 18px #1839600c;position:relative;z-index:2}
+.brand{display:inline-flex;align-items:center;gap:10px;font:800 23px Manrope,'Segoe UI',Arial,sans-serif;color:#183860;letter-spacing:-.055em}
+.brand svg{width:34px;height:34px;fill:none;stroke:#397de0;stroke-width:2;stroke-linejoin:round}
+.brand b{font-weight:600;color:#5079a7}
+.top .header-context{display:flex;align-items:center;gap:9px;color:#496887;font:600 11px 'JetBrains Mono',Consolas,monospace;letter-spacing:.06em}
+.header-context i{width:8px;height:8px;background:#348c82;border-radius:50%;box-shadow:0 0 0 4px #dcefea}.header-context em{font-style:normal;color:#91a4b9}
+.lab-menu-toggle{display:flex;align-items:center;gap:8px;background:#edf4ff;border:1px solid #b9cde5;border-radius:12px;color:#24476e;box-shadow:0 2px 0 #a9c1df;font-weight:700;padding:9px 15px}
+.lab-menu-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.lab-menu-toggle:hover,.lab-menu-close:hover{background:#dceaff}
+.lab-menu{position:fixed;inset:0 0 0 auto;margin:0;width:min(350px,90vw);height:100%;max-height:100%;max-width:none;border:0;border-left:1px solid #314660;padding:24px 18px;background:#0b1422;color:#eaf2ff;box-shadow:-16px 0 50px #10243b38}
+.lab-menu::backdrop{background:#10243b65;backdrop-filter:blur(3px)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #304258;padding:0 4px 20px;margin-bottom:14px}
+.drawer-head small{font:600 10px Consolas,monospace;letter-spacing:.16em;color:#91b4df}.drawer-head h2{margin:3px 0 0;font-size:23px}
+.drawer-head button{background:#192a40;color:#eaf2ff;border:1px solid #354b66;box-shadow:none;font-size:23px;line-height:1;padding:7px 12px}
+.lab-menu nav{display:grid;gap:5px}.lab-menu nav button{background:transparent;color:#c9d9ed;border:1px solid transparent;box-shadow:none;text-align:left;padding:12px;border-radius:10px;font-weight:600}
+.lab-menu nav button:hover{background:#192a40}.lab-menu nav .current-lab{background:#193457;border-color:#385e8f;color:#fff}.current-lab small{display:block;color:#a5c6f0;font-weight:400}
+.lab-menu :focus-visible,.top :focus-visible{outline:2px solid #6da5f4;outline-offset:3px}
+@media(max-width:650px){.top{height:60px;padding:0 14px;flex-wrap:nowrap}.top .header-context{display:none}.brand{font-size:20px}.brand svg{width:28px;height:28px}}
+
+.top .brand img{width:42px;height:35px;object-fit:contain;filter:brightness(0) saturate(100%) invert(29%) sepia(36%) saturate(1468%) hue-rotate(174deg)}
+.top{display:none!important}

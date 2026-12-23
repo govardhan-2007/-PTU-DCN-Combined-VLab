@@ -1,0 +1,21 @@
+/* MobiNet lesson shell. The network scene retains its own illustration palette. */
+:root{--ink:#152642;--paper:#fff;--line:#d8e4f1;--green:#e0edff;--muted:#58708b}
+body{font-family:Manrope,'Segoe UI',Arial,sans-serif;background:radial-gradient(ellipse at 70% 0%,#dceaff 0,transparent 42%),#f2f7fc;color:var(--ink)}
+.top{background:#fff;border-color:#d8e4f1;box-shadow:0 3px 18px #1839600c}
+.brand{color:#183860;letter-spacing:-.045em}.top>span,.heading>p:first-child,.step-meta,.progress,.timeline>div:first-child{font-family:'JetBrains Mono',Consolas,monospace;letter-spacing:.06em}
+.top button,.actions button{background:#f4f8ff;border:1px solid #b9cde5;box-shadow:0 2px 0 #a9c1df;color:#24476e}
+.selected,.actions .selected{background:linear-gradient(120deg,#397de0,#3065ba)!important;color:white;border-color:#316cc3;box-shadow:0 3px 0 #204b91}
+.layout{max-width:1800px;margin:auto;gap:20px}.course{background:#eaf2fb;border:1px solid var(--line);border-radius:18px;padding:18px 14px}
+.course h3,.course h4{color:#1e3b60}.course h4 span{color:#5089d5}.folder{color:#486789}.folder:hover,#lessons button:hover{background:#dceaff}
+#lessons{border-color:#b6cbe4}#lessons button{color:#3e5c80}#lessons button.active{background:#d4e6ff;color:#164b96;box-shadow:inset 3px 0 #397de0}
+.course>a{color:#2868bd;text-decoration:underline}.progress{background:#f7faff;border-color:#c6d8ed}progress{accent-color:#4484db}
+main{border-color:var(--line);border-radius:20px;box-shadow:0 8px 28px #2549730c;padding:24px}
+.heading>p:first-child{color:#3268ad;font-size:11px}.heading h1,.guide h2{font-family:Manrope,'Segoe UI',Arial,sans-serif;letter-spacing:-.045em;color:#152d4c}
+.subtitle,.guide>p,.goals p{color:#536b85}.badges span,.step-meta span{background:#e5efff;border-color:#bfd3ee;color:#285a9c;box-shadow:none}.badges span:nth-child(2){background:#dff6f1;color:#226b62}.badges span:nth-child(3){background:#eee8ff;color:#624d9b}
+.timeline,.guide,.goals{background:#fff;border-color:var(--line);border-radius:16px;box-shadow:0 5px 18px #26486b0b}.timeline>div:first-child,.step-meta,.goals h3{color:#426990}
+#timeline:before{background:#c2d4e9}#timeline b{border-color:#aac4e5;color:#315b8e}#timeline .active b{background:#397de0;color:white;box-shadow:0 2px 0 #204b91}
+.guide h2{font-size:27px}.step-meta{border-color:var(--line)}.case{background:#e8f3ff;border-color:#c7def5;border-left-color:#4285d6}.case b,summary{color:#245fa9}.goals{background:#edf7f8}.guide>small,.note{color:#657b94}
+button:focus-visible,a:focus-visible{outline-color:#397de0}
+@media(max-width:1150px){main{padding:18px}.course{padding:12px 8px}}
+@media(max-width:650px){main{padding:12px}.layout{padding:10px}.guide h2{font-size:23px}}
+.stage{--ink:#243631;--line:#d7ddcd;--paper:#faf9f2;--muted:#69756c;color:#243631}

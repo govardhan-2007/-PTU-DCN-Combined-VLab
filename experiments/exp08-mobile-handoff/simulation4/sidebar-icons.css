@@ -1,0 +1,4 @@
+.course h3,.course h4,.course .folder,#lessons button{display:flex;align-items:center;gap:10px}
+.course h3 small{margin-left:auto}.course h4 .side-icon{color:#3476c9}
+.side-icon{width:19px;height:19px;flex:0 0 19px;color:#4278b5}
+#lessons button{justify-content:flex-start}#lessons button.active .side-icon{color:#1959ae}
