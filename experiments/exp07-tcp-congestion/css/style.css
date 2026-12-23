@@ -113,8 +113,6 @@
     max-height: 560px;
     aspect-ratio: 16 / 9;
     background: #02070d;
-    border: none;
-    border-radius: 0;
     object-fit: contain;
 }
 .video-caption {
@@ -161,7 +159,9 @@
 }
 .video-tip b { color: var(--cyan); }
 @media (max-width: 800px) {
-    .video-layout { grid-template-columns: 1fr; }
+    .video-layout {
+        grid-template-columns: minmax(0, 1.7fr) minmax(200px, .8fr);
+    }
 }
 @media (max-width: 650px) {
     .video-caption { flex-direction: column; padding: 17px; }
