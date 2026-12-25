@@ -1,40 +1,1106 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About Team | DCN V-Lab</title>
-  <link rel="icon" href="assets/img/logo.png">
-  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Teams | PTU DCN Virtual Laboratory</title>
+
+<!-- Roboto font, matching your reference -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #fff;
+    color: #444;
+}
+
+/* Top university border */
+.top-border {
+    height: 12px;
+    background: #c90000;
+}
+
+/* Page heading */
+.page-heading {
+    text-align: center;
+    padding: 42px 20px 35px;
+}
+
+.page-heading h1 {
+    color: #bd1717;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.page-heading p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #666;
+}
+
+/* Team cards */
+.teams-container {
+    max-width: 1120px;
+    margin: 0 auto 70px;
+    padding: 0 20px;
+}
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.team-card {
+    min-height: 230px;
+    padding: 34px 18px 25px;
+    border: 1px solid #e5e5e5;
+    border-top: 4px solid #c90000;
+    text-align: center;
+    background: white;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+}
+
+.team-number {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: #c90000;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.team-card h2 {
+    color: #b91515;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.team-card p {
+    font-size: 15px;
+    color: #777;
+    line-height: 1.5;
+    min-height: 42px;
+}
+
+.view-details {
+    display: inline-block;
+    margin-top: 15px;
+    color: #ae914b;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Modal background */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.78);
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.modal-overlay.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Modal */
+.team-modal {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 48px 42px 42px;
+    background: #fff;
+    border-radius: 9px;
+    border-top: 7px solid #c90000;
+    text-align: center;
+    animation: modalOpen 0.25s ease;
+}
+
+@keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    border: none;
+    background: transparent;
+    color: #888;
+    font-size: 35px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    color: #c90000;
+}
+
+.modal-number {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #c90000;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.modal-title {
+    color: #bd2020;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.experiment-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.experiment-description {
+    color: #888;
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+/* Group photograph */
+.team-photo {
+    width: 100%;
+    height: 325px;
+    margin-bottom: 34px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    background: #f6f6f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+.photo-placeholder {
+    color: #888;
+    font-size: 22px;
+    padding: 15px;
+}
+
+/* Member table */
+.members-heading {
+    color: #ae914b;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 26px;
+}
+
+.members-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 40px;
+}
+
+.members-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+.members-table th {
+    background: #c90000;
+    color: white;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 20px 17px;
+}
+
+.members-table td {
+    padding: 22px 17px;
+    font-size: 20px;
+    color: #626262;
+    border-bottom: 1px solid #e8e8e8;
+    line-height: 1.4;
+}
+
+.members-table tr:last-child td {
+    border-bottom: none;
+}
+
+.open-experiment {
+    display: inline-block;
+    padding: 17px 36px;
+    border: none;
+    border-radius: 35px;
+    background: #c90000;
+    color: white;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.open-experiment:hover {
+    background: #a90000;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .teams-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-modal {
+        padding: 45px 24px 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    .teams-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .modal-title {
+        font-size: 28px;
+    }
+
+    .experiment-title {
+        font-size: 18px;
+    }
+
+    .experiment-description {
+        font-size: 17px;
+    }
+
+    .team-photo {
+        height: 220px;
+    }
+
+    .members-table th,
+    .members-table td {
+        font-size: 16px;
+        padding: 15px 12px;
+    }
+
+    .members-heading {
+        font-size: 17px;
+    }
+}
+
+
+/* Technical support and feedback sections */
+.support-section {
+    padding: 58px 20px 62px;
+    text-align: center;
+    background: #fff;
+}
+.support-section h2,
+.feedback-section h2 {
+    color: #bd1717;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+.support-contacts {
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+.support-contact h3 {
+    color: #bd1717;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.support-contact a {
+    color: #666;
+    font-size: 16px;
+    text-decoration: none;
+}
+.support-contact a:hover { color: #bd1717; text-decoration: underline; }
+.feedback-section {
+    padding: 58px 20px 70px;
+    background: #f5f5f5;
+    text-align: center;
+}
+.feedback-section > p {
+    max-width: 680px;
+    margin: 0 auto 34px;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+}
+.feedback-form {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 34px 30px;
+    background: #fff;
+    border-radius: 7px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.09);
+    text-align: left;
+}
+.feedback-form label {
+    display: block;
+    margin: 0 0 9px;
+    color: #bd1717;
+    font-size: 14px;
+    font-weight: 600;
+}
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+    display: block;
+    width: 100%;
+    margin: 0 0 22px;
+    padding: 12px 13px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-size: 15px;
+}
+.feedback-form input,
+.feedback-form select { min-height: 45px; }
+.feedback-form textarea { min-height: 145px; resize: vertical; }
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+    outline: none;
+    border-color: #bd1717;
+    box-shadow: 0 0 0 2px rgba(189,23,23,.10);
+}
+.feedback-submit {
+    width: 100%;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 4px;
+    background: #c90000;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.feedback-submit:hover { background: #a90000; }
+.feedback-note {
+    margin: 18px 0 0;
+    color: #777;
+    font-size: 13px;
+    text-align: center;
+}
+@media (max-width: 600px) {
+    .support-section h2, .feedback-section h2 { font-size: 25px; }
+    .support-contacts { grid-template-columns: 1fr; gap: 24px; }
+    .feedback-form { padding: 25px 18px; }
+}
+
+
+/* Mentor message section */
+.mentor-section {
+    max-width: 1120px;
+    margin: 42px auto 54px;
+    padding: 0 20px;
+}
+.mentor-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 38px;
+    align-items: center;
+    padding: 48px;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 6px 22px rgba(0,0,0,.06);
+}
+.mentor-message h2 {
+    color: #bd1717;
+    font-size: 30px;
+    margin-bottom: 38px;
+}
+.mentor-message p {
+    color: #444;
+    font-size: 18px;
+    line-height: 1.9;
+    font-style: italic;
+}
+.mentor-profile {
+    border-left: 1px solid #e5e5e5;
+    padding-left: 38px;
+    text-align: center;
+}
+.mentor-photo-placeholder {
+    width: 245px;
+    height: 280px;
+    max-width: 100%;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border: 1px dashed #ccc;
+    border-radius: 10px;
+    background: #f5f5f5;
+    color: #888;
+    font-size: 17px;
+}
+.mentor-profile h3 {
+    color: #bd1717;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+.mentor-profile p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+}
+@media (max-width: 760px) {
+    .mentor-card { grid-template-columns: 1fr; padding: 30px 22px; gap: 28px; }
+    .mentor-message h2 { margin-bottom: 22px; font-size: 26px; }
+    .mentor-message p { font-size: 16px; }
+    .mentor-profile { border-left: 0; border-top: 1px solid #e5e5e5; padding: 28px 0 0; }
+}
+
+
+/* PTU site header and navigation */
+.site-header {
+    border-top: 12px solid #c90000;
+    background: #fff;
+}
+.brand-header {
+    max-width: 1120px;
+    min-height: 176px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.brand-logo {
+    width: 88px;
+    height: 100px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+.brand-divider {
+    width: 2px;
+    height: 112px;
+    background: #bd1717;
+}
+.brand-text h1 {
+    color: #bd1717;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+.brand-text p {
+    color: #444;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+.brand-text strong {
+    display: block;
+    color: #ae914b;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+.main-nav {
+    min-height: 52px;
+    background: #c90000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 58px;
+    padding: 0 18px;
+}
+.main-nav a, .nav-experiments > span {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 16px 0;
+}
+.main-nav a:hover, .nav-experiments:hover > span { color: #ffe5e5; }
+.nav-experiments { position: relative; }
+.nav-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -18px;
+    min-width: 245px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(0,0,0,.16);
+    z-index: 100;
+    padding: 8px 0;
+}
+.nav-experiments:hover .nav-dropdown,
+.nav-experiments:focus-within .nav-dropdown { display: block; }
+.nav-dropdown a {
+    display: block;
+    color: #444;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.nav-dropdown a:hover { color: #bd1717; background: #f7f7f7; }
+@media (max-width: 700px) {
+    .brand-header { min-height: auto; padding: 22px 18px; gap: 16px; }
+    .brand-logo { width: 62px; height: 75px; }
+    .brand-divider { height: 85px; }
+    .brand-text h1 { font-size: 19px; }
+    .brand-text p { font-size: 13px; }
+    .brand-text strong { font-size: 13px; }
+    .main-nav { gap: 22px; flex-wrap: wrap; }
+    .main-nav a, .nav-experiments > span { font-size: 14px; padding: 13px 0; }
+}
+
+
+/* Consistent Roboto typography across team cards, modal, support and feedback */
+.page-heading,
+.page-heading *,
+.teams-container,
+.teams-container *,
+.team-modal,
+.team-modal *,
+.support-section,
+.support-section *,
+.feedback-section,
+.feedback-section * {
+    font-family: 'Roboto', Arial, sans-serif !important;
+}
+
+</style>
 </head>
-<body data-page="about" data-base="">
-  <div id="site-header"></div>
-  <div class="container about-wrap">
-    <section class="mentor-card" id="mentor-card" aria-label="Mentor's message"></section>
 
-    <section class="teams-section">
-      <h2 class="teams-title">Laboratory Development Teams</h2>
-      <p class="teams-sub" id="teams-sub"></p>
-      <div class="team-grid" id="team-grid"></div>
-    </section>
-  </div>
+<body>
 
-  <div class="team-modal" id="team-modal" hidden>
-    <div class="team-modal-box" role="dialog" aria-modal="true" aria-labelledby="tm-title">
-      <button class="team-modal-close" id="tm-close" aria-label="Close">&times;</button>
-      <div class="co-badge small" id="tm-badge"></div>
-      <h3 id="tm-title"></h3>
-      <p class="tm-exp" id="tm-exp"></p>
-      <p class="tm-contrib" id="tm-contrib"></p>
-      <h4>Team Members</h4>
-      <ul id="tm-members"></ul>
-      <a class="btn" id="tm-link" href="#">Open Experiment &rarr;</a>
+<header class="site-header">
+    <div class="brand-header">
+        <img class="brand-logo" src="./assets/img/logo.png" alt="Puducherry Technological University emblem">
+        <div class="brand-divider" aria-hidden="true"></div>
+        <div class="brand-text">
+            <h1>PUDUCHERRY TECHNOLOGICAL UNIVERSITY</h1>
+            <p>Department of Electronics and Communication Engineering</p>
+            <strong>VIRTUAL LABORATORY FOR DATA COMMUNICATION NETWORKS</strong>
+        </div>
     </div>
-  </div>
-  <footer class="site-footer">&copy; Puducherry Technological University &middot; Virtual Laboratory for Data Communication Networks</footer>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/experiments.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/fx.js"></script>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <div class="nav-experiments">
+            <span tabindex="0">Experiments &#9662;</span>
+            <div class="nav-dropdown">
+                <a href="experiments/exp01-vrc-lrc/index.html">Experiment 01 - VRC &amp; LRC</a>
+                <a href="experiments/exp02-crc/index.html">Experiment 02 - CRC</a>
+                <a href="experiments/exp03-hamming/index.html">Experiment 03 - Hamming Code</a>
+                <a href="experiments/exp04-ip-fragmentation/index.html">Experiment 04 - IP Fragmentation</a>
+                <a href="experiments/exp05-distance-vector/index.html">Experiment 05 - Distance Vector</a>
+                <a href="experiments/exp06-sliding-window/index.html">Experiment 06 - Sliding Window</a>
+                <a href="experiments/exp07-tcp-congestion/index.html">Experiment 07 - TCP Congestion</a>
+                <a href="experiments/exp08-mobile-handoff/index.html">Experiment 08 - Mobile Handoff</a>
+                <a href="experiments/exp09-ha-fa-tunneling/index.html">Experiment 09 - HA / FA Tunneling</a>
+                <a href="experiments/exp10-email-smtp-pop3/index.html">Experiment 10 - Email Protocols</a>
+            </div>
+        </div>
+        <a href="#teams">About Team</a>
+    </nav>
+</header>
+
+<!-- Mentor's Message: displayed before Laboratory Development Teams -->
+<section class="mentor-section" aria-labelledby="mentorHeading">
+    <div class="mentor-card">
+        <div class="mentor-message">
+            <h2 id="mentorHeading">Mentor's Message</h2>
+            <p>"The evolution of engineering education lies in the transition from theoretical abstractions to interactive, simulation-based learning. This Virtual Laboratory project is a significant step toward providing our students with a robust platform to visualize and analyze complex communication systems. I commend the dedication of the ECE students in bringing this academic vision to life."</p>
+        </div>
+        <div class="mentor-profile">
+            <div class="mentor-photo-placeholder">Mentor photograph will be added here.</div>
+            <h3>Dr. K. Jayanthi</h3>
+            <p>Professor<br>Department of ECE, PTU</p>
+        </div>
+    </div>
+</section>
+
+<section class="page-heading" id="teams">
+    <h1>Laboratory Development Teams</h1>
+    <p>
+        This Virtual Laboratory is the result of collaborative research and development
+        by the ECE Batch of 2028.<br>
+        Click any card to view the specific team members and their contributions.
+    </p>
+</section>
+
+<main class="teams-container">
+    <div class="teams-grid" id="teamsGrid"></div>
+</main>
+
+<!-- Technical Support -->
+<section class="support-section" aria-labelledby="supportHeading">
+    <h2 id="supportHeading">Technical Support</h2>
+    <div class="support-contacts">
+        <div class="support-contact">
+            <h3>D Rithik</h3>
+            <a href="mailto:2401109065@ptuniv.edu.in">2401109065@ptuniv.edu.in</a>
+        </div>
+        <div class="support-contact">
+            <h3>Govardhan G</h3>
+            <a href="mailto:2401109072@ptuniv.edu.in">2401109072@ptuniv.edu.in</a>
+        </div>
+    </div>
+</section>
+
+<!-- Feedback and Support -->
+<section class="feedback-section" aria-labelledby="feedbackHeading">
+    <h2 id="feedbackHeading">Feedback &amp; Support</h2>
+    <p>We value your feedback and suggestions to improve this Virtual Laboratory. Please share your thoughts, issues, or recommendations using the form below.</p>
+
+    <form class="feedback-form" id="feedbackForm">
+        <label for="feedbackName">Full Name *</label>
+        <input id="feedbackName" name="name" type="text" autocomplete="name" required>
+
+        <label for="feedbackEmail">Email Address *</label>
+        <input id="feedbackEmail" name="email" type="email" autocomplete="email" required>
+
+        <label for="feedbackSubject">Subject *</label>
+        <input id="feedbackSubject" name="subject" type="text" required>
+
+        <label for="feedbackType">Feedback Type *</label>
+        <select id="feedbackType" name="type" required>
+            <option value="">-- Select a category --</option>
+            <option value="General feedback">General feedback</option>
+            <option value="Technical issue">Technical issue</option>
+            <option value="Experiment issue">Experiment issue</option>
+            <option value="Suggestion">Suggestion</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="feedbackMessage">Message *</label>
+        <textarea id="feedbackMessage" name="message" required></textarea>
+
+        <button class="feedback-submit" type="submit">Submit Feedback</button>
+        <p class="feedback-note">Your feedback will be sent to Dr. K. Jayanthi at jayanthi@ptuniv.edu.in</p>
+    </form>
+</section>
+
+
+<!-- Team details modal -->
+<div class="modal-overlay" id="teamModal">
+    <section class="team-modal">
+
+        <button class="close-modal" onclick="closeModal()" aria-label="Close">&times;</button>
+
+        <div class="modal-number" id="modalNumber">01</div>
+
+        <h2 class="modal-title" id="modalTeamName">Team Name</h2>
+
+        <h3 class="experiment-title" id="modalExperiment"></h3>
+
+        <p class="experiment-description" id="modalDescription"></p>
+
+        <div class="team-photo">
+            <img id="modalPhoto" src="" alt="Team photograph">
+            <div class="photo-placeholder" id="photoPlaceholder">
+                Group photograph will be added here.
+            </div>
+        </div>
+
+        <h3 class="members-heading">TEAM MEMBERS &amp; CONTRIBUTIONS</h3>
+
+        <div class="members-table-wrapper">
+            <table class="members-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email / Registration ID</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody id="membersTableBody"></tbody>
+            </table>
+        </div>
+
+        <a class="open-experiment" id="openExperiment" href="#">
+            Open Experiment →
+        </a>
+
+    </section>
+</div>
+
+<script>
+
+/*
+=========================================================
+ EDIT TEAM INFORMATION HERE
+=========================================================
+
+For each member, update:
+    name
+    email
+    role
+
+To add another member, copy one member object and edit it.
+
+For photographs, set photo to the image path.
+Example:
+    photo: "assets/img/team-01.jpg"
+
+If you do not have a photograph yet, leave photo as "".
+*/
+
+const teams = [
+
+    // EXPERIMENT 01
+    {
+        number: "01",
+        teamName: "VRC & LRC Team",
+        experiment: "Experiment 01: Vertical and Longitudinal Redundancy Check",
+        description: "Error detection using Vertical and Longitudinal Redundancy Checks.",
+        link: "experiments/exp01-vrc-lrc/index.html",
+        photo: "",
+        members: [
+            { name: "DIVYADHARSHINI J  ", email: "2401109069@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "MUTHUMULA VISHNU VARDHAN REDDY", email: "2401109082@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "NAREN KARTHIK K  ", email: "2401109084@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "PALTHYA PRAVEEN KUMAR NAIK    ", email: "2401109089@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "PORSETTI ANJANNA  ", email: "2401109093@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SRIRAM S", email: "2401109113@ptuniv.edu.in", role: "Role to be assigned" }
+
+        ]
+    },
+
+    // EXPERIMENT 02
+    {
+        number: "02",
+        teamName: "CRC Team",
+        experiment: "Experiment 02: CRC Polynomial Division",
+        description: "Polynomial division based error detection.",
+        link: "experiments/exp02-crc/index.html",
+        photo: "",
+        members: [
+            { name: "SUHANEE SINGH", email: "2401109114@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "VEDHAKSHARI PRALAYAKAVERI", email: "2401109120@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "JANANI J", email: "2401209004@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SOWMIYA K", email: "2401209006@ptuniv.edu.in", role: "Role to be assigned" }
+
+        ]
+    },
+
+    // EXPERIMENT 03
+    {
+        number: "03",
+        teamName: "Hamming Code Team",
+        experiment: "Experiment 03: Hamming Code",
+        description: "Error detection and correction using Hamming Code.",
+        link: "experiments/exp03-hamming/index.html",
+        photo: "",
+        members: [
+            { name: "SURYA K ", email: "2101115032@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "BENDANGSENEP JAMIR", email: "2301109018@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "ADWAITH M", email: "2401109123@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "GANGA DHAR SHARMA", email: "2401109070@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "NINGTHOUJAM  SHILHENBA  SINGH ", email: "2401109087@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SANTHOSHRAJAN P", email: "2401109103@ptuniv.edu.in", role: "Role to be assigned" }
+        ]
+    },
+
+    // EXPERIMENT 04
+    {
+        number: "04",
+        teamName: "IP Fragmentation Team",
+        experiment: "Experiment 04: IP Fragmentation and Reassembly",
+        description: "Fragmentation and reassembly of IP datagrams.",
+        link: "experiments/exp04-ip-fragmentation/index.html",
+        photo: "",
+        members: [
+            { name: "BISWAJIT  E", email: "2401109063@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "D RITHIK", email: "2401109065@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "GOPI  GANESH  J", email: "2401109071@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "GOVARDHAN G", email: "2401109072@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "MATTHEW  JEYARAJ  S", email: "2401109079@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "NISHANTH A", email: "2401109088@ptuniv.edu.in", role: "Role to be assigned" }
+        ]
+    },
+
+    // EXPERIMENT 05
+    {
+        number: "05",
+        teamName: "Distance Vector Team",
+        experiment: "Experiment 05: Distance Vector Routing",
+        description: "Routing table updates using the Distance Vector algorithm.",
+        link: "experiments/exp05-distance-vector/index.html",
+        photo: "",
+        members: [
+            { name: "ILAKIYA K", email: "2401109073@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "KANISH T", email: "2401109076@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SREE MATHI S", email: "2401109110@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SRIJAN D", email: "2401109111@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "DHAKSHINA  MURTHY", email: "2401209002@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "HEMACHANDIRANE   M", email: "2401209003@ptuniv.edu.in", role: "Role to be assigned" }
+        ]
+    },
+
+    // EXPERIMENT 06
+    {
+        number: "06",
+        teamName: "Sliding Window Team",
+        experiment: "Experiment 06: Sliding Window Protocol",
+        description: "Reliable data transmission using sliding window protocols.",
+        link: "experiments/exp06-sliding-window/index.html",
+        photo: "",
+        members: [
+            { name: "C S SHIVANI", email: "2401109064@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "DHIVYADARSHINI D  ", email: "2401109068@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "NETHRA V", email: "2401109086@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SHIVANI K", email: "2401109106@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SHIVANI ARUN", email: "2401109107@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SHRI VANDHANA B", email: "2401109108@ptuniv.edu.in", role: "Role to be assigned" }
+        ]
+    },
+
+    // EXPERIMENT 07
+    {
+        number: "07",
+        teamName: "TCP Congestion Team",
+        experiment: "Experiment 07: TCP Congestion Control",
+        description: "Understanding TCP congestion control mechanisms.",
+        link: "experiments/exp07-tcp-congestion/index.html",
+        photo: "",
+        members: [
+            { name: "DHARSHIKA T", email: "2401109066@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "POOJA S  ", email: "2401109092@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "R A RUKHSHANA", email: "2401109097@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SHAKTHIABIRAMI M", email: "2401109104@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "THAMREEN REHANA M", email: "2401109117@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "THARUNIKA T", email: "2401109118@ptuniv.edu.in", role: "Role to be assigned" }
+        ]
+    },
+
+    // EXPERIMENT 08
+    {
+        number: "08",
+        teamName: "Mobile Handoff Team",
+        experiment: "Experiment 08: Mobile IP Handoff",
+        description: "Mobile node handoff and mobility management.",
+        link: "experiments/exp08-mobile-handoff/index.html",
+        photo: "",
+        members: [
+            { name: "PIUS XAVIER A", email: "2401109091@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "PUVVALA MANIDEEP", email: "2401109096@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SIVASAKTHIBALAN  S", email: "2401109109@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "VASANTHAKUMAR S V  ", email: "2401109119@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "YUGESH M", email: "2401109122@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SATHISHKUMAR  R", email: "2401209006@ptuniv.edu.in", role: "Role to be assigned" }
+        ]
+    },
+
+    // EXPERIMENT 09
+    {
+        number: "09",
+        teamName: "HA / FA Tunneling Team",
+        experiment: "Experiment 09: Home Agent and Foreign Agent Tunneling",
+        description: "Mobile IP tunneling using Home Agent and Foreign Agent.",
+        link: "experiments/exp09-ha-fa-tunneling/index.html",
+        photo: "",
+        members: [
+            { name: "JEEVARATHINAM V", email: "2401109074@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "METHUN BALAJI D", email: "2401109080@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "PESALA JARUSHA ", email: "2401109090@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "PRAJANA DEVY V", email: "2401109094@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SRIRAM R", email: "2401109112@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "SUJITHA T  ", email: "2401109115@ptuniv.edu.in", role: "Role to be assigned" }
+        ]
+    },
+
+    // EXPERIMENT 10
+    {
+        number: "10",
+        teamName: "Email Protocol Team",
+        experiment: "Experiment 10: Email Protocols - SMTP and POP3",
+        description: "Email communication using SMTP and POP3 protocols.",
+        link: "experiments/exp10-email-smtp-pop3/index.html",
+        photo: "",
+        members: [
+            { name: "BALAJI GUNASEKARAN", email: "2401109062@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "KAVIYARASAN  P", email: "2401109077@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "MOHAMED OLIDE S", email: "2401109081@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "NARENDRA R", email: "2401109085@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "PRIYAN K", email: "2401109095@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "ROHAN T", email: "2401109101@ptuniv.edu.in", role: "Role to be assigned" },
+            { name: "BARATH K", email: "2401209001@ptuniv.edu.in", role: "Role to be assigned" }
+        ]
+    }
+
+];
+
+
+/* Generate the team cards */
+const teamsGrid = document.getElementById("teamsGrid");
+
+teams.forEach((team, index) => {
+
+    const card = document.createElement("article");
+    card.className = "team-card";
+
+    card.innerHTML = `
+        <div class="team-number">${team.number}</div>
+        <h2>${team.teamName}</h2>
+        <p>${team.description}</p>
+        <span class="view-details">VIEW DETAILS</span>
+    `;
+
+    card.addEventListener("click", () => openModal(index));
+
+    teamsGrid.appendChild(card);
+});
+
+
+/* Open modal */
+function openModal(index) {
+
+    const team = teams[index];
+
+    document.getElementById("modalNumber").textContent = team.number;
+    document.getElementById("modalTeamName").textContent = team.teamName;
+    document.getElementById("modalExperiment").textContent = team.experiment;
+    document.getElementById("modalDescription").textContent = team.description;
+
+    // Group photograph
+    const photo = document.getElementById("modalPhoto");
+    const placeholder = document.getElementById("photoPlaceholder");
+
+    if (team.photo && team.photo.trim() !== "") {
+        photo.src = team.photo;
+        photo.style.display = "block";
+        placeholder.style.display = "none";
+    } else {
+        photo.style.display = "none";
+        photo.src = "";
+        placeholder.style.display = "block";
+    }
+
+    // Member details
+    const tableBody = document.getElementById("membersTableBody");
+    tableBody.innerHTML = "";
+
+    if (!team.members || team.members.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="3" style="text-align:center;">
+                    Team member details will be updated soon.
+                </td>
+            </tr>
+        `;
+    } else {
+
+        team.members.forEach(member => {
+
+            const row = document.createElement("tr");
+
+            [member.name, member.email, member.role].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value || "To be added";
+                row.appendChild(cell);
+            });
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Experiment link
+    document.getElementById("openExperiment").href = team.link;
+
+    document.getElementById("teamModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+
+/* Close modal */
+function closeModal() {
+    document.getElementById("teamModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+
+/* Close when clicking outside the modal */
+document.getElementById("teamModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeModal();
+    }
+});
+
+
+/* Close with Escape key */
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
+
+</script>
+
 </body>
 </html>
