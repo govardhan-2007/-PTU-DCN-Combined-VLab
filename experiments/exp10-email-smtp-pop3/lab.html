@@ -653,9 +653,32 @@ S: +OK Bye (mailbox updated)</pre></div>
 <div class="acct">
 <div class="seg" id="accts" role="group" aria-label="Choose demo account"><button data-a="alice" aria-pressed="true">Alice</button><button data-a="bob" aria-pressed="false">Bob</button></div>
 <span class="who" id="who" aria-live="polite"></span>
-<button class="btn ghost vtog" id="vt2" aria-pressed="true">🔊 Voices on</button>
-<button class="btn ghost vprev" id="vp1" title="Preview enhanced character voices">🎧 Preview Voices</button>
+<button class="btn ghost" id="simVidJump" type="button">▶ Simulation Video</button>
 <div class="rst"><button class="btn ghost" id="rst">Reset Demo</button><span id="rsq" hidden>Clear all messages and logs? <button class="btn" id="rsy">Yes, reset</button> <button class="btn ghost" id="rsn">Cancel</button></span></div>
+</div>
+<div class="panel sim-vid-panel" id="simVideoCard">
+<h3>Simulation Video</h3>
+<p class="note sim-vid-sub">Watch the complete SMTP &amp; POP3 simulation walkthrough.</p>
+<div class="sim-vid-wrap" id="simVidWrap" tabindex="0" aria-label="Simulation walkthrough video player">
+<video id="simVid" preload="none" playsinline controlslist="nodownload" src="./assets/smtp-walkthrough.mp4">
+<track kind="captions" src="./assets/captions.vtt" srclang="en" label="English" default>
+</video>
+<button class="btn sim-vid-big" id="simVidBig" type="button" aria-label="Play simulation video">▶</button>
+<div class="sim-vid-fallback" id="simVidFallback" hidden role="alert">
+<p class="sim-vid-fb-msg">Local simulation video could not be loaded.</p>
+<span id="simVidFallbackYt"></span>
+</div>
+</div>
+<div class="sim-vid-ctl" id="simVidCtl">
+<button class="btn" id="svPlay" type="button">▶ Play</button>
+<input type="range" id="svSeek" min="0" max="1000" value="0" aria-label="Video seek timeline">
+<span class="vid" id="svTime">0:00 / 0:00</span>
+<button class="btn ghost" id="svCc" type="button" aria-pressed="true">CC</button>
+<button class="btn ghost" id="svMute" type="button" aria-pressed="false" aria-label="Mute or unmute video">🔊 Mute</button>
+<button class="btn ghost" id="svSpd" type="button" aria-label="Playback speed">1×</button>
+<button class="btn ghost" id="svFs" type="button" aria-label="Toggle fullscreen">⛶ Fullscreen</button>
+</div>
+<div class="sim-vid-yt" id="simVidYtRow"></div>
 </div>
 <div class="sim">
 <div class="panel">
@@ -1256,9 +1279,14 @@ window.VOICE = (() => {
 
   V.sync = () => {
     document.querySelectorAll(".vtog").forEach(b => {
+      if (!SS) { b.hidden = true; return; }
+      b.hidden = false;
       b.setAttribute("aria-pressed", V.on);
-      b.textContent = SS ? (V.on ? "🔊 Voices on" : "🔇 Voices off") : "🔇 Voice unavailable";
-      b.disabled = !SS;
+      b.textContent = V.on ? "🔊 Voices on" : "🔇 Voices off";
+      b.disabled = false;
+    });
+    document.querySelectorAll(".vprev").forEach(b => {
+      b.hidden = !SS;
     });
   };
 
@@ -1895,5 +1923,220 @@ background:radial-gradient(circle at 50% -20%,rgba(255,255,255,.2),transparent 6
 @media(max-width:760px){.uni{flex-direction:column;text-align:center;padding:32px 22px}.uni .uname{letter-spacing:.03em;font-size:19px}}
 </style>
 <script>document.querySelector('.ln-logo').src=document.getElementById('ptuLogo').src</script>
+<style id="sim-video-styles">
+#simVideoCard{margin:16px 0 22px;padding:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#simVideoCard h3{margin:0 0 4px;color:var(--ink)}
+.sim-vid-sub{margin:0 0 14px;color:var(--mute)}
+.sim-vid-wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.sim-vid-wrap:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#simVid{display:block;width:100%;height:100%;object-fit:contain;background:var(--bg)}
+.sim-vid-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;padding:0;border-radius:999px;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;background:var(--acc);color:var(--accink);border:2px solid var(--line);z-index:2}
+.sim-vid-big[hidden]{display:none!important}
+.sim-vid-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;z-index:3}
+.sim-vid-fallback[hidden]{display:none!important}
+.sim-vid-fb-msg{margin:0;font-weight:600;color:var(--ink)}
+.sim-vid-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sim-vid-ctl .btn{padding:7px 12px;font-size:13px;white-space:nowrap}
+#svSeek{flex:1 1 160px;min-width:120px;accent-color:var(--acc);cursor:pointer}
+#svTime{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sim-vid-yt{display:flex;justify-content:flex-end;align-items:center;margin-top:8px;font-size:13px;color:var(--mute)}
+.sim-vid-yt a{color:var(--acc);text-decoration:none;font-weight:600}
+.sim-vid-yt a:hover{text-decoration:underline}
+.sim-vid-yt [aria-disabled="true"]{color:var(--mute);opacity:.85;cursor:default}
+@media(max-width:600px){
+  #simVideoCard{padding:14px}
+  .sim-vid-ctl{gap:6px;padding:8px}
+  #svSeek{order:-1;flex:1 1 100%}
+  .sim-vid-big{width:56px;height:56px;font-size:22px}
+}
+.sim-vid-wrap:fullscreen{border-radius:0;border:0;width:100vw;height:100vh}
+.sim-vid-wrap:-webkit-full-screen{border-radius:0;border:0;width:100vw;height:100vh}
+</style>
+<script id="sim-video-script">
+(()=>{
+  const YOUTUBE_WALKTHROUGH_URL = "https://youtu.be/6sFbIgPGqEY"; // Paste YouTube URL here once uploaded
+
+  const vid = document.getElementById('simVid');
+  const wrap = document.getElementById('simVidWrap');
+  const big = document.getElementById('simVidBig');
+  const fb = document.getElementById('simVidFallback');
+  const fbYt = document.getElementById('simVidFallbackYt');
+  const ytRow = document.getElementById('simVidYtRow');
+  const btnJump = document.getElementById('simVidJump');
+  const btnPlay = document.getElementById('svPlay');
+  const seek = document.getElementById('svSeek');
+  const timeEl = document.getElementById('svTime');
+  const btnCc = document.getElementById('svCc');
+  const btnMute = document.getElementById('svMute');
+  const btnSpd = document.getElementById('svSpd');
+  const btnFs = document.getElementById('svFs');
+  if (!vid || !wrap) return;
+
+  const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+  let spdIdx = 1;
+  let ccOn = true;
+  let isSeeking = false;
+
+  const fmt = (s) => {
+    if (!Number.isFinite(s) || s < 0) return '0:00';
+    const m = Math.floor(s / 60);
+    const r = Math.floor(s % 60);
+    return `${m}:${String(r).padStart(2, '0')}`;
+  };
+
+  function wireYouTubeLinks() {
+    const url = String(YOUTUBE_WALKTHROUGH_URL || '').trim();
+    if (ytRow) {
+      ytRow.textContent = '';
+      if (url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = 'Watch on YouTube ↗';
+        ytRow.appendChild(a);
+      } else {
+        const s = document.createElement('span');
+        s.setAttribute('aria-disabled', 'true');
+        s.textContent = 'YouTube link will be added soon';
+        ytRow.appendChild(s);
+      }
+    }
+    if (fbYt) {
+      fbYt.textContent = '';
+      if (url) {
+        const a = document.createElement('a');
+        a.className = 'btn';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = 'Watch on YouTube';
+        fbYt.appendChild(a);
+      } else {
+        const b = document.createElement('button');
+        b.className = 'btn ghost';
+        b.type = 'button';
+        b.disabled = true;
+        b.setAttribute('aria-disabled', 'true');
+        b.textContent = 'YouTube fallback link coming soon';
+        fbYt.appendChild(b);
+      }
+    }
+  }
+
+  function showFallback() {
+    if (fb) fb.hidden = false;
+    if (big) big.hidden = true;
+  }
+
+  function hideFallback() {
+    if (fb) fb.hidden = true;
+    if (big) big.hidden = !vid.paused;
+  }
+
+  function syncUi() {
+    const playing = !vid.paused && !vid.ended;
+    if (btnPlay) btnPlay.textContent = playing ? '⏸ Pause' : (vid.ended ? '↻ Replay' : '▶ Play');
+    if (big) big.hidden = playing || (fb && !fb.hidden);
+    if (btnMute) {
+      btnMute.setAttribute('aria-pressed', String(vid.muted));
+      btnMute.textContent = vid.muted ? '🔇 Unmute' : '🔊 Mute';
+    }
+    if (timeEl) timeEl.textContent = `${fmt(vid.currentTime)} / ${fmt(vid.duration)}`;
+    if (!isSeeking && seek && Number.isFinite(vid.duration) && vid.duration > 0) {
+      seek.value = String(Math.round((vid.currentTime / vid.duration) * 1000));
+    }
+  }
+
+  function applyCc() {
+    try {
+      const tracks = vid.textTracks;
+      for (let i = 0; i < tracks.length; i++) {
+        tracks[i].mode = ccOn ? 'showing' : 'hidden';
+      }
+    } catch (e) {}
+    if (btnCc) btnCc.setAttribute('aria-pressed', String(ccOn));
+  }
+
+  function togglePlay() {
+    if (fb && !fb.hidden) return;
+    if (vid.paused || vid.ended) {
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch((err) => {
+          if (err && err.name === 'AbortError') return;
+          if (vid.error || err?.name === 'NotSupportedError') showFallback();
+        });
+      }
+    } else {
+      vid.pause();
+    }
+  }
+
+  if (btnJump) {
+    btnJump.addEventListener('click', () => {
+      const card = document.getElementById('simVideoCard');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => wrap.focus({ preventScroll: true }), 350);
+    });
+  }
+
+  if (btnPlay) btnPlay.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+  if (big) big.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+  wrap.addEventListener('click', (e) => {
+    if (e.target.closest('#simVidFallback') || e.target.closest('#simVidBig')) return;
+    togglePlay();
+  });
+  wrap.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target === wrap) { e.preventDefault(); togglePlay(); }
+  });
+
+  if (seek) {
+    seek.addEventListener('input', () => {
+      isSeeking = true;
+      if (Number.isFinite(vid.duration) && vid.duration > 0) {
+        vid.currentTime = (Number(seek.value) / 1000) * vid.duration;
+      }
+      if (timeEl) timeEl.textContent = `${fmt(vid.currentTime)} / ${fmt(vid.duration)}`;
+    });
+    seek.addEventListener('change', () => { isSeeking = false; });
+  }
+
+  if (btnCc) btnCc.addEventListener('click', () => { ccOn = !ccOn; applyCc(); });
+  if (btnMute) btnMute.addEventListener('click', () => { vid.muted = !vid.muted; syncUi(); });
+  if (btnSpd) {
+    btnSpd.addEventListener('click', () => {
+      spdIdx = (spdIdx + 1) % SPEEDS.length;
+      const spd = SPEEDS[spdIdx];
+      vid.playbackRate = spd;
+      btnSpd.textContent = `${spd}×`;
+    });
+  }
+  if (btnFs) {
+    btnFs.addEventListener('click', () => {
+      const cur = document.fullscreenElement || document.webkitFullscreenElement;
+      if (cur === wrap) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) ex.call(document);
+      } else {
+        const rq = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+        if (rq) rq.call(wrap);
+      }
+    });
+  }
+
+  ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata', 'durationchange', 'volumechange'].forEach((ev) => {
+    vid.addEventListener(ev, () => {
+      if (ev === 'loadedmetadata') { hideFallback(); applyCc(); }
+      syncUi();
+    });
+  });
+  vid.addEventListener('error', showFallback);
+
+  wireYouTubeLinks();
+  applyCc();
+  syncUi();
+})();
+</script>
 </body>
 </html>

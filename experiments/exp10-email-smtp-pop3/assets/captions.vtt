@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.640
+Hi everyone, I'm Rohan, and welcome to the simulation walkthrough of our SMTP and POP3 virtual lab.
+
+00:00:07.280 --> 00:00:11.940
+In this video, I'll show you how to use the simulation, explain all the important buttons,
+
+00:00:12.600 --> 00:00:18.160
+and demonstrate how to send and receive an email using SMTP and POP3. Let's get started.
+
+00:00:19.980 --> 00:00:24.940
+First, let's look at the simulation section. At the top, we have a video demonstration area.
+
+00:00:25.500 --> 00:00:30.400
+Here, you can watch the animated demonstrations to understand how the email communication process
+
+00:00:30.400 --> 00:00:36.100
+works. You can use the play button to start the video, drag the timeline to move to a particular part,
+
+00:00:36.640 --> 00:00:41.680
+and use the playback speed option to change the speed. The CC button enables captions,
+
+00:00:42.200 --> 00:00:47.300
+the narration button turns the audio narration on or off, and the full screen button expands the
+
+00:00:47.300 --> 00:00:53.780
+video to cover the screen. Now, let's move to the virtual lab demonstration. Here, we have a laboratory
+
+00:00:53.780 --> 00:00:59.160
+interface where we can observe the email communication process. First, select an experiment
+
+00:00:59.160 --> 00:01:04.080
+from the available options. Once the experiment is selected, click on the play demo button.
+
+00:01:04.700 --> 00:01:09.660
+The simulation will now begin, and we can watch how the packets travel between the client and the
+
+00:01:09.660 --> 00:01:14.860
+server. Notice the client and server information displayed on the screen. The client uses port
+
+00:01:15.480 --> 00:01:22.160
+51042, while the SMTP server uses port 2525 in this demonstration. As the simulation progresses,
+
+00:01:22.160 --> 00:01:27.220
+you can observe the different stages of communication. If you want to watch the demonstration again,
+
+00:01:27.660 --> 00:01:32.140
+simply click on the restart button. This takes the demonstration back to its initial state.
+
+00:01:32.940 --> 00:01:38.440
+Below the demonstration, we have a few additional controls. The voices on button enables or
+
+00:01:38.440 --> 00:01:43.420
+disables the narration. The preview voices button lets you listen to the available narration voices.
+
+00:01:43.900 --> 00:01:48.900
+We also have the voice commands option. This allows us to control the demonstration using voice
+
+00:01:48.900 --> 00:01:54.220
+commands. For example, we can say play, pause, next, back, or restart.
+
+00:01:55.280 --> 00:02:00.160
+Now that we've seen the demonstration, let's try the simulation ourselves. Scroll down to the
+
+00:02:00.160 --> 00:02:07.100
+try it yourself section. Here, we have two options, Alice and Bob. Alice represents the sender while
+
+00:02:07.100 --> 00:02:12.380
+Bob represents the receiver. Let's begin by selecting Alice. We can also control the narration
+
+00:02:12.380 --> 00:02:16.880
+using the voices on button and listen to the available voices using preview voices.
+
+00:02:17.440 --> 00:02:22.500
+Before starting a new experiment, we have the reset demo button. Clicking it opens a confirmation
+
+00:02:22.500 --> 00:02:29.800
+message. Selecting yes reset clears all the existing messages and protocol logs, allowing us to start
+
+00:02:29.800 --> 00:02:37.820
+fresh. Selecting cancel keeps the existing simulation data. Now let's compose our first email.
+
+00:02:38.620 --> 00:02:44.660
+Under the compose message section, we have four fields. The first field is from, where we specify
+
+00:02:44.660 --> 00:02:50.600
+the sender's email address. The second field is two, where we enter the receiver's email address.
+
+00:02:51.260 --> 00:02:56.100
+Next, we have the subject field, where we enter the title of our email. Finally,
+
+00:02:56.420 --> 00:03:01.620
+we have the message field, where we type the actual content of the email. For this demonstration,
+
+00:03:02.160 --> 00:03:07.540
+let's use Alice as the sender and Bob as the receiver. We can enter a subject and a simple
+
+00:03:07.540 --> 00:03:13.820
+message, such as, Hi Bob, this is my first test email. Once all the details are filled in,
+
+00:03:13.820 --> 00:03:21.540
+click on the send with SMTP button. Now observe what happens. The email is processed using SMTP,
+
+00:03:21.960 --> 00:03:26.400
+and the communication commands and server responses appear in the protocol log section.
+
+00:03:27.140 --> 00:03:34.480
+Here we have two tabs, SMTP log and POP3 log. The SMTP log displays the commands and responses
+
+00:03:34.480 --> 00:03:40.760
+involved in sending the email. The POP3 log displays the communication involved in retrieving the email.
+
+00:03:41.320 --> 00:03:45.100
+We can switch between these two tabs to observe the respective protocol activities.
+
+00:03:46.320 --> 00:03:51.920
+Below the protocol logs, we have the live explanation section. This is a useful feature for
+
+00:03:51.920 --> 00:03:56.760
+understanding what is happening during the simulation. Whenever we click on a particular log entry,
+
+00:03:57.300 --> 00:04:03.320
+the lab explains what that command means, which side sends it, why it is used and what happens next.
+
+00:04:03.960 --> 00:04:09.040
+So instead of simply looking at the commands, we can understand the communication step by step.
+
+00:04:09.760 --> 00:04:14.680
+Now let's move to the receiver's side. Select Bob from the Alice and Bob options.
+
+00:04:15.460 --> 00:04:20.200
+We can now retrieve the email that Alice has sent. Click on the retrieve with POP3 button.
+
+00:04:20.780 --> 00:04:24.640
+The POP3 process will now begin. The receiver connects to the mailbox,
+
+00:04:25.180 --> 00:04:29.860
+checks for available messages and retrieves the email. We can observe these commands and
+
+00:04:29.860 --> 00:04:34.360
+their corresponding server responses in the POP3 log. Once the retrieval is successful,
+
+00:04:35.000 --> 00:04:37.260
+the received message becomes available in the mailbox.
+
+00:04:37.260 --> 00:04:44.260
+We also have the inbox and sent tabs in the mailbox section. The inbox tab displays received
+
+00:04:44.260 --> 00:04:49.960
+messages, while the sent tab displays messages that have been sent. We can select a message to open
+
+00:04:49.960 --> 00:04:56.460
+and view its contents. Next, let's look at the header analysis section. When we open a message,
+
+00:04:56.940 --> 00:05:02.060
+its email headers are displayed for analysis. We can select the different header entries to
+
+00:05:02.060 --> 00:05:06.860
+understand the information contained in each one. The replay explanation button
+
+00:05:06.860 --> 00:05:12.400
+allows us to listen to the explanation again. This helps us understand how an email is structured
+
+00:05:12.940 --> 00:05:20.060
+and what information is carried along with it. And that's how we use the SMTP and POP3 email
+
+00:05:20.060 --> 00:05:26.360
+simulator. We started by composing an email using Alice, sent it through SMTP, switched to Bob
+
+00:05:26.360 --> 00:05:32.980
+and retrieved it using POP3. We also explored the protocol logs, live explanations, mailbox,
+
+00:05:33.680 --> 00:05:38.740
+and header analysis features. One important thing to remember is that this is an educational
+
+00:05:38.740 --> 00:05:45.340
+simulation. Everything happens inside the browser and no actual email is sent to a real mail server.
+
+00:05:46.080 --> 00:05:50.500
+That's it for the simulation walkthrough. Thank you for watching and I hope this demonstration
+
+00:05:50.500 --> 00:05:56.100
+helps you understand how to use our virtual lab and explore email communication through SMTP
+
+00:05:56.100 --> 00:05:59.080
+and POP3. See you in the next part. Goodbye.
